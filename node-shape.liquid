@@ -37,11 +37,13 @@
     (in this example, CreativeWork from Painting),
     the superclass *MUST* be provided explicitly to help users understand the data.
 
-    Use `@type` only for Schema.org classes:
-    the top-level `CreativeWork` together with any Schema.org subclass that applies.
-    Types drawn from other vocabularies, such as a [Getty AAT](https://vocab.getty.edu/aat/) concept,
-    are [=terms=] rather than Schema.org classes and *MUST NOT* appear in `@type`;
+    In `@type`, give the top-level `CreativeWork` together with any Schema.org subclass that applies.
+    Types drawn from other vocabularies that are [=terms=], such as a [Getty AAT](https://vocab.getty.edu/aat/) concept,
+    are not classes and *MUST NOT* appear in `@type`;
     reference them through [[#CreativeWork-additionalType|`additionalType`]] as a [[#reference-terms|`DefinedTerm`]] instead.
+    This does not apply to the classes of a [=domain data model=] that is [[#combined|combined]] with the generic data model,
+    such as Linked Art’s `HumanMadeObject` or BIBFRAME’s `bf:Instance`:
+    these are classes, so they *MAY* appear in `@type` next to the Schema.org classes.
 
     When a Schema.org subclass and an external term describe the same concept
     (for example `Painting` and the AAT term “paintings”),
