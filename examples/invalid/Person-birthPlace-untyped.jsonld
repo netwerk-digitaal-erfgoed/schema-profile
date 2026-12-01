@@ -1,0 +1,21 @@
+{
+  "@context": "https://schema.org",
+  "@id": "http://www.wikidata.org/entity/Q5582",
+  "@type": "Person",
+  "name": {
+    "@language": "nl",
+    "@value": "Vincent van Gogh"
+  },
+  "birthPlace": {
+    "name": {
+      "@language": "nl",
+      "@value": "Zundert"
+    }
+  },
+  "deathPlace": {
+    "name": {
+      "@language": "fr",
+      "@value": "Auvers-sur-Oise"
+    }
+  }
+}

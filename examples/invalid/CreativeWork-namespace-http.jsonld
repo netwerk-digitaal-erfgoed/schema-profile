@@ -1,0 +1,15 @@
+{
+  "@context": {
+    "@vocab": "http://schema.org/"
+  },
+  "@id": "http://www.wikidata.org/entity/Q45585",
+  "@type": ["CreativeWork", "Painting"],
+  "name": {
+    "@language": "nl",
+    "@value": "De Sterrennacht"
+  },
+  "sdDatePublished": {
+    "@type": "http://www.w3.org/2001/XMLSchema#date",
+    "@value": "2024-01-15"
+  }
+}

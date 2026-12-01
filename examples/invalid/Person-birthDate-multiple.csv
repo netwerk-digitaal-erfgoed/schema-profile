@@ -1,0 +1,2 @@
+Violation,birthDate,Give at most one date of birth.
+Violation,birthDate,"Give the date of birth in ISO 8601 format (YYYY, YYYY-MM or YYYY-MM-DD) or as an EDTF value typed edtf:EDTF."

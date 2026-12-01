@@ -427,10 +427,9 @@ _:CreativeWorkShape
         [
             a sh:PropertyShape ;
             sh:path schema:dateCreated ;
-            sh:message "Geef maximaal één vervaardigingsdatum in ISO 8601-formaat (YYYY, YYYY-MM of YYYY-MM-DD) of als EDTF-waarde met datatype edtf:EDTF."@nl, "Give at most one creation date in ISO 8601 format (YYYY, YYYY-MM or YYYY-MM-DD) or as an EDTF value typed edtf:EDTF."@en ;
+            sh:message "Geef de vervaardigingsdatum in ISO 8601-formaat (YYYY, YYYY-MM of YYYY-MM-DD) of als EDTF-waarde met datatype edtf:EDTF."@nl, "Give the creation date in ISO 8601 format (YYYY, YYYY-MM or YYYY-MM-DD) or as an EDTF value typed edtf:EDTF."@en ;
             sh:node _:DateShape ;
             sh:minCount 0 ;
-            sh:maxCount 1 ;
             sh:description """
                 The date the CreativeWork was created.
 
@@ -454,6 +453,11 @@ _:CreativeWorkShape
                 rdfs:label "A portrait painted around 1620, typed as EDTF:" ;
                 rdfs:comment "file://examples/CreativeWork-dateCreated-edtf.jsonld" ;
             ]
+        ] ,
+        [
+            sh:path schema:dateCreated ;
+            sh:maxCount 1 ;
+            sh:message "Geef maximaal één vervaardigingsdatum."@nl, "Give at most one creation date."@en ;
         ] ,
         [
             sh:path schema:dateCreated ;
@@ -546,8 +550,93 @@ _:CreativeWorkShape
                 rdfs:label "maand 01–12 en dag 01–31"@nl, "month 01–12 and day 01–31"@en ;
             ] ;
             sh:message "Gebruik een maand van 01 tot en met 12 en een dag van 01 tot en met 31."@nl, "Use a month from 01 to 12 and a day from 01 to 31."@en ;
+        ] ,
+        # One value per language (see Language), as name already requires. A Warning for now, because
+        # a repeated language conforms today.
+        [
+            sh:path schema:description ;
+            sh:uniqueLang true ;
+            sh:severity sh:Warning ;
+            nde:futureChange [
+                nde:version "2.0" ;
+                sh:severity sh:Violation ;
+                rdfs:label "maximaal één waarde per taal"@nl, "at most one value per language"@en ;
+            ] ;
+            sh:message "Gebruik per taal maximaal één beschrijving."@nl, "Use at most one description per language."@en ;
+        ] ,
+        [
+            sh:path schema:abstract ;
+            sh:uniqueLang true ;
+            sh:severity sh:Warning ;
+            nde:futureChange [
+                nde:version "2.0" ;
+                sh:severity sh:Violation ;
+                rdfs:label "maximaal één waarde per taal"@nl, "at most one value per language"@en ;
+            ] ;
+            sh:message "Gebruik per taal maximaal één samenvatting."@nl, "Use at most one abstract per language."@en ;
+        ] ,
+        [
+            sh:path schema:text ;
+            sh:uniqueLang true ;
+            sh:severity sh:Warning ;
+            nde:futureChange [
+                nde:version "2.0" ;
+                sh:severity sh:Violation ;
+                rdfs:label "maximaal één waarde per taal"@nl, "at most one value per language"@en ;
+            ] ;
+            sh:message "Gebruik per taal maximaal één tekst."@nl, "Use at most one text per language."@en ;
+        ] ,
+        # The place properties require a Place through _:PlaceShape, which checks the name but not the type.
+        # The type check is a Warning for now, apart from _:PlaceShape for the reason given at _:SameAsUriShape.
+        [
+            sh:path schema:contentLocation ;
+            sh:node _:PlaceTypeShape ;
+            sh:severity sh:Warning ;
+            nde:futureChange [
+                nde:version "2.0" ;
+                sh:severity sh:Violation ;
+                rdfs:label "waarde met type `Place`"@nl, "value typed `Place`"@en ;
+            ] ;
+            sh:message "Geef de plaats het type Place."@nl, "Type the place as Place."@en ;
+        ] ,
+        [
+            sh:path schema:locationCreated ;
+            sh:node _:PlaceTypeShape ;
+            sh:severity sh:Warning ;
+            nde:futureChange [
+                nde:version "2.0" ;
+                sh:severity sh:Violation ;
+                rdfs:label "waarde met type `Place`"@nl, "value typed `Place`"@en ;
+            ] ;
+            sh:message "Geef de plaats het type Place."@nl, "Type the place as Place."@en ;
         ]
     .
+
+# A Place value, or a literal, which already gets the general message of the property that holds it.
+_:PlaceTypeShape
+    a sh:NodeShape ;
+    sh:or (
+        [ sh:nodeKind sh:Literal ]
+        [ sh:class schema:Place ]
+    ) .
+
+# A record typed only with a subclass of CreativeWork, such as Painting, matches no other shape, so it
+# conforms without any check. Schema.org’s class hierarchy is not part of the data, so this names the
+# subclasses that heritage records commonly use; the list is not exhaustive. It leaves out MediaObject and
+# its subclasses, and Dataset, which are CreativeWorks in Schema.org but not records in this profile.
+# A Warning for now, because such records conform today.
+_:CreativeWorkSubclassShape
+    a sh:NodeShape ;
+    sh:targetClass schema:ArchiveComponent, schema:Article, schema:Book, schema:Drawing, schema:Manuscript,
+        schema:Map, schema:Message, schema:MusicAlbum, schema:MusicComposition, schema:MusicRecording,
+        schema:Painting, schema:Photograph, schema:Poster, schema:Sculpture, schema:VisualArtwork ;
+    sh:class schema:CreativeWork ;
+    sh:severity sh:Warning ;
+    nde:futureChange [
+        nde:version "2.0" ;
+        sh:severity sh:Violation ;
+    ] ;
+    sh:message "Geef het record ook het type CreativeWork, naast de specifiekere klasse."@nl, "Type the record as CreativeWork too, alongside the more specific class."@en .
 
 _:CreatorShape
     a sh:NodeShape ;
@@ -877,6 +966,45 @@ _:WellFormedLanguageTagShape
         """ ;
     ] .
 
+# Data in the http://schema.org/ namespace matches no other shape, so it conforms without any check (see
+# Vocabulary). Targets every typed node and reports it once, however many http://schema.org/ types it has.
+# A Warning for now, because such data conforms today.
+_:HttpsNamespaceShape
+    a sh:NodeShape ;
+    sh:targetSubjectsOf rdf:type ;
+    sh:property [
+        sh:path rdf:type ;
+        sh:qualifiedValueShape [ sh:pattern "^http://schema\\.org/" ] ;
+        sh:qualifiedMaxCount 0 ;
+        sh:severity sh:Warning ;
+        nde:futureChange [
+            nde:version "2.0" ;
+            sh:severity sh:Violation ;
+        ] ;
+        sh:message "Gebruik de namespace https://schema.org/ in plaats van http://schema.org/."@nl, "Use the https://schema.org/ namespace instead of http://schema.org/."@en ;
+    ] .
+
+# A record must have a URI (see Data model). _:CreativeWorkShape requires one for every CreativeWork; a Person,
+# Organization or Place may be a blank node only as the value of another property, such as a creator.
+# SHACL Core cannot ask whether any triple points at a node, hence SPARQL.
+# A Warning for now, because standalone blank nodes conform today.
+_:StandaloneRecordUriShape
+    a sh:NodeShape ;
+    sh:targetClass schema:Person, schema:Organization, schema:Place ;
+    sh:severity sh:Warning ;
+    nde:futureChange [
+        nde:version "2.0" ;
+        sh:severity sh:Violation ;
+    ] ;
+    sh:message "Geef het record een URI; een blank node mag alleen de waarde van een andere eigenschap zijn."@nl, "Give the record a URI; a blank node is allowed only as the value of another property."@en ;
+    sh:sparql [
+        sh:select """
+            SELECT $this WHERE {
+                FILTER(isBlank($this) && NOT EXISTS { ?subject ?predicate $this })
+            }
+        """ ;
+    ] .
+
 # A plain or schema:Date value with a date whose month or day is out of range, also as either end of an interval.
 # The date patterns accept any two digits as month and day, so "1606-13" and "1606-07-32" conform today;
 # the date properties warn about them, because tightening those patterns would turn conforming data into violations.
@@ -921,10 +1049,9 @@ _:PersonShape
         _:SameAsShape ,
         [
             sh:path schema:birthDate ;
-            sh:message "Geef maximaal één geboortedatum in ISO 8601-formaat (YYYY, YYYY-MM of YYYY-MM-DD) of als EDTF-waarde met datatype edtf:EDTF."@nl, "Give at most one date of birth in ISO 8601 format (YYYY, YYYY-MM or YYYY-MM-DD) or as an EDTF value typed edtf:EDTF."@en ;
+            sh:message "Geef de geboortedatum in ISO 8601-formaat (YYYY, YYYY-MM of YYYY-MM-DD) of als EDTF-waarde met datatype edtf:EDTF."@nl, "Give the date of birth in ISO 8601 format (YYYY, YYYY-MM or YYYY-MM-DD) or as an EDTF value typed edtf:EDTF."@en ;
             sh:node _:DateShape ;
             sh:minCount 0 ;
-            sh:maxCount 1 ;
             sh:description """
                 The person’s date of birth.
             """ ;
@@ -932,6 +1059,11 @@ _:PersonShape
                 rdfs:label "Rembrandt, born between 15 July 1606 and the end of 1607:" ;
                 rdfs:comment "file://examples/Person-birthDate-edtf.jsonld" ;
             ]
+        ] ,
+        [
+            sh:path schema:birthDate ;
+            sh:maxCount 1 ;
+            sh:message "Geef maximaal één geboortedatum."@nl, "Give at most one date of birth."@en ;
         ] ,
         [
             sh:path schema:birthDate ;
@@ -957,13 +1089,17 @@ _:PersonShape
         ] ,
         [
             sh:path schema:deathDate ;
-            sh:message "Geef maximaal één overlijdensdatum in ISO 8601-formaat (YYYY, YYYY-MM of YYYY-MM-DD) of als EDTF-waarde met datatype edtf:EDTF."@nl, "Give at most one date of death in ISO 8601 format (YYYY, YYYY-MM or YYYY-MM-DD) or as an EDTF value typed edtf:EDTF."@en ;
+            sh:message "Geef de overlijdensdatum in ISO 8601-formaat (YYYY, YYYY-MM of YYYY-MM-DD) of als EDTF-waarde met datatype edtf:EDTF."@nl, "Give the date of death in ISO 8601 format (YYYY, YYYY-MM or YYYY-MM-DD) or as an EDTF value typed edtf:EDTF."@en ;
             sh:node _:DateShape ;
             sh:minCount 0 ;
-            sh:maxCount 1 ;
             sh:description """
                 The person’s date of death.
             """ ;
+        ] ,
+        [
+            sh:path schema:deathDate ;
+            sh:maxCount 1 ;
+            sh:message "Geef maximaal één overlijdensdatum."@nl, "Give at most one date of death."@en ;
         ] ,
         [
             sh:path schema:deathDate ;
@@ -1028,6 +1164,29 @@ _:PersonShape
                 rdfs:label "maand 01–12 en dag 01–31"@nl, "month 01–12 and day 01–31"@en ;
             ] ;
             sh:message "Gebruik een maand van 01 tot en met 12 en een dag van 01 tot en met 31."@nl, "Use a month from 01 to 12 and a day from 01 to 31."@en ;
+        ] ,
+        # As on CreativeWork’s place properties.
+        [
+            sh:path schema:birthPlace ;
+            sh:node _:PlaceTypeShape ;
+            sh:severity sh:Warning ;
+            nde:futureChange [
+                nde:version "2.0" ;
+                sh:severity sh:Violation ;
+                rdfs:label "waarde met type `Place`"@nl, "value typed `Place`"@en ;
+            ] ;
+            sh:message "Geef de plaats het type Place."@nl, "Type the place as Place."@en ;
+        ] ,
+        [
+            sh:path schema:deathPlace ;
+            sh:node _:PlaceTypeShape ;
+            sh:severity sh:Warning ;
+            nde:futureChange [
+                nde:version "2.0" ;
+                sh:severity sh:Violation ;
+                rdfs:label "waarde met type `Place`"@nl, "value typed `Place`"@en ;
+            ] ;
+            sh:message "Geef de plaats het type Place."@nl, "Type the place as Place."@en ;
         ] .
 
 _:OrganizationShape
@@ -1084,6 +1243,9 @@ _:MediaObjectShape
         - 3DModel
 
         For other types of media, the generic class MediaObject *MUST* be used by itself.
+
+        Validation warns about media that is not typed MediaObject, such as an entry typed only ImageObject,
+        and will reject it from [[#v2|version 2.0]].
     """ ;
     sh:property
         _:MediaLicenseUriShape ,
@@ -1099,6 +1261,7 @@ _:MediaObjectShape
             sh:description """
                 The copyright aspects of the MediaObject,
                 particularly useful if the license requires attribution.
+                Validation warns about a repeated language, and will reject it from [[#v2|version 2.0]].
             """ ;
             rdfs:seeAlso [
                 rdfs:label "A MediaObject that may be used only with attribution." ;
@@ -1302,8 +1465,45 @@ _:CreativeWorkAssociatedMediaValueShape
             nde:futureChange [
                 nde:version "2.0" ;
                 sh:severity sh:Violation ;
+                rdfs:label "geen enkele aanhalingstekens in het IIIF-profiel"@nl, "no single quotes in the IIIF profile"@en ;
             ] ;
             sh:message "Gebruik dubbele aanhalingstekens om de profiel-URI van een IIIF Presentation-manifest; enkele aanhalingstekens zijn verouderd."@nl, "Use double quotes around the profile URI of an IIIF Presentation manifest; single quotes are deprecated."@en ;
+        ] ,
+        # The MediaObject type, which an IIIF Presentation manifest does not carry. A Warning for now,
+        # because an untyped entry conforms today.
+        [
+            sh:path schema:associatedMedia ;
+            sh:node [
+                sh:or (
+                    [ sh:nodeKind sh:Literal ]
+                    _:IIIFPresentationManifestFormatShape
+                    [ sh:class schema:MediaObject ]
+                )
+            ] ;
+            sh:severity sh:Warning ;
+            nde:futureChange [
+                nde:version "2.0" ;
+                sh:severity sh:Violation ;
+                rdfs:label "MediaObject met type `MediaObject`"@nl, "MediaObject typed `MediaObject`"@en ;
+            ] ;
+            sh:message "Geef het MediaObject het type MediaObject, ook als het een ImageObject, VideoObject, AudioObject of 3DModel is."@nl, "Type the MediaObject as MediaObject, also when it is an ImageObject, VideoObject, AudioObject or 3DModel."@en ;
+        ] ,
+        # One value per language (see Language). A Warning for now, because a repeated language conforms today.
+        [
+            sh:path schema:associatedMedia ;
+            sh:node [
+                sh:property [
+                    sh:path schema:copyrightNotice ;
+                    sh:uniqueLang true ;
+                ]
+            ] ;
+            sh:severity sh:Warning ;
+            nde:futureChange [
+                nde:version "2.0" ;
+                sh:severity sh:Violation ;
+                rdfs:label "maximaal één copyrightNotice per taal"@nl, "at most one copyrightNotice per language"@en ;
+            ] ;
+            sh:message "Gebruik per taal maximaal één copyrightNotice in het MediaObject."@nl, "Use at most one copyrightNotice per language in the MediaObject."@en ;
         ] .
 
 # Rejects known malformed Creative Commons and rightsstatements.org URIs rather than allowing a fixed
@@ -1379,6 +1579,9 @@ _:PlaceShape
     sh:description """
         If a term is available for the place, for example in GeoNames or Wikidata,
         it *MUST* be referenced via [[#Place-sameAs|`sameAs`]]; otherwise, the place *MUST* be defined by the properties listed below.
+
+        A place *MUST* be typed `Place`, also when it has a more specific Schema.org class such as `City`.
+        Validation warns about a place without the `Place` type, and will reject it from [[#v2|version 2.0]].
     """ ;
     sh:property _:NameLanguageShape , _:NameUniqueLangShape , [
         sh:path schema:name ;

@@ -226,6 +226,9 @@ However, to avoid mixed namespaces and enable future-proof interoperability acro
 - *MUST* use the `https://schema.org/` (HTTPS) namespace for newly published datasets;
 - *SHOULD* migrate existing datasets to `https://schema.org/` (HTTPS) as well.
 
+Validation warns about data in the `http://schema.org/` namespace.
+From [[#v2|version 2.0]], all data *MUST* use `https://schema.org/`, and validation will reject `http://schema.org/`.
+
 Both `https://schema.org/` and `http://schema.org/` *MUST* be accepted by consumers.
 
 Note: Schema.org's default JSON-LD context resolves terms to `http://schema.org/` URIs,
@@ -267,6 +270,8 @@ Because `und` is itself a well-formed language tag, the value stays a language-t
 </div>
 
 Each language *MUST* occur only once, so only a single value per language is allowed.
+For `description`, `abstract`, `text` and `copyrightNotice`, validation warns about a repeated language,
+and will reject it from [[#v2|version 2.0]].
 
 <div class="example">
     ❌ Do not specify the same language twice:
@@ -413,6 +418,10 @@ Each record *MUST* be typed as one of the following classes:
 - [[#Organization|Organization]]
 - [[#Place|Place]].
 
+A Person, Organization or Place *MAY* be a blank node when it is the value of another property, such as a [[#CreativeWork-creator|creator]].
+Validation warns about a standalone Person, Organization or Place that is a blank node.
+From [[#v2|version 2.0]], such a record *MUST* be identified by a URI, as a CreativeWork already is, and validation will reject the blank node.
+
 For each of these classes, the sections below list the *REQUIRED* and *OPTIONAL* properties.
 
 [[#MediaObject|MediaObject]] is documented as a supporting class, used through the `associatedMedia` property on [[#CreativeWork|CreativeWork]].
@@ -524,8 +533,13 @@ Version 2.0 (planned) {#v2}
 
 Version 2.0 will turn some rules that are now warnings into violations,
 such as a `sameAs` value that is not a URI.
-The property tables mark such a rule with ‘v2.0’;
-[[#language]] describes the one for language tags, which applies to every property.
+The property tables mark such a rule with ‘v2.0’.
+Rules that apply to a whole record are described where they are introduced:
+the language tags and one value per language in [[#language]],
+the `https://schema.org/` namespace in [[#vocabulary]],
+URIs for records in [[#data-model-section]],
+the `CreativeWork` type alongside a subclass in [[#subclasses]]
+and the `MediaObject` type in [[#MediaObject]].
 Until then, data that breaks one of these rules still conforms, so publishers can prepare.
 
 <!-- CHANGELOG-START -->

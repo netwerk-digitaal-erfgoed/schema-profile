@@ -1,0 +1,4 @@
+Warning,abstract,Use at most one abstract per language.
+Warning,associatedMedia,At least one renderable MediaObject is required when media is available.
+Warning,description,Use at most one description per language.
+Warning,text,Use at most one text per language.
