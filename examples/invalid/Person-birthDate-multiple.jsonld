@@ -1,0 +1,10 @@
+{
+  "@context": "https://schema.org",
+  "@id": "http://www.wikidata.org/entity/Q5598",
+  "@type": "Person",
+  "name": {
+    "@language": "nl",
+    "@value": "Rembrandt van Rijn"
+  },
+  "birthDate": ["1606-07-15", "15 juli 1606"]
+}
