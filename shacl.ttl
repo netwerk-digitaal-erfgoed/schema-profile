@@ -731,11 +731,12 @@ _:QuantitativeValueShape
 
         The measurement *MUST* have a `unitCode` or a `unitText`, or both.
     """ ;
-    sh:node _:QuantitativeValueUnitShape ;
+    sh:node _:QuantitativeValueUnitShape , _:ValueReferenceSingleTermShape ;
     sh:property
         _:ValueCountShape ,
         _:ValueNumberShape ,
         _:ValueReferenceCountShape ,
+        _:ValueReferenceUniqueLangShape ,
         _:ValueReferenceFormShape ,
         _:UnitCodeShape ,
         _:UnitCodeCountShape ,
@@ -772,17 +773,33 @@ _:ValueNumberShape
 _:ValueReferenceCountShape
     sh:path schema:valueReference ;
     sh:minCount 1 ;
-    sh:maxCount 1 ;
-    sh:message "Geef precies één valueReference met de gemeten afmeting, zoals hoogte."@nl, "Give exactly one valueReference with the measured dimension, such as height."@en ;
+    sh:message "Geef een valueReference met de gemeten afmeting, zoals hoogte."@nl, "Give a valueReference with the measured dimension, such as height."@en ;
     sh:description """
         The dimension that is measured, such as height, width, depth or diameter.
 
         Without it, the measurement cannot be interpreted.
 
-        The value *SHOULD* reference a term, modeled as a `DefinedTerm` (see [[#reference-terms]]),
+        The value *SHOULD* reference a term, modeled as a single `DefinedTerm` (see [[#reference-terms]]),
         for example http://vocab.getty.edu/aat/300055644 for height.
-        If no term is known, the value *MUST* be a language-tagged string, such as “hoogte”@nl.
+        If no term is known, the value *MUST* be a language-tagged string, such as “hoogte”@nl,
+        with at most one string per language, such as “hoogte”@nl and “height”@en.
+        A measurement *MUST NOT* combine a term with strings.
     """ .
+
+_:ValueReferenceUniqueLangShape
+    sh:path schema:valueReference ;
+    sh:uniqueLang true ;
+    sh:message "Gebruik maximaal één valueReference per taal."@nl, "Use at most one valueReference per language."@en .
+
+# Either one term, or only strings: several values must all be literals, which sh:uniqueLang then limits to
+# one per language.
+_:ValueReferenceSingleTermShape
+    a sh:NodeShape ;
+    sh:or (
+        [ sh:path schema:valueReference ; sh:maxCount 1 ]
+        [ sh:path schema:valueReference ; sh:nodeKind sh:Literal ]
+    ) ;
+    sh:message "Geef één DefinedTerm of alleen teksten met taalcode als valueReference."@nl, "Give one DefinedTerm or only language-tagged texts as valueReference."@en .
 
 _:ValueReferenceFormShape
     sh:path schema:valueReference ;
@@ -856,7 +873,17 @@ _:CreativeWorkSizeValueShape
         [
             sh:path schema:size ;
             sh:node [ sh:or ( _:NotQuantitativeValueShape [ sh:property _:ValueReferenceCountShape ] ) ] ;
-            sh:message "Geef precies één valueReference met de gemeten afmeting, zoals hoogte."@nl, "Give exactly one valueReference with the measured dimension, such as height."@en ;
+            sh:message "Geef een valueReference met de gemeten afmeting, zoals hoogte."@nl, "Give a valueReference with the measured dimension, such as height."@en ;
+        ] ,
+        [
+            sh:path schema:size ;
+            sh:node [ sh:or ( _:NotQuantitativeValueShape [ sh:property _:ValueReferenceUniqueLangShape ] ) ] ;
+            sh:message "Gebruik maximaal één valueReference per taal."@nl, "Use at most one valueReference per language."@en ;
+        ] ,
+        [
+            sh:path schema:size ;
+            sh:node [ sh:or ( _:NotQuantitativeValueShape _:ValueReferenceSingleTermShape ) ] ;
+            sh:message "Geef één DefinedTerm of alleen teksten met taalcode als valueReference."@nl, "Give one DefinedTerm or only language-tagged texts as valueReference."@en ;
         ] ,
         [
             sh:path schema:size ;
