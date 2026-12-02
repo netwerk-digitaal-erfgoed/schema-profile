@@ -44,24 +44,45 @@ _:CreativeWorkShape
         [
             a sh:PropertyShape ;
             sh:path schema:sdDatePublished ;
-            sh:message "Geef precies één datum waarop het record voor het laatst is gewijzigd, in ISO 8601-formaat: YYYY-MM-DD of YYYY-MM-DDThh:mm:ssZ."@nl, "Give exactly one date on which the record was last changed, in ISO 8601 format: YYYY-MM-DD or YYYY-MM-DDThh:mm:ssZ."@en ;
+            sh:message "Geef de datum waarop het record voor het laatst is gewijzigd in ISO 8601-formaat: YYYY-MM-DD of YYYY-MM-DDThh:mm:ssZ."@nl, "Give the date on which the record was last changed in ISO 8601 format: YYYY-MM-DD or YYYY-MM-DDThh:mm:ssZ."@en ;
             sh:or (
                 [
                     sh:datatype xsd:date ;
                     sh:pattern "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" ;
                 ]
+                # A JSON-LD context types every value of the property schema:Date, a date and time included.
+                # Unlike for xsd:date, the validator does not check a schema:Date, so the pattern bounds month, day and time.
+                [
+                    sh:datatype schema:Date ;
+                    sh:pattern "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])(T([01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9](Z|[+-][0-9]{2}:[0-9]{2})?)?$" ;
+                ]
                 [
                     sh:datatype xsd:dateTime ;
                     sh:pattern "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(Z|[+-][0-9]{2}:[0-9]{2})?$" ;
                 ]
+                [
+                    sh:datatype schema:DateTime ;
+                    sh:pattern "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])T([01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9](Z|[+-][0-9]{2}:[0-9]{2})?$" ;
+                ]
             ) ;
-            sh:minCount 1 ;
-            sh:maxCount 1 ;
             sh:description """
                 The date when the [=metadata record=] was last changed.
 
                 The value *MUST* be in ISO 8601 format: `YYYY-MM-DD` or `YYYY-MM-DDThh:mm:ssZ`.
+
+                In JSON-LD, a plain string is enough, because it is automatically typed as `schema:Date`, which accepts both forms.
+                When typing literals explicitly, use `xsd:date` or `schema:Date` for a date, and `xsd:dateTime` or `schema:DateTime` for a date and time.
             """ ;
+            rdfs:seeAlso [
+                rdfs:label "A record last changed on 1 March 2024 at 9:30 UTC:" ;
+                rdfs:comment "file://examples/CreativeWork-sdDatePublished.jsonld" ;
+            ] ;
+        ] ,
+        [
+            sh:path schema:sdDatePublished ;
+            sh:minCount 1 ;
+            sh:maxCount 1 ;
+            sh:message "Geef precies één datum waarop het record voor het laatst is gewijzigd."@nl, "Give exactly one date on which the record was last changed."@en ;
         ] ,
         [
             sh:path schema:isPartOf ;
