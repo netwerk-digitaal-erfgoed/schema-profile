@@ -4,7 +4,10 @@
   "@type": "CreativeWork",
   "size": {
     "@type": "QuantitativeValue",
-    "valueReference": { "@value": "hoogte", "@language": "nl" },
+    "valueReference": [
+      { "@value": "hoogte", "@language": "nl" },
+      { "@value": "height", "@language": "en" }
+    ],
     "value": 85,
     "unitText": "mm"
   }

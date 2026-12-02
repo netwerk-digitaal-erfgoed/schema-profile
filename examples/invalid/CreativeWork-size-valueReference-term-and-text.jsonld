@@ -1,0 +1,32 @@
+{
+  "@context": "https://schema.org",
+  "@id": "https://example.org/print",
+  "@type": "CreativeWork",
+  "name": {
+    "@language": "nl",
+    "@value": "Prent"
+  },
+  "sdDatePublished": {
+    "@type": "http://www.w3.org/2001/XMLSchema#date",
+    "@value": "2024-01-15"
+  },
+  "size": {
+    "@type": "QuantitativeValue",
+    "valueReference": [
+      {
+        "@type": "DefinedTerm",
+        "name": {
+          "@value": "hoogte",
+          "@language": "nl"
+        },
+        "sameAs": "http://vocab.getty.edu/aat/300055644"
+      },
+      {
+        "@value": "height",
+        "@language": "en"
+      }
+    ],
+    "value": 85,
+    "unitText": "mm"
+  }
+}
