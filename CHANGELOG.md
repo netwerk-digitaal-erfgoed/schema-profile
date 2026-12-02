@@ -1,5 +1,20 @@
 # Changelog
 
+## [1.12.0](https://github.com/netwerk-digitaal-erfgoed/schema-profile/compare/1.11.0...1.12.0) (2026-12-02)
+
+
+### Features
+
+* add specific validation messages ([#279](https://github.com/netwerk-digitaal-erfgoed/schema-profile/issues/279)) ([a8f7ae9](https://github.com/netwerk-digitaal-erfgoed/schema-profile/commit/a8f7ae97515feea6e78dc54165a3a6efbed069ef))
+* allow a valueReference in several languages ([#293](https://github.com/netwerk-digitaal-erfgoed/schema-profile/issues/293)) ([94e1046](https://github.com/netwerk-digitaal-erfgoed/schema-profile/commit/94e10464d79165575bc0d980d506bf0c3db85d36))
+* warn about language tags that are not well-formed ([#281](https://github.com/netwerk-digitaal-erfgoed/schema-profile/issues/281)) ([b3a1f3f](https://github.com/netwerk-digitaal-erfgoed/schema-profile/commit/b3a1f3fcc32936fec06da092387cf77e25573c26))
+* warn about MUSTs that no shape checked yet ([#291](https://github.com/netwerk-digitaal-erfgoed/schema-profile/issues/291)) ([37734c7](https://github.com/netwerk-digitaal-erfgoed/schema-profile/commit/37734c741ff2827af33382ec3be18fc0dd43b58e))
+
+
+### Documentation
+
+* let domain model classes appear in [@type](https://github.com/type) ([#290](https://github.com/netwerk-digitaal-erfgoed/schema-profile/issues/290)) ([00fb7f3](https://github.com/netwerk-digitaal-erfgoed/schema-profile/commit/00fb7f3f7de4bc72cbd25fc4ecd18d3d1e3ea157))
+
 ## [1.11.0](https://github.com/netwerk-digitaal-erfgoed/schema-profile/compare/1.10.0...1.11.0) (2026-11-13)
 
 
