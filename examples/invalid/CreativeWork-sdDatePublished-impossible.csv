@@ -1,0 +1,2 @@
+Violation,sdDatePublished,Give the date on which the record was last changed in ISO 8601 format: YYYY-MM-DD or YYYY-MM-DDThh:mm:ssZ.
+Warning,associatedMedia,At least one renderable MediaObject is required when media is available.

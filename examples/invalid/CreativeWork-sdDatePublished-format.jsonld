@@ -1,0 +1,10 @@
+{
+  "@context": "https://schema.org",
+  "@id": "http://www.wikidata.org/entity/Q45585",
+  "@type": "CreativeWork",
+  "name": {
+    "@language": "nl",
+    "@value": "De Sterrennacht"
+  },
+  "sdDatePublished": "15 januari 2024"
+}

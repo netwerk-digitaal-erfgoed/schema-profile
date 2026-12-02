@@ -22,6 +22,7 @@
     "url":          { "@type": "@id" },
 
     "birthDate": { "@type": "schema:Date" },
-    "deathDate": { "@type": "schema:Date" }
+    "deathDate": { "@type": "schema:Date" },
+    "sdDatePublished": { "@type": "schema:Date" }
   }
 }

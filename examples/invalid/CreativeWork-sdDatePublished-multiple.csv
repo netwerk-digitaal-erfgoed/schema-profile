@@ -1,0 +1,2 @@
+Violation,sdDatePublished,Give exactly one date on which the record was last changed.
+Warning,associatedMedia,At least one renderable MediaObject is required when media is available.
