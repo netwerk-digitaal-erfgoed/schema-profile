@@ -1601,6 +1601,12 @@ _:MediaLicenseCanonicalShape
             sh:severity sh:Violation ;
         ] ;
         sh:message "Sluit de URI af met één slash na het versienummer, bijvoorbeeld http://creativecommons.org/licenses/by/4.0/."@nl, "End the URI with one slash after the version, for example http://creativecommons.org/licenses/by/4.0/."@en ;
+    ] ,
+    [
+        sh:path schema:license ;
+        sh:not [ sh:pattern "^https://(creativecommons|rightsstatements)\\.org/" ] ;
+        sh:severity sh:Warning ;
+        sh:message "Gebruik http:// in de URI, niet https://, bijvoorbeeld http://creativecommons.org/licenses/by/4.0/."@nl, "Use http:// in the URI, not https://, for example http://creativecommons.org/licenses/by/4.0/."@en ;
     ] .
 
 _:CreativeWorkAssociatedMediaCardinalityShape
