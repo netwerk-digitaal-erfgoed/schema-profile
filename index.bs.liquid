@@ -507,7 +507,7 @@ The hosted context also declares `@container: @set` on multi-valued properties
 (such as `creator`, `material` and `identifier`).
 When a consumer *compacts* JSON-LD data with it, these properties are always returned as arrays,
 so a consumer never has to test whether a value is a single object or a list.
-The containers do not change the underlying RDF triples, so data stays conformant whether or not a consumer applies them.
+The containers do not change the underlying RDF triples, so data stays valid whether or not a consumer applies them.
 The inline override shown above leaves them out.
 
 <div class="example">
@@ -540,7 +540,10 @@ the `https://schema.org/` namespace in [[#vocabulary]],
 URIs for records in [[#data-model-section]],
 the `CreativeWork` type alongside a subclass in [[#subclasses]]
 and the `MediaObject` type in [[#MediaObject]].
-Until then, data that breaks one of these rules still conforms, so publishers can prepare.
+Until then, breaking one of these rules gives a warning, not a violation, so the data stays valid and publishers can prepare.
+Data is valid when its validation results contain no violations.
+A SHACL report with only warnings still says `sh:conforms false`, because SHACL counts every result, whatever its severity.
+See also [How requirements change](https://docs.nde.nl/requirements/how-requirements-change).
 
 <!-- CHANGELOG-START -->
 Version 1.12.0 (2026-12-02) {#v1.12.0}
