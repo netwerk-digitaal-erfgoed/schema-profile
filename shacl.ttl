@@ -643,15 +643,35 @@ _:PlaceTypeShape
 
 # A record typed only with a subclass of CreativeWork, such as Painting, matches no other shape, so it
 # conforms without any check. Schema.org’s class hierarchy is not part of the data, so this names the
-# subclasses that heritage records commonly use; the list is not exhaustive. It leaves out MediaObject and
-# its subclasses, and Dataset, which are CreativeWorks in Schema.org but not records in this profile.
+# subclasses that heritage records use; the list is not exhaustive. It holds the subclasses that datasets in the
+# NDE Dataset Register used in December 2026 in at least 4 datasets or 10,000 nodes. It leaves out MediaObject,
+# web pages, Dataset and DataCatalog and their subclasses, which are CreativeWorks in Schema.org but not records in
+# this profile, and Statement and DefinedTermSet, which datasets use for values rather than records.
 # A Warning for now, because such records conform today.
+# It targets every typed node rather than the subclasses themselves: consumers that sample per sh:targetClass,
+# such as the NDE Dataset Knowledge Graph, would otherwise sample each subclass separately and fetch only
+# what this shape needs, while every CreativeWork shape applies to the same records.
 _:CreativeWorkSubclassShape
     a sh:NodeShape ;
-    sh:targetClass schema:ArchiveComponent, schema:Article, schema:Book, schema:Drawing, schema:Manuscript,
-        schema:Map, schema:Message, schema:MusicAlbum, schema:MusicComposition, schema:MusicRecording,
-        schema:Painting, schema:Photograph, schema:Poster, schema:Sculpture, schema:VisualArtwork ;
-    sh:class schema:CreativeWork ;
+    sh:targetSubjectsOf rdf:type ;
+    sh:or (
+        [
+            sh:property [
+                sh:path rdf:type ;
+                sh:qualifiedValueShape [
+                    sh:in ( schema:ArchiveComponent schema:Article schema:Book schema:BookSeries schema:Chapter
+                        schema:Clip schema:Collection schema:CreativeWorkSeries schema:DigitalDocument schema:Drawing
+                        schema:Legislation schema:Manuscript schema:Map schema:Message schema:Movie
+                        schema:MusicAlbum schema:MusicComposition schema:MusicRecording schema:NewsArticle schema:Newspaper
+                        schema:Painting schema:Periodical schema:Photograph schema:Poster schema:PublicationIssue
+                        schema:PublicationVolume schema:Report schema:Sculpture schema:SheetMusic schema:Thesis
+                        schema:VisualArtwork )
+                ] ;
+                sh:qualifiedMaxCount 0 ;
+            ]
+        ]
+        [ sh:class schema:CreativeWork ]
+    ) ;
     sh:severity sh:Warning ;
     nde:futureChange [
         nde:version "2.0" ;
