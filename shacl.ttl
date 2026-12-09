@@ -169,6 +169,7 @@ _:CreativeWorkShape
                 since this would force consumers to handle two value shapes.
                 Publishers who wish to express qualified contributor roles *MAY* do so on a separate property such as [contributor](https://schema.org/contributor),
                 which is outside this profile and does not affect profile validity.
+                Why: [The publisher resolves ambiguity](https://docs.nde.nl/requirements/modelling-principles#publisher-resolves-ambiguity).
 
                 The creator *MUST* be a Person or Organization, in one of the following forms (most to least preferred):
             """ ;
@@ -310,6 +311,7 @@ _:CreativeWorkShape
                 Because the two value shapes serve different purposes,
                 consumers looking for a display statement *MUST* ignore the node values,
                 and consumers looking for measurements *MUST* ignore the literal values.
+                Why: [Text for people, structured values for software](https://docs.nde.nl/requirements/modelling-principles#text-and-structure).
             """;
             rdfs:seeAlso [
                 rdfs:label "The dimensions of Van Gogh’s Starry Night as a display statement:" ;
@@ -461,6 +463,7 @@ _:CreativeWorkShape
                 and then *MUST* be an EDTF value typed `edtf:EDTF`, such as `"1980/1985"^^edtf:EDTF` or `"1620~"^^edtf:EDTF`.
                 A plain string with an interval (`"1980/1985"`) is not allowed, because `schema:Date` cannot hold one.
                 The subject period of the content belongs to `schema:temporalCoverage` instead.
+                Why: [Say what you know](https://docs.nde.nl/requirements/modelling-principles#say-what-you-know).
             """ ;
             rdfs:seeAlso [
                 rdfs:label "Van Gogh painted The Starry Night in June 1889:" ;
@@ -720,11 +723,13 @@ _:DefinedTermShape
         and `DefinedTerm` only when no more specific class applies, for example for a genre or a material.
         Each `DefinedTerm` *MUST* have a language-tagged human-readable `name` property,
         so that consumers can display, index and search the term without dereferencing its URI.
+        Why: [State it; don’t make consumers infer it](https://docs.nde.nl/requirements/modelling-principles#state-it).
         If known, the term’s public URI from a controlled vocabulary *MUST* be provided via `sameAs`.
 
         The referencing node is a *local* node, scoped to the publishing dataset:
         it carries the dataset’s own `name` for the term (which *MAY* differ from the label used by the external source)
         and makes no claims about the resource it points at.
+        Why: [Don’t make claims about resources you don’t own](https://docs.nde.nl/requirements/modelling-principles#own-claims).
         “Local” refers to the provenance of these statements, not to an RDF node kind:
         the node *MAY* be a blank node or a URI, such as the URI of a term in the publisher’s own vocabulary.
         The `sameAs` URI is the *canonical* identifier and keeps its own typing in its source vocabulary

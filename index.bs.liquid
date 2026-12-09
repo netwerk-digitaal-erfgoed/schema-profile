@@ -55,6 +55,7 @@ Reading this document {#reading-guide}
 - If you also publish a [=domain data model=], such as Linked Art or RiC-O, see [[#publication-method]].
 - [[#language]] and [[#reference-terms]] apply to properties throughout the data model.
 - To validate your data, see [[#formal-definition]].
+- For the reasons behind the rules, see [Modelling principles for linked data](https://docs.nde.nl/requirements/modelling-principles).
 
 [[RDF-PRIMER|RDF]] examples in this document are in the *RECOMMENDED* JSON-LD [[#serialization]] format, with the same triples in [[TURTLE|Turtle]] in a tab next to each.
 
@@ -105,6 +106,7 @@ but an easily understandable and usable one.
 
 If done well, the generic data invites consumers to explore the data in more depth using the [=domain data models=].
 So to facilitate further exploration, publishers *MAY* use [=domain data models=] of their choosing alongside the generic data model.
+Why: [A thin shared floor](https://docs.nde.nl/requirements/modelling-principles#thin-floor).
 Examples are:
 
 - <a href="https://cidoc-crm.org">CIDOC-CRM</a> and its derivative [Linked Art](https://linked.art/model/) for museum collections and catalogs;
@@ -272,6 +274,7 @@ Validation warns about data in the `http://schema.org/` namespace.
 From [[#v2|version 2.0]], all data *MUST* use `https://schema.org/`, and validation will reject `http://schema.org/`.
 
 Both `https://schema.org/` and `http://schema.org/` *MUST* be accepted by consumers.
+Why: [One form per meaning](https://docs.nde.nl/requirements/modelling-principles#one-form).
 
 Note: Schema.org's default JSON-LD context resolves terms to `http://schema.org/` URIs,
 even when using `"@context": "https://schema.org"`.
@@ -314,6 +317,7 @@ Because `und` is itself a well-formed language tag, the value stays a language-t
 Each language *MUST* occur only once, so only a single value per language is allowed.
 For `description`, `abstract`, `text` and `copyrightNotice`, validation warns about a repeated language,
 and will reject it from [[#v2|version 2.0]].
+Why: [The publisher resolves ambiguity](https://docs.nde.nl/requirements/modelling-principles#publisher-resolves-ambiguity).
 
 <div class="example">
     ❌ Do not specify the same language twice:
@@ -342,6 +346,7 @@ A value that refers to a resource on the web,
 such as a media file, a license, an IIIF manifest, a dataset or a term in a controlled vocabulary,
 *MUST* be a URI, not a literal.
 This applies to `contentUrl`, `thumbnailUrl`, `license`, `sameAs` and `isPartOf`.
+Why: [Links are IRIs](https://docs.nde.nl/requirements/modelling-principles#links-are-iris).
 
 In JSON-LD, a string value is a URI when the data is read with the profile context (see [[#formal-definition]]);
 with any other context, write `{"@id": "…"}`.
@@ -411,7 +416,9 @@ Reference terms {#reference-terms}
     {% render 'nde-example', path: 'examples/CreativeWork-creator.jsonld', lineHighlight: '5-12' %}
 </div>
 
-If a public term is known, `sameAs` *MUST* be present and reference it. Otherwise, `sameAs` *MAY* be omitted:
+If a public term is known, `sameAs` *MUST* be present and reference it. Otherwise, `sameAs` *MAY* be omitted.
+Why: [Say what you know](https://docs.nde.nl/requirements/modelling-principles#say-what-you-know).
+
 
 <div class="example">
     Reference a term without a known URI:
@@ -463,6 +470,7 @@ Each record *MUST* be typed as one of the following classes:
 A Person, Organization or Place *MAY* be a blank node when it is the value of another property, such as a [[#CreativeWork-creator|creator]].
 Validation warns about a standalone Person, Organization or Place that is a blank node.
 From [[#v2|version 2.0]], such a record *MUST* be identified by a URI, as a CreativeWork already is, and validation will reject the blank node.
+Why: [Identify with persistent HTTP IRIs](https://docs.nde.nl/requirements/modelling-principles#persistent-iris).
 
 For each of these classes, the sections below list the *REQUIRED* and *OPTIONAL* properties.
 
