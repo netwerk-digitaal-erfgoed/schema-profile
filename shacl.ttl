@@ -646,12 +646,26 @@ _:PlaceTypeShape
 # subclasses that heritage records commonly use; the list is not exhaustive. It leaves out MediaObject and
 # its subclasses, and Dataset, which are CreativeWorks in Schema.org but not records in this profile.
 # A Warning for now, because such records conform today.
+# It targets every typed node rather than the subclasses themselves: consumers that sample per sh:targetClass,
+# such as the NDE Dataset Knowledge Graph, would otherwise sample each subclass separately and fetch only
+# what this shape needs, while every CreativeWork shape applies to the same records.
 _:CreativeWorkSubclassShape
     a sh:NodeShape ;
-    sh:targetClass schema:ArchiveComponent, schema:Article, schema:Book, schema:Drawing, schema:Manuscript,
-        schema:Map, schema:Message, schema:MusicAlbum, schema:MusicComposition, schema:MusicRecording,
-        schema:Painting, schema:Photograph, schema:Poster, schema:Sculpture, schema:VisualArtwork ;
-    sh:class schema:CreativeWork ;
+    sh:targetSubjectsOf rdf:type ;
+    sh:or (
+        [
+            sh:property [
+                sh:path rdf:type ;
+                sh:qualifiedValueShape [
+                    sh:in ( schema:ArchiveComponent schema:Article schema:Book schema:Drawing schema:Manuscript
+                        schema:Map schema:Message schema:MusicAlbum schema:MusicComposition schema:MusicRecording
+                        schema:Painting schema:Photograph schema:Poster schema:Sculpture schema:VisualArtwork )
+                ] ;
+                sh:qualifiedMaxCount 0 ;
+            ]
+        ]
+        [ sh:class schema:CreativeWork ]
+    ) ;
     sh:severity sh:Warning ;
     nde:futureChange [
         nde:version "2.0" ;
