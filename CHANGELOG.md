@@ -1,5 +1,25 @@
 # Changelog
 
+## [1.13.0](https://github.com/netwerk-digitaal-erfgoed/schema-profile/compare/1.12.0...1.13.0) (2026-12-09)
+
+
+### Features
+
+* make https Creative Commons and rightsstatements.org URIs a violation in 2.0 ([#302](https://github.com/netwerk-digitaal-erfgoed/schema-profile/issues/302)) ([f1c9c27](https://github.com/netwerk-digitaal-erfgoed/schema-profile/commit/f1c9c27863ae58b38028880a1b4ccf5b487715c6))
+* warn about Creative Commons and rightsstatements.org URIs on https ([#301](https://github.com/netwerk-digitaal-erfgoed/schema-profile/issues/301)) ([adfcf01](https://github.com/netwerk-digitaal-erfgoed/schema-profile/commit/adfcf010bba5e503533b5ba232b615a0f29fa841))
+
+
+### Bug Fixes
+
+* target the CreativeWork subclass check at typed nodes and extend its list ([#305](https://github.com/netwerk-digitaal-erfgoed/schema-profile/issues/305)) ([3c0d2bb](https://github.com/netwerk-digitaal-erfgoed/schema-profile/commit/3c0d2bbdd25873cc524d7f711864acd1c1a26055))
+
+
+### Documentation
+
+* add EUPL 1.2 licence ([#297](https://github.com/netwerk-digitaal-erfgoed/schema-profile/issues/297)) ([155cbe8](https://github.com/netwerk-digitaal-erfgoed/schema-profile/commit/155cbe899fc056e786f1ba30b533ebf9e4f1c175))
+* call data without violations valid, not conforming ([#300](https://github.com/netwerk-digitaal-erfgoed/schema-profile/issues/300)) ([0ef4e63](https://github.com/netwerk-digitaal-erfgoed/schema-profile/commit/0ef4e632b66296a6c8da3092a56016b489b69c85))
+* shorten the explanation of valid versus conforms ([#303](https://github.com/netwerk-digitaal-erfgoed/schema-profile/issues/303)) ([c811947](https://github.com/netwerk-digitaal-erfgoed/schema-profile/commit/c811947190efc7fe00af89b33187ff0dc150a737))
+
 ## [1.12.0](https://github.com/netwerk-digitaal-erfgoed/schema-profile/compare/1.11.0...1.12.0) (2026-12-02)
 
 
