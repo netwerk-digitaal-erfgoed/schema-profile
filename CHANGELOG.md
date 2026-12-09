@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.14.0](https://github.com/netwerk-digitaal-erfgoed/schema-profile/compare/1.13.0...1.14.0) (2026-12-09)
+
+
+### Features
+
+* describe separate profiles per publication level ([#304](https://github.com/netwerk-digitaal-erfgoed/schema-profile/issues/304)) ([28a75b3](https://github.com/netwerk-digitaal-erfgoed/schema-profile/commit/28a75b3275dda4649f4bf6dfd7b1378466d857fb))
+
 ## [1.13.0](https://github.com/netwerk-digitaal-erfgoed/schema-profile/compare/1.12.0...1.13.0) (2026-12-09)
 
 
