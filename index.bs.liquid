@@ -150,12 +150,38 @@ Therefore, the [=generic data model|generic=] and [=domain data models=] *MAY* c
 
 ### Separate profiles ### {#profiles}
 
-Alternatively, publishers *MAY* separate the generic data model by using profile-based content negotiation (see [[!DX-PROF-CONNEG]]).
-To do so, publish a profile with URI `https://docs.nde.nl/schema-profile/`.
+Alternatively, publishers *MAY* keep the generic data model separate from the [=domain data models=].
+How depends on the publication level:
+
+<table class="data">
+    <thead>
+        <tr>
+            <th>Level</th>
+            <th>Separate by</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <th scope="row">[[#resolvable-uris|Resolvable URIs]]</th>
+            <td>profile negotiation</td>
+        </tr>
+        <tr>
+            <th scope="row">[[#data-dumps|Data dumps]]</th>
+            <td>profile negotiation, or one file per data model</td>
+        </tr>
+        <tr>
+            <th scope="row">[[#sparql-endpoints|SPARQL endpoints]]</th>
+            <td>usually not needed; if it is, one named graph per data model</td>
+        </tr>
+    </tbody>
+</table>
+
+#### Resolvable URIs #### {#resolvable-uris}
+
+Use profile-based content negotiation (see [[!DX-PROF-CONNEG]])
+with the profile URI `https://docs.nde.nl/schema-profile/`.
 
 Note: While still a draft, [[!DX-PROF-CONNEG]] has already been implemented, for example by the [Rijksmuseum](https://data.rijksmuseum.nl/docs/http/#http-content-negotiation).
-
-Note: This method does not suit SPARQL endpoints. A SPARQL query, not the server, decides what a response contains, so there is no representation for the server to pick by profile.
 
 <div class="example">
     Expose the generic data model in its own content-negotiated profile.    
@@ -200,12 +226,20 @@ It is then possible to request the metadata record in the generic data model usi
     </pre>
 </div>
 
-### Data dumps ### {#data-dumps}
+#### Data dumps #### {#data-dumps}
 
-Data dumps *MAY* be split by data model, one distribution per data model,
+Use profile negotiation on the dump’s URL, as for [[#resolvable-uris|resolvable URIs]],
+or split the dump into one file per data model, each a distribution of its own,
 as described in [[NDE-DATASETS#separate-distributions]].
 The distribution with the generic data model declares `https://docs.nde.nl/schema-profile/`,
 so that [[NDE-DATASETS#consumer|consumers]] know which dump contains the [=metadata records=].
+
+#### SPARQL endpoints #### {#sparql-endpoints}
+
+A SPARQL query, not the server, decides what a response contains,
+so consumers can select the generic data model themselves.
+When a [=domain data model=] uses the same Schema.org classes, so that queries cannot tell the two apart,
+publishers *SHOULD* put each data model in a named graph of its own.
 
 Serialization {#serialization}
 ---
