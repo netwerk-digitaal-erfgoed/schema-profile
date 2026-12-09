@@ -1606,6 +1606,10 @@ _:MediaLicenseCanonicalShape
         sh:path schema:license ;
         sh:not [ sh:pattern "^https://(creativecommons|rightsstatements)\\.org/" ] ;
         sh:severity sh:Warning ;
+        nde:futureChange [
+            nde:version "2.0" ;
+            sh:severity sh:Violation ;
+        ] ;
         sh:message "Gebruik http:// in de URI, niet https://, bijvoorbeeld http://creativecommons.org/licenses/by/4.0/."@nl, "Use http:// in the URI, not https://, for example http://creativecommons.org/licenses/by/4.0/."@en ;
     ] .
 
