@@ -36,6 +36,7 @@
     Even though the superclass can be derived from its subclasses using RDF inferencing
     (in this example, CreativeWork from Painting),
     the superclass *MUST* be provided explicitly to help users understand the data.
+    Why: [State it; don’t make consumers infer it](https://docs.nde.nl/requirements/modelling-principles#state-it).
     Validation warns about a record typed with a common subclass only, such as `Painting`,
     and will reject it from [[#v2|version 2.0]].
 
