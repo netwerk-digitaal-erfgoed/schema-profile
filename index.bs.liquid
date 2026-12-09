@@ -202,37 +202,10 @@ It is then possible to request the metadata record in the generic data model usi
 
 ### Data dumps ### {#data-dumps}
 
-A dataset’s data dumps *MAY* be split by data model:
-one dump with the generic data model and others with [=domain data models=].
-Each dump is a separate distribution in the [[NDE-DATASETS#dataset-description|dataset description]].
-Declare the data model that each distribution conforms to as described in [[NDE-DATASETS#usage-information]],
-using `https://docs.nde.nl/schema-profile/` for the generic data model.
-[[NDE-DATASETS#consumer|Consumers]] then know which dump contains the metadata records.
-
-<div class="example">
-    A dataset with one dump in the generic data model and one in Linked Art:
-
-    <pre highlight=json-ld>
-        {
-          "@context": "https://schema.org/",
-          "@type": "Dataset",
-          "distribution": [
-            {
-              "@type": "DataDownload",
-              "contentUrl": "https://example.org/dumps/schema-ap-nde.nq.gz",
-              "encodingFormat": "application/n-quads",
-              "usageInfo": "https://docs.nde.nl/schema-profile/"
-            },
-            {
-              "@type": "DataDownload",
-              "contentUrl": "https://example.org/dumps/linked-art.nq.gz",
-              "encodingFormat": "application/n-quads",
-              "usageInfo": "https://linked.art/model/"
-            }
-          ]
-        }
-    </pre>
-</div>
+Data dumps *MAY* be split by data model, one distribution per data model,
+as described in [[NDE-DATASETS#usage-information]].
+The distribution with the generic data model declares `https://docs.nde.nl/schema-profile/`,
+so that [[NDE-DATASETS#consumer|consumers]] know which dump contains the [=metadata records=].
 
 Serialization {#serialization}
 ---
