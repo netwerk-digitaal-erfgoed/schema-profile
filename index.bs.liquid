@@ -541,9 +541,8 @@ URIs for records in [[#data-model-section]],
 the `CreativeWork` type alongside a subclass in [[#subclasses]]
 and the `MediaObject` type in [[#MediaObject]].
 Until then, breaking one of these rules gives a warning, not a violation, so the data stays valid and publishers can prepare.
-Data is valid when its validation results contain no violations.
-A SHACL report with only warnings still says `sh:conforms false`, because SHACL counts every result, whatever its severity.
-See also [How requirements change](https://docs.nde.nl/requirements/how-requirements-change).
+Data is valid when its validation results contain no violations, even though a SHACL report with only warnings says `sh:conforms false`.
+See [How requirements change](https://docs.nde.nl/requirements/how-requirements-change).
 
 <!-- CHANGELOG-START -->
 Version 1.12.0 (2026-12-02) {#v1.12.0}
