@@ -1994,6 +1994,8 @@ _:DateShape
 
         Unspecified digits and seasons cannot be qualified or used in an interval, and a time of day is not allowed.
         EDTF writes a year of more than four digits with a `Y` prefix (`"Y-38000"`).
+        A value *MUST NOT* be typed with a level-specific datatype (`edtf:EDTF-level0`, `edtf:EDTF-level1` or `edtf:EDTF-level2`):
+        the profile already limits every value to Levels 0 and 1, so [one datatype is enough](https://docs.nde.nl/requirements/modelling-principles/#one-form).
 
         A single date *SHOULD NOT* be typed `edtf:EDTF`, but given as above, so that consumers that do not read EDTF still understand it:
         `"1606"` rather than `"1606"^^edtf:EDTF`, and `"-38000"` rather than `"Y-38000"^^edtf:EDTF`.
