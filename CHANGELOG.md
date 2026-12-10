@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.14.1](https://github.com/netwerk-digitaal-erfgoed/schema-profile/compare/1.14.0...1.14.1) (2026-12-10)
+
+
+### Documentation
+
+* link rules to the modelling principles behind them ([#307](https://github.com/netwerk-digitaal-erfgoed/schema-profile/issues/307)) ([be6e027](https://github.com/netwerk-digitaal-erfgoed/schema-profile/commit/be6e027dcea002cf1eaea079c444aceca3848943))
+* rule out the level-specific EDTF datatypes ([#311](https://github.com/netwerk-digitaal-erfgoed/schema-profile/issues/311)) ([2e58210](https://github.com/netwerk-digitaal-erfgoed/schema-profile/commit/2e58210811a374adacfe54c3b5cbea797f553f1c))
+
 ## [1.14.0](https://github.com/netwerk-digitaal-erfgoed/schema-profile/compare/1.13.0...1.14.0) (2026-12-09)
 
 
