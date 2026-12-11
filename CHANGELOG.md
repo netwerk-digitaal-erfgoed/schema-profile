@@ -1,5 +1,17 @@
 # Changelog
 
+## [1.15.0](https://github.com/netwerk-digitaal-erfgoed/schema-profile/compare/1.14.1...1.15.0) (2026-12-11)
+
+
+### Features
+
+* ask for referenced nodes in the response at a record’s URI ([#315](https://github.com/netwerk-digitaal-erfgoed/schema-profile/issues/315)) ([7d111f0](https://github.com/netwerk-digitaal-erfgoed/schema-profile/commit/7d111f07ff95b83e6a08a929d6bb0859a24f6478))
+
+
+### Bug Fixes
+
+* describe the planned temporalCoverage date change for EDTF values too ([#314](https://github.com/netwerk-digitaal-erfgoed/schema-profile/issues/314)) ([bc8af58](https://github.com/netwerk-digitaal-erfgoed/schema-profile/commit/bc8af585f5861346d5cbf906116f74b634160052))
+
 ## [1.14.1](https://github.com/netwerk-digitaal-erfgoed/schema-profile/compare/1.14.0...1.14.1) (2026-12-10)
 
 
