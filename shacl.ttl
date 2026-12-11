@@ -407,7 +407,7 @@ _:CreativeWorkShape
             ] ;
         ] ,
         # The ISO 8601 option above is a bare pattern, so it also accepts "2011"@nl and "2011"^^xsd:int.
-        # A Warning for now, because those conform today.
+        # A Warning for now, because those conform today. EDTF values pass here through _:DateShape.
         [
             a sh:PropertyShape ;
             sh:path schema:temporalCoverage ;
@@ -420,9 +420,9 @@ _:CreativeWorkShape
             nde:futureChange [
                 nde:version "2.0" ;
                 sh:severity sh:Violation ;
-                rdfs:label "tekst zonder taalcode of getypeerde datum"@nl, "string without a language tag, or a typed date"@en ;
+                rdfs:label "datums zonder taalcode of ander datatype dan een datum"@nl, "dates without a language tag or a non-date datatype"@en ;
             ] ;
-            sh:message "Gebruik een tekst zonder taalcode of een getypeerde datum voor een ISO 8601-datum of -interval als periode."@nl, "Use a string without a language tag, or a typed date, for an ISO 8601 date or interval as temporal coverage."@en ;
+            sh:message "Geef een datum als periode als tekst zonder taalcode, of met een datumdatatype zoals xsd:gYear of edtf:EDTF."@nl, "Give a date as temporal coverage as a string without a language tag, or with a date datatype such as xsd:gYear or edtf:EDTF."@en ;
         ] ,
         [
             sh:path schema:temporalCoverage ;
