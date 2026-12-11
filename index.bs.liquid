@@ -132,6 +132,13 @@ It *MAY* additionally be available through a:
 
 3. SPARQL endpoint.
 
+The representation at the URI of a [=metadata record=] *SHOULD* contain the nodes the record references,
+such as its terms, creators, places and media, with the properties this profile requires on them,
+so that the record is valid as served.
+From [[#v2|version 2.0]], it *MUST*.
+Anything else about those nodes *MAY* be left to their own URIs.
+Why: [State it; don’t make consumers infer it](https://docs.nde.nl/requirements/modelling-principles#state-it).
+
 If the generic data model is used alongside [=domain data models=], there are two methods for doing so:
 
 - [[#combined]]
@@ -392,6 +399,7 @@ Reference terms {#reference-terms}
 
 {% assign definedTermShape = nodeShapes | where: "name", "DefinedTerm" | first %}
 {{ definedTermShape.description | replace: "language-tagged", "[[#language|language-tagged]]" }}
+Why: [State it; don’t make consumers infer it](https://docs.nde.nl/requirements/modelling-principles#state-it).
 
 [=Term=] URIs *MUST* be dereferenceable, which means that consumers can retrieve the term’s definition either:
 
