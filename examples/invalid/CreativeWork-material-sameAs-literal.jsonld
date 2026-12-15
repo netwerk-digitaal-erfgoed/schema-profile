@@ -1,0 +1,21 @@
+{
+  "@context": "https://schema.org",
+  "@id": "https://example.com/dataset/object",
+  "@type": "CreativeWork",
+  "name": {
+    "@language": "nl",
+    "@value": "De Nachtwacht"
+  },
+  "isPartOf": "https://example.com/dataset",
+  "sdDatePublished": "2025-01-01",
+  "material": {
+    "@type": "DefinedTerm",
+    "name": {
+      "@language": "nl",
+      "@value": "olieverf"
+    },
+    "sameAs": {
+      "@value": "aat:300015050"
+    }
+  }
+}

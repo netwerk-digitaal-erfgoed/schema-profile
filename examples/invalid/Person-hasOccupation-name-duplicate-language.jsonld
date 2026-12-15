@@ -1,0 +1,22 @@
+{
+  "@context": "https://schema.org",
+  "@id": "https://n2t.net/ark:/123456/2",
+  "@type": "Person",
+  "name": {
+    "@language": "nl",
+    "@value": "Rembrandt van Rijn"
+  },
+  "hasOccupation": {
+    "@type": "Occupation",
+    "name": [
+      {
+        "@language": "nl",
+        "@value": "schilder"
+      },
+      {
+        "@language": "nl",
+        "@value": "kunstschilder"
+      }
+    ]
+  }
+}
