@@ -545,8 +545,6 @@ because Schema.org’s context at `https://schema.org/docs/jsonldcontext.jsonld`
     so values such as `sameAs`, `license` and `dateCreated` come out as plain strings instead of URIs and dates.
 
 This profile’s context resolves terms to `https://schema.org/` and restores the type coercions this profile relies on.
-It uses [[JSON-LD11]]’s `@import` to take most of them from NDE’s context for Schema.org at `https://def.nde.nl/context.jsonld`,
-and declares `isPartOf`, `thumbnailUrl` and `url` as URIs and `birthDate`, `deathDate` and `sdDatePublished` as dates itself.
 To apply it, expand JSON-LD data with it before validation or querying:
 
 <div class="example">
