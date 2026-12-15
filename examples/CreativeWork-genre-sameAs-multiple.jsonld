@@ -9,8 +9,8 @@
       "@value": "Post-Impressionist"
     },
     "sameAs": [
-      "http://vocab.getty.edu/aat/300021508",
-      "http://www.wikidata.org/entity/Q166713"
+      { "@id": "http://vocab.getty.edu/aat/300021508" },
+      { "@id": "http://www.wikidata.org/entity/Q166713" }
     ]
   }
 }

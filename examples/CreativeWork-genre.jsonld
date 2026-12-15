@@ -8,6 +8,6 @@
       "@language": "en",
       "@value": "Post-Impressionist"
     },
-    "sameAs": "http://vocab.getty.edu/aat/300021508"
+    "sameAs": { "@id": "http://vocab.getty.edu/aat/300021508" }
   }
 }

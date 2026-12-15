@@ -9,7 +9,7 @@
         "@language": "en",
         "@value": "oil paint (paint)"
       },
-      "sameAs": "http://vocab.getty.edu/aat/300015050"
+      "sameAs": { "@id": "http://vocab.getty.edu/aat/300015050" }
     },
     {
       "@type": ["DefinedTerm", "URL"],
@@ -17,7 +17,7 @@
         "@language": "en",
         "@value": "canvas (textile material)"
       },
-      "sameAs": "http://vocab.getty.edu/aat/300014078"
+      "sameAs": { "@id": "http://vocab.getty.edu/aat/300014078" }
     }
   ]
 }

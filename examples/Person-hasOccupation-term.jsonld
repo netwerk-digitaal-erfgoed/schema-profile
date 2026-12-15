@@ -8,6 +8,6 @@
       "@language": "en",
       "@value": "carpenter"
     },
-    "sameAs": "http://vocab.getty.edu/aat/300025008"
+    "sameAs": { "@id": "http://vocab.getty.edu/aat/300025008" }
   }
 }

@@ -8,6 +8,6 @@
       "@language": "nl",
       "@value": "Vincent van Gogh"
     },
-    "sameAs": "https://data.rkd.nl/artists/32439"
+    "sameAs": { "@id": "https://data.rkd.nl/artists/32439" }
   }
 }

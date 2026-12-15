@@ -15,7 +15,7 @@
     "valueReference": {
       "@type": "DefinedTerm",
       "name": { "@value": "hoogte", "@language": "nl" },
-      "sameAs": "http://vocab.getty.edu/aat/300055644"
+      "sameAs": { "@id": "http://vocab.getty.edu/aat/300055644" }
     },
     "unitText": "cm"
   }

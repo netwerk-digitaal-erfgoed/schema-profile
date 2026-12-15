@@ -8,6 +8,6 @@
       "@language": "nl",
       "@value": "Utrecht"
     },
-    "sameAs": "https://sws.geonames.org/2745912/"
+    "sameAs": { "@id": "https://sws.geonames.org/2745912/" }
   }
 }

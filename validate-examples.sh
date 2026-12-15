@@ -63,6 +63,29 @@ for property in dateCreated birthDate deathDate sdDatePublished; do
     grep -q "<https://schema.org/$property> \"1642\"^^<https://schema.org/Date>" <<<"$triples" || { fail "$property is not typed schema:Date"; exit 1; }
 done
 
+# Publishers copy the examples, and third parties read them with Schema.org’s
+# own context, which types no property. Read each example that way too, and
+# check that its links still come out as IRIs, so an example never relies on
+# the profile context’s coercions. The stand-in context maps terms to
+# https://schema.org/ like the profile context, so only the coercions differ.
+plain_context="/tmp/shacl-plain-context.jsonld"
+echo '{ "@context": { "@vocab": "https://schema.org/" } }' > "$plain_context"
+link_literal='<https://schema\.org/(contentUrl|thumbnailUrl|license|sameAs|isPartOf|url)> "'
+
+echo "Checking that links in the examples are IRIs without the profile context..."
+for file in examples/*.jsonld; do
+    grep -q '"https://schema\.org"' "$file" || continue
+    plain="/tmp/shacl-plain-$(basename "$file")"
+    sed -E "s#\"https://schema\\.org\"#\"file://$plain_context\"#" "$file" > "$plain"
+    # `set -e` aborts with riot’s stderr if the example cannot be read.
+    plain_triples=$(riot --output=nt "$plain")
+    if literals=$(grep -E "$link_literal" <<<"$plain_triples"); then
+        fail "$(basename "$file") gives a link as a string; write it as {\"@id\": \"…\"}"
+        sed 's/^/    /' <<<"$literals"
+        exit 1
+    fi
+done
+
 echo "Validating JSON-LD examples against SHACL shapes..."
 echo "----------------------------------------"
 

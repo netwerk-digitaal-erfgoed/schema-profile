@@ -12,8 +12,8 @@
   },
   "associatedMedia": {
     "@type": "ImageObject",
-    "license": "http://creativecommons.org/publicdomain/zero/1.0/",
-    "contentUrl": "https://example.org/starry-night.jpg",
-    "thumbnailUrl": "https://example.org/starry-night-thumbnail.jpg"
+    "license": { "@id": "http://creativecommons.org/publicdomain/zero/1.0/" },
+    "contentUrl": { "@id": "https://example.org/starry-night.jpg" },
+    "thumbnailUrl": { "@id": "https://example.org/starry-night-thumbnail.jpg" }
   }
 }

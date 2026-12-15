@@ -8,6 +8,6 @@
       "@language": "en",
       "@value": "paintings (visual works)"
     },
-    "sameAs": "https://vocab.getty.edu/aat/300033618"
+    "sameAs": { "@id": "https://vocab.getty.edu/aat/300033618" }
   }
 }
