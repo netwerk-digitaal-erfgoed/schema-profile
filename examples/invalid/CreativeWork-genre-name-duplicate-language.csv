@@ -1,3 +1,3 @@
 Violation,genre,Use a DefinedTerm with a language-tagged name as genre.
 Violation,genre,Use at most one name per language in the DefinedTerm.
-Warning,associatedMedia,At least one renderable MediaObject is required when media is available.
+Warning,associatedMedia,Give at least one renderable MediaObject as associatedMedia if media is available.

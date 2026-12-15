@@ -1,0 +1,22 @@
+{
+  "@context": "https://schema.org",
+  "@id": "https://example.com/dataset/object",
+  "@type": "CreativeWork",
+  "name": {
+    "@language": "nl",
+    "@value": "De Nachtwacht"
+  },
+  "isPartOf": "https://example.com/dataset",
+  "sdDatePublished": "2025-01-01",
+  "temporalCoverage": {
+    "@id": "https://example.com/periods/golden-age",
+    "@type": "DefinedTerm",
+    "name": {
+      "@language": "nl",
+      "@value": "Gouden Eeuw"
+    },
+    "sameAs": {
+      "@value": "aat:300020976"
+    }
+  }
+}
