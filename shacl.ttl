@@ -32,7 +32,7 @@ _:CreativeWorkShape
         [
             sh:path schema:name ;
             sh:minCount 1 ;
-            sh:message "Vul een naam in."@nl, "Enter a name."@en ;
+            sh:message "Geef een naam."@nl, "Give a name."@en ;
             sh:description """
                 The CreativeWork’s name or title, assigned either by its creator, collection managers or by others.
             """ ;
@@ -44,7 +44,7 @@ _:CreativeWorkShape
         [
             a sh:PropertyShape ;
             sh:path schema:sdDatePublished ;
-            sh:message "Geef de datum waarop het record voor het laatst is gewijzigd in ISO 8601-formaat: YYYY-MM-DD of YYYY-MM-DDThh:mm:ssZ."@nl, "Give the date on which the record was last changed in ISO 8601 format: YYYY-MM-DD or YYYY-MM-DDThh:mm:ssZ."@en ;
+            sh:message "Geef de datum waarop het record voor het laatst is gewijzigd (sdDatePublished) in ISO 8601-formaat: YYYY-MM-DD of YYYY-MM-DDThh:mm:ssZ."@nl, "Give the date on which the record was last changed (sdDatePublished) in ISO 8601 format: YYYY-MM-DD or YYYY-MM-DDThh:mm:ssZ."@en ;
             sh:or (
                 [
                     sh:datatype xsd:date ;
@@ -82,7 +82,7 @@ _:CreativeWorkShape
             sh:path schema:sdDatePublished ;
             sh:minCount 1 ;
             sh:maxCount 1 ;
-            sh:message "Geef precies één datum waarop het record voor het laatst is gewijzigd."@nl, "Give exactly one date on which the record was last changed."@en ;
+            sh:message "Geef precies één datum waarop het record voor het laatst is gewijzigd (sdDatePublished)."@nl, "Give exactly one date on which the record was last changed (sdDatePublished)."@en ;
         ] ,
         [
             sh:path schema:isPartOf ;
@@ -215,7 +215,7 @@ _:CreativeWorkShape
         [
             a sh:PropertyShape ;
             sh:path schema:additionalType ;
-            sh:message "Gebruik een DefinedTerm met een naam met taalcode als aanvullend type."@nl, "Use a DefinedTerm with a language-tagged name as additional type."@en ;
+            sh:message "Gebruik een DefinedTerm met een naam met taalcode als aanvullend type (additionalType)."@nl, "Use a DefinedTerm with a language-tagged name as additional type (additionalType)."@en ;
             sh:node _:DefinedTermShape ;
             sh:minCount 0 ;
             sh:description """
@@ -344,7 +344,7 @@ _:CreativeWorkShape
         [
             a sh:PropertyShape ;
             sh:path schema:contentLocation ;
-            sh:message "Gebruik een Place met een naam met taalcode als afgebeelde locatie."@nl, "Use a Place with a language-tagged name as content location."@en ;
+            sh:message "Gebruik een Place met een naam met taalcode als afgebeelde locatie (contentLocation)."@nl, "Use a Place with a language-tagged name as content location (contentLocation)."@en ;
             sh:node _:PlaceShape ;
             sh:minCount 0 ;
             sh:description """
@@ -362,7 +362,7 @@ _:CreativeWorkShape
         [
             a sh:PropertyShape ;
             sh:path schema:temporalCoverage ;
-            sh:message "Gebruik een ISO 8601-datum of -interval (zoals 2011 of 2011/2012), een EDTF-waarde met datatype edtf:EDTF (zoals 1953?) of een DefinedTerm met een naam met taalcode als periode."@nl, "Use an ISO 8601 date or interval (such as 2011 or 2011/2012), an EDTF value typed edtf:EDTF (such as 1953?) or a DefinedTerm with a language-tagged name as temporal coverage."@en ;
+            sh:message "Gebruik een ISO 8601-datum of -interval (zoals 2011 of 2011/2012), een EDTF-waarde met datatype edtf:EDTF (zoals 1953?) of een DefinedTerm met een naam met taalcode als periode (temporalCoverage)."@nl, "Use an ISO 8601 date or interval (such as 2011 or 2011/2012), an EDTF value typed edtf:EDTF (such as 1953?) or a DefinedTerm with a language-tagged name as temporal coverage (temporalCoverage)."@en ;
             sh:or (
                 [ sh:node _:DefinedTermShape ]
                 [ sh:nodeKind sh:IRI ; sh:pattern "^https?://" ]
@@ -422,7 +422,7 @@ _:CreativeWorkShape
                 sh:severity sh:Violation ;
                 rdfs:label "datums zonder taalcode of ander datatype dan een datum"@nl, "dates without a language tag or a non-date datatype"@en ;
             ] ;
-            sh:message "Geef een datum als periode als tekst zonder taalcode, of met een datumdatatype zoals xsd:gYear of edtf:EDTF."@nl, "Give a date as temporal coverage as a string without a language tag, or with a date datatype such as xsd:gYear or edtf:EDTF."@en ;
+            sh:message "Geef een datum als periode (temporalCoverage) als tekst zonder taalcode, of met een datumdatatype zoals xsd:gYear of edtf:EDTF."@nl, "Give a date as temporal coverage (temporalCoverage) as a string without a language tag, or with a date datatype such as xsd:gYear or edtf:EDTF."@en ;
         ] ,
         [
             sh:path schema:temporalCoverage ;
@@ -433,7 +433,7 @@ _:CreativeWorkShape
         [
             a sh:PropertyShape ;
             sh:path schema:locationCreated ;
-            sh:message "Gebruik een Place met een naam met taalcode als plaats van vervaardiging."@nl, "Use a Place with a language-tagged name as location of creation."@en ;
+            sh:message "Gebruik een Place met een naam met taalcode als plaats van vervaardiging (locationCreated)."@nl, "Use a Place with a language-tagged name as location of creation (locationCreated)."@en ;
             sh:node _:PlaceShape ;
             sh:minCount 0 ;
             sh:description """
@@ -450,7 +450,7 @@ _:CreativeWorkShape
         [
             a sh:PropertyShape ;
             sh:path schema:dateCreated ;
-            sh:message "Geef de vervaardigingsdatum in ISO 8601-formaat (YYYY, YYYY-MM of YYYY-MM-DD) of als EDTF-waarde met datatype edtf:EDTF."@nl, "Give the creation date in ISO 8601 format (YYYY, YYYY-MM or YYYY-MM-DD) or as an EDTF value typed edtf:EDTF."@en ;
+            sh:message "Geef de vervaardigingsdatum (dateCreated) in ISO 8601-formaat (YYYY, YYYY-MM of YYYY-MM-DD) of als EDTF-waarde met datatype edtf:EDTF."@nl, "Give the creation date (dateCreated) in ISO 8601 format (YYYY, YYYY-MM or YYYY-MM-DD) or as an EDTF value typed edtf:EDTF."@en ;
             sh:node _:DateShape ;
             sh:minCount 0 ;
             sh:description """
@@ -481,7 +481,7 @@ _:CreativeWorkShape
         [
             sh:path schema:dateCreated ;
             sh:maxCount 1 ;
-            sh:message "Geef maximaal één vervaardigingsdatum."@nl, "Give at most one creation date."@en ;
+            sh:message "Geef maximaal één vervaardigingsdatum (dateCreated)."@nl, "Give at most one creation date (dateCreated)."@en ;
         ] ,
         [
             sh:path schema:dateCreated ;
@@ -492,7 +492,7 @@ _:CreativeWorkShape
         [
             a sh:PropertyShape ;
             sh:path schema:about ;
-            sh:message "Gebruik een DefinedTerm met een naam met taalcode, een CreativeWork, een Person of een Organization als onderwerp."@nl, "Use a DefinedTerm with a language-tagged name, a CreativeWork, a Person or an Organization as subject."@en ;
+            sh:message "Gebruik een DefinedTerm met een naam met taalcode, een CreativeWork, een Person of een Organization als onderwerp (about)."@nl, "Use a DefinedTerm with a language-tagged name, a CreativeWork, a Person or an Organization as subject (about)."@en ;
             sh:or (
                 [ sh:node _:DefinedTermShape ]
                 [ sh:class schema:CreativeWork ]
@@ -695,7 +695,7 @@ _:CreatorShape
     sh:property _:NameLanguageShape , _:NameUniqueLangShape , [
         sh:path schema:name ;
         sh:minCount 1 ;
-        sh:message "Vul een naam in."@nl, "Enter a name."@en ;
+        sh:message "Geef een naam."@nl, "Give a name."@en ;
         sh:description """
             A *REQUIRED* property that indicates the creator’s name in its preferred display form.
         """ ;
@@ -746,7 +746,7 @@ _:DefinedTermShape
     sh:property _:NameLanguageShape , _:NameUniqueLangShape , [
         sh:path schema:name ;
         sh:minCount 1 ;
-        sh:message "Vul een naam in."@nl, "Enter a name."@en ;
+        sh:message "Geef een naam."@nl, "Give a name."@en ;
         sh:description """
             A *REQUIRED* property that indicates the term’s preferred label.
         """ ;
@@ -765,8 +765,9 @@ _:DefinedTermShape
 # its own message. In _:DefinedTermShape they are checked through sh:node, whose results are never reported, so
 # there a literal sameAs surfaces only as ‘Use a DefinedTerm with a language-tagged name’, which the term may
 # well have. Each property shape’s sh:node holds a single check that _:DefinedTermShape also makes, so it reports
-# only values that the property already rejects. The terms in sh:or, such as about and temporalCoverage, are left
-# out: there a value can fail the check and still conform through another branch.
+# only values that the property already rejects. Where the property takes a term in sh:or, as about and
+# temporalCoverage do, a value can fail the check and still conform through another branch, so the check lets
+# every value pass that another branch accepts.
 _:CreativeWorkTermValueShape
     a sh:NodeShape ;
     sh:targetClass schema:CreativeWork ;
@@ -800,7 +801,53 @@ _:CreativeWorkTermValueShape
             sh:path schema:material ;
             sh:node [ sh:property _:NameUniqueLangShape ] ;
             sh:message "Gebruik per taal maximaal één naam in de DefinedTerm."@nl, "Use at most one name per language in the DefinedTerm."@en ;
+        ] ,
+        [
+            sh:path schema:about ;
+            sh:node [ sh:or ( _:AboutOtherValueShape [ sh:property _:SameAsIriShape ] ) ] ;
+            sh:message "Gebruik een URI als sameAs van de DefinedTerm."@nl, "Use a URI as the DefinedTerm’s sameAs."@en ;
+        ] ,
+        [
+            sh:path schema:about ;
+            sh:node [ sh:or ( _:AboutOtherValueShape [ sh:property _:NameUniqueLangShape ] ) ] ;
+            sh:message "Gebruik per taal maximaal één naam in de DefinedTerm."@nl, "Use at most one name per language in the DefinedTerm."@en ;
+        ] ,
+        [
+            sh:path schema:temporalCoverage ;
+            sh:node [ sh:or ( _:HttpUriShape [ sh:property _:SameAsIriShape ] ) ] ;
+            sh:message "Gebruik een URI als sameAs van de DefinedTerm."@nl, "Use a URI as the DefinedTerm’s sameAs."@en ;
+        ] ,
+        [
+            sh:path schema:temporalCoverage ;
+            sh:node [ sh:or ( _:HttpUriShape [ sh:property _:NameUniqueLangShape ] ) ] ;
+            sh:message "Gebruik per taal maximaal één naam in de DefinedTerm."@nl, "Use at most one name per language in the DefinedTerm."@en ;
         ] .
+
+# The values that about accepts besides a term.
+_:AboutOtherValueShape
+    a sh:NodeShape ;
+    sh:or (
+        [ sh:class schema:CreativeWork ]
+        [ sh:class schema:Person ]
+        [ sh:class schema:Organization ]
+    ) .
+
+# The URIs that temporalCoverage accepts besides a term.
+_:HttpUriShape
+    a sh:NodeShape ;
+    sh:nodeKind sh:IRI ;
+    sh:pattern "^https?://" .
+
+# As in _:CreativeWorkTermValueShape, the check on an untyped creator that the creator message does not describe.
+# A typed creator passes it: a Person or Organization reports its own name checks.
+_:CreativeWorkCreatorValueShape
+    a sh:NodeShape ;
+    sh:targetClass schema:CreativeWork ;
+    sh:property [
+        sh:path schema:creator ;
+        sh:node [ sh:or ( [ sh:property [ sh:path rdf:type ; sh:minCount 1 ] ] [ sh:property _:NameUniqueLangShape ] ) ] ;
+        sh:message "Gebruik per taal maximaal één naam voor de maker."@nl, "Use at most one name per language for the creator."@en ;
+    ] .
 
 _:SameAsIriShape
     sh:path schema:sameAs ;
@@ -845,7 +892,7 @@ _:ValueCountShape
     sh:path schema:value ;
     sh:minCount 1 ;
     sh:maxCount 1 ;
-    sh:message "Geef precies één waarde."@nl, "Give exactly one value."@en ;
+    sh:message "Geef precies één value in de QuantitativeValue."@nl, "Give exactly one value in the QuantitativeValue."@en ;
     sh:description """
         The measured number.
 
@@ -954,7 +1001,7 @@ _:CreativeWorkSizeValueShape
         [
             sh:path schema:size ;
             sh:node [ sh:or ( _:NotQuantitativeValueShape [ sh:property _:ValueCountShape ] ) ] ;
-            sh:message "Geef precies één waarde."@nl, "Give exactly one value."@en ;
+            sh:message "Geef precies één value in de QuantitativeValue."@nl, "Give exactly one value in the QuantitativeValue."@en ;
         ] ,
         [
             sh:path schema:size ;
@@ -985,6 +1032,18 @@ _:CreativeWorkSizeValueShape
             sh:path schema:size ;
             sh:node [ sh:or ( _:NotQuantitativeValueShape [ sh:property _:UnitCodeShape ] ) ] ;
             sh:message "Gebruik een DefinedTerm met een naam met taalcode als unitCode."@nl, "Use a DefinedTerm with a language-tagged name as unitCode."@en ;
+        ] ,
+        # As in _:CreativeWorkTermValueShape, the checks on a measured dimension’s term that the valueReference message
+        # does not describe. A language-tagged text, which valueReference also accepts, has no sameAs or name, so it passes.
+        [
+            sh:path schema:size ;
+            sh:node [ sh:or ( _:NotQuantitativeValueShape [ sh:property [ sh:path schema:valueReference ; sh:node [ sh:property _:SameAsIriShape ] ] ] ) ] ;
+            sh:message "Gebruik een URI als sameAs van de DefinedTerm."@nl, "Use a URI as the DefinedTerm’s sameAs."@en ;
+        ] ,
+        [
+            sh:path schema:size ;
+            sh:node [ sh:or ( _:NotQuantitativeValueShape [ sh:property [ sh:path schema:valueReference ; sh:node [ sh:property _:NameUniqueLangShape ] ] ] ) ] ;
+            sh:message "Gebruik per taal maximaal één naam in de DefinedTerm."@nl, "Use at most one name per language in the DefinedTerm."@en ;
         ] ,
         # As in _:CreativeWorkTermValueShape, the checks on the unit’s term that the unitCode message does not describe.
         [
@@ -1164,7 +1223,7 @@ _:PersonShape
         [
             sh:path schema:name ;
             sh:minCount 1 ;
-            sh:message "Vul een naam in."@nl, "Enter a name."@en ;
+            sh:message "Geef een naam."@nl, "Give a name."@en ;
             sh:description """
                 The Person’s full name in its preferred display form.
 
@@ -1178,7 +1237,7 @@ _:PersonShape
         _:SameAsShape ,
         [
             sh:path schema:birthDate ;
-            sh:message "Geef de geboortedatum in ISO 8601-formaat (YYYY, YYYY-MM of YYYY-MM-DD) of als EDTF-waarde met datatype edtf:EDTF."@nl, "Give the date of birth in ISO 8601 format (YYYY, YYYY-MM or YYYY-MM-DD) or as an EDTF value typed edtf:EDTF."@en ;
+            sh:message "Geef de geboortedatum (birthDate) in ISO 8601-formaat (YYYY, YYYY-MM of YYYY-MM-DD) of als EDTF-waarde met datatype edtf:EDTF."@nl, "Give the date of birth (birthDate) in ISO 8601 format (YYYY, YYYY-MM or YYYY-MM-DD) or as an EDTF value typed edtf:EDTF."@en ;
             sh:node _:DateShape ;
             sh:minCount 0 ;
             sh:description """
@@ -1192,7 +1251,7 @@ _:PersonShape
         [
             sh:path schema:birthDate ;
             sh:maxCount 1 ;
-            sh:message "Geef maximaal één geboortedatum."@nl, "Give at most one date of birth."@en ;
+            sh:message "Geef maximaal één geboortedatum (birthDate)."@nl, "Give at most one date of birth (birthDate)."@en ;
         ] ,
         [
             sh:path schema:birthDate ;
@@ -1202,7 +1261,7 @@ _:PersonShape
         ] ,
         [
             sh:path schema:birthPlace ;
-            sh:message "Geef maximaal één Place met een naam met taalcode als geboorteplaats."@nl, "Give at most one Place with a language-tagged name as place of birth."@en ;
+            sh:message "Geef maximaal één Place met een naam met taalcode als geboorteplaats (birthPlace)."@nl, "Give at most one Place with a language-tagged name as place of birth (birthPlace)."@en ;
             sh:node _:PlaceShape ;
             sh:minCount 0 ;
             sh:maxCount 1 ;
@@ -1218,7 +1277,7 @@ _:PersonShape
         ] ,
         [
             sh:path schema:deathDate ;
-            sh:message "Geef de overlijdensdatum in ISO 8601-formaat (YYYY, YYYY-MM of YYYY-MM-DD) of als EDTF-waarde met datatype edtf:EDTF."@nl, "Give the date of death in ISO 8601 format (YYYY, YYYY-MM or YYYY-MM-DD) or as an EDTF value typed edtf:EDTF."@en ;
+            sh:message "Geef de overlijdensdatum (deathDate) in ISO 8601-formaat (YYYY, YYYY-MM of YYYY-MM-DD) of als EDTF-waarde met datatype edtf:EDTF."@nl, "Give the date of death (deathDate) in ISO 8601 format (YYYY, YYYY-MM or YYYY-MM-DD) or as an EDTF value typed edtf:EDTF."@en ;
             sh:node _:DateShape ;
             sh:minCount 0 ;
             sh:description """
@@ -1228,7 +1287,7 @@ _:PersonShape
         [
             sh:path schema:deathDate ;
             sh:maxCount 1 ;
-            sh:message "Geef maximaal één overlijdensdatum."@nl, "Give at most one date of death."@en ;
+            sh:message "Geef maximaal één overlijdensdatum (deathDate)."@nl, "Give at most one date of death (deathDate)."@en ;
         ] ,
         [
             sh:path schema:deathDate ;
@@ -1238,7 +1297,7 @@ _:PersonShape
         ] ,
         [
             sh:path schema:deathPlace ;
-            sh:message "Geef maximaal één Place met een naam met taalcode als plaats van overlijden."@nl, "Give at most one Place with a language-tagged name as place of death."@en ;
+            sh:message "Geef maximaal één Place met een naam met taalcode als plaats van overlijden (deathPlace)."@nl, "Give at most one Place with a language-tagged name as place of death (deathPlace)."@en ;
             sh:node _:PlaceShape ;
             sh:minCount 0 ;
             sh:maxCount 1 ;
@@ -1254,7 +1313,7 @@ _:PersonShape
         ] ,
         [
             sh:path schema:hasOccupation ;
-            sh:message "Gebruik een Occupation met een naam met taalcode als beroep."@nl, "Use an Occupation with a language-tagged name as occupation."@en ;
+            sh:message "Gebruik een Occupation met een naam met taalcode als beroep (hasOccupation)."@nl, "Use an Occupation with a language-tagged name as occupation (hasOccupation)."@en ;
             sh:node _:OccupationShape ;
             sh:minCount 0 ;
             sh:description """
@@ -1331,7 +1390,7 @@ _:OrganizationShape
     sh:property _:NameLanguageShape , _:NameUniqueLangShape , [
         sh:path schema:name ;
         sh:minCount 1 ;
-        sh:message "Vul een naam in."@nl, "Enter a name."@en ;
+        sh:message "Geef een naam."@nl, "Give a name."@en ;
         sh:description """
             The Organization’s full name in its preferred display form.
         """ ;
@@ -1431,7 +1490,7 @@ _:IIIFPresentationManifestFormatShape
 _:MediaLicenseRequiredShape
     sh:path schema:license ;
     sh:minCount 1 ;
-    sh:message "Voeg een licentie of rechtenverklaring toe aan het MediaObject."@nl, "Add a license or rights statement to the MediaObject."@en ;
+    sh:message "Geef het MediaObject een licentie of rechtenverklaring."@nl, "Give the MediaObject a license or rights statement."@en ;
     sh:description """
         The license or rights statement
         that applies to the digital reproduction.
@@ -1467,7 +1526,7 @@ _:MediaContentUrlRequiredShape
     sh:path schema:contentUrl ;
     sh:minCount 1 ;
     sh:severity sh:Warning ;
-    sh:message "Voeg een contentUrl toe als het MediaObject onder een open licentie is gepubliceerd."@nl, "Add a contentUrl if the MediaObject is published under an open license."@en ;
+    sh:message "Geef het MediaObject een contentUrl als het onder een open licentie is gepubliceerd."@nl, "Give the MediaObject a contentUrl if it is published under an open license."@en ;
     sh:description """
         The URL of the media object.
         *REQUIRED* if the MediaObject is published under an open license.
@@ -1485,7 +1544,7 @@ _:MediaThumbnailUrlRequiredShape
     sh:path schema:thumbnailUrl ;
     sh:minCount 1 ;
     sh:severity sh:Warning ;
-    sh:message "Voeg een thumbnailUrl toe als het MediaObject onder een open licentie is gepubliceerd."@nl, "Add a thumbnailUrl if the MediaObject is published under an open license."@en ;
+    sh:message "Geef het MediaObject een thumbnailUrl als het onder een open licentie is gepubliceerd."@nl, "Give the MediaObject a thumbnailUrl if it is published under an open license."@en ;
     sh:description """
         A smaller version of the MediaObject.
         *REQUIRED* if the MediaObject is published under an open license.
@@ -1553,7 +1612,7 @@ _:CreativeWorkAssociatedMediaValueShape
         [
             sh:path schema:associatedMedia ;
             sh:node [ sh:property _:MediaLicenseRequiredShape ] ;
-            sh:message "Voeg een licentie of rechtenverklaring toe aan het MediaObject."@nl, "Add a license or rights statement to the MediaObject."@en ;
+            sh:message "Geef het MediaObject een licentie of rechtenverklaring."@nl, "Give the MediaObject a license or rights statement."@en ;
         ] ,
         [
             sh:path schema:associatedMedia ;
@@ -1574,13 +1633,13 @@ _:CreativeWorkAssociatedMediaValueShape
             sh:path schema:associatedMedia ;
             sh:node _:MediaContentUrlPresenceShape ;
             sh:severity sh:Warning ;
-            sh:message "Voeg een contentUrl toe als het MediaObject onder een open licentie is gepubliceerd."@nl, "Add a contentUrl if the MediaObject is published under an open license."@en ;
+            sh:message "Geef het MediaObject een contentUrl als het onder een open licentie is gepubliceerd."@nl, "Give the MediaObject a contentUrl if it is published under an open license."@en ;
         ] ,
         [
             sh:path schema:associatedMedia ;
             sh:node _:MediaThumbnailUrlPresenceShape ;
             sh:severity sh:Warning ;
-            sh:message "Voeg een thumbnailUrl toe als het MediaObject onder een open licentie is gepubliceerd."@nl, "Add a thumbnailUrl if the MediaObject is published under an open license."@en ;
+            sh:message "Geef het MediaObject een thumbnailUrl als het onder een open licentie is gepubliceerd."@nl, "Give the MediaObject a thumbnailUrl if it is published under an open license."@en ;
         ] ,
         [
             sh:path schema:associatedMedia ;
@@ -1702,13 +1761,13 @@ _:CreativeWorkAssociatedMediaCardinalityShape
         sh:qualifiedValueShape _:MediaObjectShape ;
         sh:qualifiedMinCount 1 ;
         sh:severity sh:Warning ;
-        sh:message "Voeg minimaal één weergeefbaar MediaObject toe als er media beschikbaar is."@nl, "At least one renderable MediaObject is required when media is available."@en ;
+        sh:message "Geef minimaal één weergeefbaar MediaObject als associatedMedia wanneer er media beschikbaar is."@nl, "Give at least one renderable MediaObject as associatedMedia if media is available."@en ;
     ] ,
     [
         sh:path schema:associatedMedia ;
         sh:qualifiedValueShape _:IIIFPresentationManifestShape ;
         sh:qualifiedMaxCount 1 ;
-        sh:message "Gebruik maximaal één IIIF Presentation-manifest per CreativeWork."@nl, "At most one IIIF Presentation manifest may be exposed per CreativeWork."@en ;
+        sh:message "Gebruik maximaal één IIIF Presentation-manifest per CreativeWork."@nl, "Use at most one IIIF Presentation manifest per CreativeWork."@en ;
     ] .
 
 _:PlaceShape
@@ -1725,7 +1784,7 @@ _:PlaceShape
     sh:property _:NameLanguageShape , _:NameUniqueLangShape , [
         sh:path schema:name ;
         sh:minCount 1 ;
-        sh:message "Vul een naam in."@nl, "Enter a name."@en ;
+        sh:message "Geef een naam."@nl, "Give a name."@en ;
         sh:description """
             The name of the place.
         """ ;
@@ -1927,7 +1986,7 @@ _:OccupationShape
     sh:property _:NameLanguageShape , _:NameUniqueLangShape , [
         sh:path schema:name ;
         sh:minCount 1 ;
-        sh:message "Vul een naam in."@nl, "Enter a name."@en ;
+        sh:message "Geef een naam."@nl, "Give a name."@en ;
         sh:description """
             A *REQUIRED* property that indicates the occupation’s name.
         """ ;
