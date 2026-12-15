@@ -1,0 +1,2 @@
+Violation,hasOccupation,Use an Occupation with a language-tagged name as occupation.
+Violation,hasOccupation,Use at most one name per language in the Occupation.

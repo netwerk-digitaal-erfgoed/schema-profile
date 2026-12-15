@@ -1,0 +1,4 @@
+Violation,material,Use a DefinedTerm with a language-tagged name as material.
+Violation,material,Use a URI as the DefinedTerm’s sameAs.
+Warning,associatedMedia,At least one renderable MediaObject is required when media is available.
+Warning,sameAs,Use an http or https URI as the value of sameAs.

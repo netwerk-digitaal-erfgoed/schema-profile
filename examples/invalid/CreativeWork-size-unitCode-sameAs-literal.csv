@@ -1,0 +1,5 @@
+Violation,size,"Use a text or a QuantitativeValue with value, valueReference and unitCode or unitText as size."
+Violation,size,Use a DefinedTerm with a language-tagged name as unitCode.
+Violation,size,Use a URI as the DefinedTerm’s sameAs.
+Warning,associatedMedia,At least one renderable MediaObject is required when media is available.
+Warning,sameAs,Use an http or https URI as the value of sameAs.

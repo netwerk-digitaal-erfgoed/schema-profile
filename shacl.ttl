@@ -761,6 +761,51 @@ _:DefinedTermShape
         """ ;
     ] .
 
+# Each check on a term that the general message of the property holding it does not describe, reported with
+# its own message. In _:DefinedTermShape they are checked through sh:node, whose results are never reported, so
+# there a literal sameAs surfaces only as ‘Use a DefinedTerm with a language-tagged name’, which the term may
+# well have. Each property shape’s sh:node holds a single check that _:DefinedTermShape also makes, so it reports
+# only values that the property already rejects. The terms in sh:or, such as about and temporalCoverage, are left
+# out: there a value can fail the check and still conform through another branch.
+_:CreativeWorkTermValueShape
+    a sh:NodeShape ;
+    sh:targetClass schema:CreativeWork ;
+    sh:property
+        [
+            sh:path schema:additionalType ;
+            sh:node [ sh:property _:SameAsIriShape ] ;
+            sh:message "Gebruik een URI als sameAs van de DefinedTerm."@nl, "Use a URI as the DefinedTerm’s sameAs."@en ;
+        ] ,
+        [
+            sh:path schema:additionalType ;
+            sh:node [ sh:property _:NameUniqueLangShape ] ;
+            sh:message "Gebruik per taal maximaal één naam in de DefinedTerm."@nl, "Use at most one name per language in the DefinedTerm."@en ;
+        ] ,
+        [
+            sh:path schema:genre ;
+            sh:node [ sh:property _:SameAsIriShape ] ;
+            sh:message "Gebruik een URI als sameAs van de DefinedTerm."@nl, "Use a URI as the DefinedTerm’s sameAs."@en ;
+        ] ,
+        [
+            sh:path schema:genre ;
+            sh:node [ sh:property _:NameUniqueLangShape ] ;
+            sh:message "Gebruik per taal maximaal één naam in de DefinedTerm."@nl, "Use at most one name per language in the DefinedTerm."@en ;
+        ] ,
+        [
+            sh:path schema:material ;
+            sh:node [ sh:property _:SameAsIriShape ] ;
+            sh:message "Gebruik een URI als sameAs van de DefinedTerm."@nl, "Use a URI as the DefinedTerm’s sameAs."@en ;
+        ] ,
+        [
+            sh:path schema:material ;
+            sh:node [ sh:property _:NameUniqueLangShape ] ;
+            sh:message "Gebruik per taal maximaal één naam in de DefinedTerm."@nl, "Use at most one name per language in the DefinedTerm."@en ;
+        ] .
+
+_:SameAsIriShape
+    sh:path schema:sameAs ;
+    sh:nodeKind sh:IRI .
+
 _:QuantitativeValueShape
     a sh:NodeShape ;
     sh:name "QuantitativeValue" ;
@@ -940,6 +985,17 @@ _:CreativeWorkSizeValueShape
             sh:path schema:size ;
             sh:node [ sh:or ( _:NotQuantitativeValueShape [ sh:property _:UnitCodeShape ] ) ] ;
             sh:message "Gebruik een DefinedTerm met een naam met taalcode als unitCode."@nl, "Use a DefinedTerm with a language-tagged name as unitCode."@en ;
+        ] ,
+        # As in _:CreativeWorkTermValueShape, the checks on the unit’s term that the unitCode message does not describe.
+        [
+            sh:path schema:size ;
+            sh:node [ sh:or ( _:NotQuantitativeValueShape [ sh:property [ sh:path schema:unitCode ; sh:node [ sh:property _:SameAsIriShape ] ] ] ) ] ;
+            sh:message "Gebruik een URI als sameAs van de DefinedTerm."@nl, "Use a URI as the DefinedTerm’s sameAs."@en ;
+        ] ,
+        [
+            sh:path schema:size ;
+            sh:node [ sh:or ( _:NotQuantitativeValueShape [ sh:property [ sh:path schema:unitCode ; sh:node [ sh:property _:NameUniqueLangShape ] ] ] ) ] ;
+            sh:message "Gebruik per taal maximaal één naam in de DefinedTerm."@nl, "Use at most one name per language in the DefinedTerm."@en ;
         ] ,
         [
             sh:path schema:size ;
@@ -1875,6 +1931,16 @@ _:OccupationShape
         sh:description """
             A *REQUIRED* property that indicates the occupation’s name.
         """ ;
+    ] .
+
+# As in _:CreativeWorkTermValueShape, the check on an occupation that the hasOccupation message does not describe.
+_:PersonOccupationValueShape
+    a sh:NodeShape ;
+    sh:targetClass schema:Person ;
+    sh:property [
+        sh:path schema:hasOccupation ;
+        sh:node [ sh:property _:NameUniqueLangShape ] ;
+        sh:message "Gebruik per taal maximaal één naam in de Occupation."@nl, "Use at most one name per language in the Occupation."@en ;
     ] .
 
 _:PostalAddressShape
