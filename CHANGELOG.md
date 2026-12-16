@@ -1,5 +1,20 @@
 # Changelog
 
+## [1.15.0](https://github.com/netwerk-digitaal-erfgoed/schema-profile/compare/1.14.1...1.15.0) (2026-12-16)
+
+
+### Features
+
+* ask for referenced nodes in the response at a record’s URI ([#315](https://github.com/netwerk-digitaal-erfgoed/schema-profile/issues/315)) ([7d111f0](https://github.com/netwerk-digitaal-erfgoed/schema-profile/commit/7d111f07ff95b83e6a08a929d6bb0859a24f6478))
+
+
+### Bug Fixes
+
+* describe the planned temporalCoverage date change for EDTF values too ([#314](https://github.com/netwerk-digitaal-erfgoed/schema-profile/issues/314)) ([bc8af58](https://github.com/netwerk-digitaal-erfgoed/schema-profile/commit/bc8af585f5861346d5cbf906116f74b634160052))
+* report a term’s literal sameAs or duplicate names with their own message ([#321](https://github.com/netwerk-digitaal-erfgoed/schema-profile/issues/321)) ([d49529a](https://github.com/netwerk-digitaal-erfgoed/schema-profile/commit/d49529a1540ac906abddaf390b71a397d7966b62))
+* report nested term checks under sh:or and name the property in validation messages ([#322](https://github.com/netwerk-digitaal-erfgoed/schema-profile/issues/322)) ([81b89c4](https://github.com/netwerk-digitaal-erfgoed/schema-profile/commit/81b89c420edf3ba52be3246e73bb2f88ad346237))
+* write links in the examples as {"[@id](https://github.com/id)": …} and name the profile’s JSON-LD context ([#323](https://github.com/netwerk-digitaal-erfgoed/schema-profile/issues/323)) ([a253a29](https://github.com/netwerk-digitaal-erfgoed/schema-profile/commit/a253a29b9a2169dd09c5492c36dec2b72e45822d))
+
 ## [1.14.1](https://github.com/netwerk-digitaal-erfgoed/schema-profile/compare/1.14.0...1.14.1) (2026-12-10)
 
 
