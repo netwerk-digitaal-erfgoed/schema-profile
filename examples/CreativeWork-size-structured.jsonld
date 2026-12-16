@@ -10,13 +10,13 @@
       "valueReference": {
         "@type": "DefinedTerm",
         "name": { "@value": "hoogte", "@language": "nl" },
-        "sameAs": "http://vocab.getty.edu/aat/300055644"
+        "sameAs": { "@id": "http://vocab.getty.edu/aat/300055644" }
       },
       "value": 74,
       "unitCode": {
         "@type": ["DefinedTerm", "URL"],
         "name": { "@value": "centimeter", "@language": "nl" },
-        "sameAs": "http://vocab.getty.edu/aat/300379098"
+        "sameAs": { "@id": "http://vocab.getty.edu/aat/300379098" }
       }
     },
     {
@@ -24,13 +24,13 @@
       "valueReference": {
         "@type": "DefinedTerm",
         "name": { "@value": "breedte", "@language": "nl" },
-        "sameAs": "http://vocab.getty.edu/aat/300055647"
+        "sameAs": { "@id": "http://vocab.getty.edu/aat/300055647" }
       },
       "value": 92,
       "unitCode": {
         "@type": ["DefinedTerm", "URL"],
         "name": { "@value": "centimeter", "@language": "nl" },
-        "sameAs": "http://vocab.getty.edu/aat/300379098"
+        "sameAs": { "@id": "http://vocab.getty.edu/aat/300379098" }
       }
     }
   ]

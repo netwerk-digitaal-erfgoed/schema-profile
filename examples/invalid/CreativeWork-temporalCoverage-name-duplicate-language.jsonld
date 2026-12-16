@@ -6,7 +6,7 @@
     "@language": "nl",
     "@value": "De Nachtwacht"
   },
-  "isPartOf": "https://example.com/dataset",
+  "isPartOf": { "@id": "https://example.com/dataset" },
   "sdDatePublished": "2025-01-01",
   "temporalCoverage": {
     "@type": "DefinedTerm",

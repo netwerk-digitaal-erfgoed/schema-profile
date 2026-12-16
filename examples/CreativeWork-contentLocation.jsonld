@@ -8,6 +8,6 @@
       "@language": "fr",
       "@value": "Saint-Rémy-de-Provence"
     },
-    "sameAs": "http://www.wikidata.org/entity/Q221507"
+    "sameAs": { "@id": "http://www.wikidata.org/entity/Q221507" }
   }
 }

@@ -9,7 +9,7 @@
         "@language": "en",
         "@value": "starry sky"
       },
-      "sameAs": "http://www.wikidata.org/entity/Q149908"
+      "sameAs": { "@id": "http://www.wikidata.org/entity/Q149908" }
     },
     {
       "@type": "DefinedTerm",
@@ -17,7 +17,7 @@
         "@language": "en",
         "@value": "Moon"
       },
-      "sameAs": "http://www.wikidata.org/entity/Q405"
+      "sameAs": { "@id": "http://www.wikidata.org/entity/Q405" }
     }
   ]
 }

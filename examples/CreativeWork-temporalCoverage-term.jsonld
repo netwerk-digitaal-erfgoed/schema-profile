@@ -8,6 +8,6 @@
       "@language": "en",
       "@value": "Dutch Golden Age"
     },
-    "sameAs": "http://www.wikidata.org/entity/Q661566"
+    "sameAs": { "@id": "http://www.wikidata.org/entity/Q661566" }
   }
 }

@@ -6,5 +6,5 @@
     "@language": "nl",
     "@value": "Rembrandt van Rijn"
   },
-  "sameAs": "urn:rkd:artists:66219"
+  "sameAs": { "@id": "urn:rkd:artists:66219" }
 }

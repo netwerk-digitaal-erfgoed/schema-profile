@@ -8,6 +8,6 @@
       "@language": "nl",
       "@value": "Auvers-sur-Oise"
     },
-    "sameAs": "http://www.wikidata.org/entity/Q131153786"
+    "sameAs": { "@id": "http://www.wikidata.org/entity/Q131153786" }
   }
 }
