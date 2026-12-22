@@ -238,7 +238,7 @@ _:CreativeWorkShape
             a sh:PropertyShape ;
             sh:path schema:description ;
             sh:datatype rdf:langString ;
-            sh:message "Geef de beschrijving een taalcode, zoals nl of en."@nl, "Give the description a language tag, such as nl or en."@en ;
+            sh:message "Geef de beschrijving een taalcode, zoals nl of en, of und als de taal onbekend is."@nl, "Give the description a language tag, such as nl or en, or und if the language is unknown."@en ;
             sh:minCount 0 ;
             sh:description """
                 A full description of the CreativeWork.
@@ -252,7 +252,7 @@ _:CreativeWorkShape
             a sh:PropertyShape ;
             sh:path schema:abstract ;
             sh:datatype rdf:langString ;
-            sh:message "Geef de samenvatting een taalcode, zoals nl of en."@nl, "Give the abstract a language tag, such as nl or en."@en ;
+            sh:message "Geef de samenvatting een taalcode, zoals nl of en, of und als de taal onbekend is."@nl, "Give the abstract a language tag, such as nl or en, or und if the language is unknown."@en ;
             sh:minCount 0 ;
             sh:description """
                 A one-sentence summary of the CreativeWork.
@@ -268,7 +268,7 @@ _:CreativeWorkShape
             a sh:PropertyShape ;
             sh:path schema:text ;
             sh:datatype rdf:langString ;
-            sh:message "Geef de tekst een taalcode, zoals nl of en."@nl, "Give the text a language tag, such as nl or en."@en ;
+            sh:message "Geef de tekst een taalcode, zoals nl of en, of und als de taal onbekend is."@nl, "Give the text a language tag, such as nl or en, or und if the language is unknown."@en ;
             sh:minCount 0 ;
             sh:description """
                 The complete textual content of the CreativeWork,
@@ -706,7 +706,7 @@ _:CreatorShape
 _:NameLanguageShape
     sh:path schema:name ;
     sh:datatype rdf:langString ;
-    sh:message "Geef de naam een taalcode, zoals nl of en."@nl, "Give the name a language tag, such as nl or en."@en .
+    sh:message "Geef de naam een taalcode, zoals nl of en, of und als de taal onbekend is."@nl, "Give the name a language tag, such as nl or en, or und if the language is unknown."@en .
 
 _:NameUniqueLangShape
     sh:path schema:name ;

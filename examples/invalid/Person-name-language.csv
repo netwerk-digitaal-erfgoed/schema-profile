@@ -1,1 +1,1 @@
-Violation,name,"Give the name a language tag, such as nl or en."
+Violation,name,"Give the name a language tag, such as nl or en, or und if the language is unknown."
