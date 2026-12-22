@@ -308,19 +308,6 @@ Even if only one language is available, the language *MUST* be specified.
     {% render 'nde-example', path: 'examples/language-single.jsonld', lineHighlight: '5-8' %}
 </div>
 
-If the language of value is unknown, for example because it’s not recorded in the source data, 
-the most likely language *SHOULD* be assigned: 
-if a dataset is known to be predominantly Dutch, its labels are most likely in Dutch and *SHOULD* be tagged `nl`.
-
-Only when the language genuinely cannot be determined, the [[!BCP47]] ‘undetermined’ subtag `und` *MUST* be used.
-Because `und` is itself a well-formed language tag, the value stays a language-tagged string and remains valid, so a record whose only `name` has an unknown language can still be published.
-
-<div class="example">
-    Use `und` when the language cannot be determined – here a Han-script title that could be Chinese or Japanese:
-
-    {% render 'nde-example', path: 'examples/CreativeWork-name-undetermined.jsonld', lineHighlight: '5-8' %}
-</div>
-
 Each language *MUST* occur only once, so only a single value per language is allowed.
 For `description`, `abstract`, `text` and `copyrightNotice`, validation warns about a repeated language,
 and will reject it from [[#v2|version 2.0]].
@@ -344,6 +331,23 @@ Why: [The publisher resolves ambiguity](https://docs.nde.nl/requirements/modelli
           ]
         }
     </pre>
+</div>
+
+### Unknown language ### {#unknown-language}
+
+If the language of a value is unknown, for example because it’s not recorded in the source data,
+the most likely language *SHOULD* be assigned:
+if a dataset is known to be predominantly Dutch, its labels are most likely in Dutch and *SHOULD* be tagged `nl`.
+
+Only when the language genuinely cannot be determined, the [[!BCP47]] ‘undetermined’ subtag `und` *MUST* be used.
+This is often the case for names of persons, organizations and places in authority files,
+which rarely record the language of a name: tag those `und` rather than guess a language for each name.
+Because `und` is itself a well-formed language tag, the value stays a language-tagged string and remains valid, so a record whose only `name` has an unknown language can still be published.
+
+<div class="example">
+    Use `und` when the language cannot be determined – here a Han-script title that could be Chinese or Japanese:
+
+    {% render 'nde-example', path: 'examples/CreativeWork-name-undetermined.jsonld', lineHighlight: '5-8' %}
 </div>
 
 Links {#links}
