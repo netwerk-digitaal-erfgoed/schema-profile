@@ -1,4 +1,3 @@
 Violation,about,"Use a DefinedTerm with a language-tagged name, a CreativeWork, a Person or an Organization as subject (about)."
 Violation,about,Use a URI as the DefinedTerm’s sameAs.
-Warning,associatedMedia,Give at least one renderable MediaObject as associatedMedia if media is available.
 Warning,sameAs,Use an http or https URI as the value of sameAs.

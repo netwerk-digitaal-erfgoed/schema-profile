@@ -1,3 +1,2 @@
 Violation,creator,"Use a Person or Organization as creator, or an untyped creator with a language-tagged name."
 Violation,creator,Use at most one name per language for the creator.
-Warning,associatedMedia,Give at least one renderable MediaObject as associatedMedia if media is available.
