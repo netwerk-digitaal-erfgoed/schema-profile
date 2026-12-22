@@ -1,2 +1,1 @@
 Violation,isPartOf,Use the dataset’s URI as the value of isPartOf.
-Warning,associatedMedia,Give at least one renderable MediaObject as associatedMedia if media is available.

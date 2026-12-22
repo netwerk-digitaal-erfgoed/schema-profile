@@ -1,2 +1,1 @@
 Violation,sdDatePublished,Give exactly one date on which the record was last changed (sdDatePublished).
-Warning,associatedMedia,Give at least one renderable MediaObject as associatedMedia if media is available.
