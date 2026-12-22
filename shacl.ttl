@@ -4,6 +4,7 @@
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix schema: <https://schema.org/> .
 @prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 _:CreativeWorkShape
@@ -36,7 +37,7 @@ _:CreativeWorkShape
             sh:description """
                 The CreativeWork’s name or title, assigned either by its creator, collection managers or by others.
             """ ;
-            rdfs:seeAlso [
+            skos:example [
                 rdfs:label "A language-tagged name" ;
                 rdfs:comment "file://examples/CreativeWork-name.jsonld" ;
             ]
@@ -73,7 +74,7 @@ _:CreativeWorkShape
                 In JSON-LD, a plain string is enough, because it is automatically typed as `schema:Date`, which accepts both forms.
                 When typing literals explicitly, use `xsd:date` or `schema:Date` for a date, and `xsd:dateTime` or `schema:DateTime` for a date and time.
             """ ;
-            rdfs:seeAlso [
+            skos:example [
                 rdfs:label "A record last changed on 1 March 2024 at 9:30 UTC:" ;
                 rdfs:comment "file://examples/CreativeWork-sdDatePublished.jsonld" ;
             ] ;
@@ -104,7 +105,7 @@ _:CreativeWorkShape
                 In that case, the value’s type will be something other than `Dataset`.
                 This usage is out of scope for this document.
                 """ ;
-            rdfs:seeAlso [
+            skos:example [
                 rdfs:label "Indicating the dataset that the CreativeWork is part of:" ;
                 rdfs:comment "file://examples/CreativeWork-isPartOf.jsonld" ;
             ]
@@ -138,7 +139,7 @@ _:CreativeWorkShape
 
                 See MediaObject for this property’s allowed values.
             """;
-            rdfs:seeAlso [
+            skos:example [
                 rdfs:label "An image representation of the Starry Night:" ;
                 rdfs:comment "file://examples/CreativeWork-associatedMedia.jsonld" ;
             ] , [
@@ -173,7 +174,7 @@ _:CreativeWorkShape
 
                 The creator *MUST* be a Person or Organization, in one of the following forms (most to least preferred):
             """ ;
-            rdfs:seeAlso [
+            skos:example [
                 schema:description "If a public term (an authority record) is available for the creator, it *MUST* be [[#reference-terms|referenced]] via `sameAs`." ;
                 rdfs:label "A creator referenced by an authority record:" ;
                 rdfs:comment "file://examples/CreativeWork-creator.jsonld" ;
@@ -204,7 +205,7 @@ _:CreativeWorkShape
                 Note that this is different from the CreativeWork’s URI.
                 A CreativeWork *MAY* have more than one identifier; each value *MUST* be either a string or a [schema:PropertyValue](https://schema.org/PropertyValue).
             """;
-            rdfs:seeAlso [
+            skos:example [
                 rdfs:label "A string as identifier:" ;
                 rdfs:comment "file://examples/CreativeWork-identifier-string.jsonld" ;
             ] , [
@@ -229,7 +230,7 @@ _:CreativeWorkShape
                 The value *MUST* reference a term, modeled as a `DefinedTerm` (see [[#reference-terms]]).
                 Because `schema:additionalType` expects a `URL`, the `DefinedTerm` node *MUST* also be co-typed as `URL` (`"@type": ["DefinedTerm", "URL"]`).
             """ ;
-            rdfs:seeAlso [
+            skos:example [
                 rdfs:label "The Starry Night is both a Schema.org Painting and an AAT painting:" ;
                 rdfs:comment "file://examples/CreativeWork-additionalType.jsonld" ;
             ]
@@ -243,7 +244,7 @@ _:CreativeWorkShape
             sh:description """
                 A full description of the CreativeWork.
             """ ;
-            rdfs:seeAlso [
+            skos:example [
                 rdfs:label "A description of the Starry Night:" ;
                 rdfs:comment "file://examples/CreativeWork-description.jsonld" ;
             ]
@@ -259,7 +260,7 @@ _:CreativeWorkShape
 
                 The abstract *SHOULD* be free of jargon and abbreviations so it can be understood by others.
             """ ;
-            rdfs:seeAlso [
+            skos:example [
                 rdfs:label "A single-sentence abstract:" ;
                 rdfs:comment "file://examples/CreativeWork-abstract.jsonld" ;
             ]
@@ -281,7 +282,7 @@ _:CreativeWorkShape
                 Note that this property contains plain text only, without preserving structural elements
                 like paragraphs, headings or the relationship between text and embedded media.
             """ ;
-            rdfs:seeAlso [
+            skos:example [
                 rdfs:label "A story:" ;
                 rdfs:comment "file://examples/CreativeWork-text.jsonld" ;
             ] ;
@@ -313,7 +314,7 @@ _:CreativeWorkShape
                 and consumers looking for measurements *MUST* ignore the literal values.
                 Why: [Text for people, structured values for software](https://docs.nde.nl/requirements/modelling-principles#text-and-structure).
             """;
-            rdfs:seeAlso [
+            skos:example [
                 rdfs:label "The dimensions of Van Gogh’s Starry Night as a display statement:" ;
                 rdfs:comment "file://examples/CreativeWork-size.jsonld" ;
             ] , [
@@ -354,7 +355,7 @@ _:CreativeWorkShape
 
                 The value *MUST* be a Place. See Place for this property’s allowed values.
             """ ;
-            rdfs:seeAlso [
+            skos:example [
                 rdfs:label "Van Gogh’s painting The Starry Night:" ;
                 rdfs:comment "file://examples/CreativeWork-contentLocation.jsonld" ;
             ] ;
@@ -398,7 +399,7 @@ _:CreativeWorkShape
                 A bare HTTP(S) URI is allowed only for backward compatibility
                 and *SHOULD NOT* be used in new data.
             """ ;
-            rdfs:seeAlso [
+            skos:example [
                 rdfs:label "An ISO 8601 interval:" ;
                 rdfs:comment "file://examples/CreativeWork-temporalCoverage.jsonld" ;
             ] , [
@@ -442,7 +443,7 @@ _:CreativeWorkShape
 
                 The value *MUST* be a Place. See Place for this property’s allowed values.
             """ ;
-            rdfs:seeAlso [
+            skos:example [
                 rdfs:label "Van Gogh’s painting The Starry Night:" ;
                 rdfs:comment "file://examples/CreativeWork-locationCreated.jsonld" ;
             ]
@@ -465,7 +466,7 @@ _:CreativeWorkShape
                 The subject period of the content belongs to `schema:temporalCoverage` instead.
                 Why: [Say what you know](https://docs.nde.nl/requirements/modelling-principles#say-what-you-know).
             """ ;
-            rdfs:seeAlso [
+            skos:example [
                 rdfs:label "Van Gogh painted The Starry Night in June 1889:" ;
                 rdfs:comment "file://examples/CreativeWork-dateCreated.jsonld" ;
             ] ,
@@ -514,7 +515,7 @@ _:CreativeWorkShape
 
                 If the subject is a location, it *MUST* be listed under contentLocation instead.
             """ ;
-            rdfs:seeAlso [
+            skos:example [
                 rdfs:label "The Starry Night depicts ‘starry sky’ and ‘Moon’." ;
                 rdfs:comment "file://examples/CreativeWork-about.jsonld" ;
             ]
@@ -531,7 +532,7 @@ _:CreativeWorkShape
                 The value *MUST* reference terms.
                 Because `schema:material` takes `URL`, not `DefinedTerm`, `URL` must be added to `@type`.
             """ ;
-            rdfs:seeAlso [
+            skos:example [
                 rdfs:label "The Starry Night is made from ‘oil paint’ and ‘canvas’:" ;
                 rdfs:comment "file://examples/CreativeWork-material.jsonld" ;
             ]
@@ -548,7 +549,7 @@ _:CreativeWorkShape
 
                 The value *MUST* reference a term.
             """ ;
-            rdfs:seeAlso [
+            skos:example [
                 rdfs:label "The Starry Night belongs to the Post-Impressionist art movement:" ;
                 rdfs:comment "file://examples/CreativeWork-genre.jsonld" ;
             ]
@@ -706,7 +707,8 @@ _:CreatorShape
 _:NameLanguageShape
     sh:path schema:name ;
     sh:datatype rdf:langString ;
-    sh:message "Geef de naam een taalcode, zoals nl of en, of und als de taal onbekend is."@nl, "Give the name a language tag, such as nl or en, or und if the language is unknown."@en .
+    sh:message "Geef de naam een taalcode, zoals nl of en, of und als de taal onbekend is."@nl, "Give the name a language tag, such as nl or en, or und if the language is unknown."@en ;
+    rdfs:seeAlso <https://docs.nde.nl/schema-profile/#unknown-language> .
 
 _:NameUniqueLangShape
     sh:path schema:name ;
@@ -1229,7 +1231,7 @@ _:PersonShape
 
                 The name *MUST NOT* contain information that belongs to other properties, such as birthDate or deathDate.
             """ ;
-            rdfs:seeAlso [
+            skos:example [
                 rdfs:label "Person with a language-tagged name:" ;
                 rdfs:comment "file://examples/Person-name.jsonld" ;
             ]
@@ -1243,7 +1245,7 @@ _:PersonShape
             sh:description """
                 The person’s date of birth.
             """ ;
-            rdfs:seeAlso [
+            skos:example [
                 rdfs:label "Rembrandt, born between 15 July 1606 and the end of 1607:" ;
                 rdfs:comment "file://examples/Person-birthDate-edtf.jsonld" ;
             ]
@@ -1270,7 +1272,7 @@ _:PersonShape
 
                 The value *MUST* be a Place. See Place for this property’s allowed values.
             """ ;
-            rdfs:seeAlso [
+            skos:example [
                 rdfs:label "Person with birthPlace:" ;
                 rdfs:comment "file://examples/Person-birthPlace.jsonld" ;
             ]
@@ -1306,7 +1308,7 @@ _:PersonShape
 
                 The value *MUST* be a Place. See Place for this property’s allowed values.
             """ ;
-            rdfs:seeAlso [
+            skos:example [
                 rdfs:label "Person with deathPlace:" ;
                 rdfs:comment "file://examples/Person-deathPlace.jsonld" ;
             ]
@@ -1322,11 +1324,11 @@ _:PersonShape
                 The value *MUST* be an `Occupation`.
                 If a term is available for the occupation, it *MUST* be [[#reference-terms|referenced]] via `sameAs`.
             """ ;
-            rdfs:seeAlso [
+            skos:example [
                 rdfs:label "A carpenter (as a term):" ;
                 rdfs:comment "file://examples/Person-hasOccupation-term.jsonld" ;
             ] ;
-            rdfs:seeAlso [
+            skos:example [
                 rdfs:label "A sekreetruimer (for which no term is known):" ;
                 rdfs:comment "file://examples/Person-hasOccupation.jsonld" ;
             ]
@@ -1394,7 +1396,7 @@ _:OrganizationShape
         sh:description """
             The Organization’s full name in its preferred display form.
         """ ;
-        rdfs:seeAlso [
+        skos:example [
             rdfs:label "Organization name:" ;
             rdfs:comment "file://examples/Organization-name.jsonld" ;
         ]
@@ -1413,7 +1415,7 @@ _:OrganizationShape
 
             See Place for this property’s allowed values.
         """ ;
-        rdfs:seeAlso [
+        skos:example [
             rdfs:label "Organization with a location:" ;
             rdfs:comment "file://examples/Organization-location.jsonld" ;
         ]
@@ -1451,7 +1453,7 @@ _:MediaObjectShape
                 particularly useful if the license requires attribution.
                 Validation warns about a repeated language, and will reject it from [[#v2|version 2.0]].
             """ ;
-            rdfs:seeAlso [
+            skos:example [
                 rdfs:label "A MediaObject that may be used only with attribution." ;
                 rdfs:comment "file://examples/MediaObject-copyrightNotice.jsonld" ;
             ]
@@ -1509,7 +1511,7 @@ _:MediaLicenseRequiredShape
         Even then, consumers may display the media by embedding its contentUrl and thumbnailUrl;
         for any further use, consult the rights statement.
     """ ;
-    rdfs:seeAlso [
+    skos:example [
         rdfs:label "CC0 “No Rights Reserved” license on an ImageObject:" ;
         rdfs:comment "file://examples/MediaObject-license.jsonld" ;
     ] ,
@@ -1535,7 +1537,7 @@ _:MediaContentUrlRequiredShape
 
         For ImageObjects, this *SHOULD* be a high-resolution image to be used in full-screen viewers etc.
     """ ;
-    rdfs:seeAlso [
+    skos:example [
         rdfs:label "Full-sized image representation of the Starry Night." ;
         rdfs:comment "file://examples/MediaObject-contentUrl.jsonld" ;
     ] .
@@ -1553,7 +1555,7 @@ _:MediaThumbnailUrlRequiredShape
 
         For ImageObjects, this *SHOULD* be a small image to be used in lists, search results etc.
     """ ;
-    rdfs:seeAlso [
+    skos:example [
         rdfs:label "Both full-sized image and thumbnail of the Starry Night." ;
         rdfs:comment "file://examples/MediaObject-thumbnailUrl.jsonld" ;
     ] .
@@ -1801,7 +1803,7 @@ _:PlaceShape
 
             See PostalAddress for this property’s allowed values.
         """ ;
-        rdfs:seeAlso [
+        skos:example [
             rdfs:label "A place with an address:" ;
             rdfs:comment "file://examples/Place-address.jsonld" ;
         ]
@@ -1842,7 +1844,7 @@ _:PlaceShape
             The Place’s [[!WGS84]] geo coordinates.
             *REQUIRED* if known.
         """ ;
-        rdfs:seeAlso [
+        skos:example [
             rdfs:label "A place with coordinates:" ;
             rdfs:comment "file://examples/Place-geo.jsonld" ;
         ]

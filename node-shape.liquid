@@ -149,8 +149,8 @@ Advisement: Planned for version {{ change['nde:version'] }}: {{ future_text }}. 
         {% endif -%}
     {% endif %}
 
-    {% if property['rdfs:seeAlso'] -%}
-        {% assign examples = [] | concat: property['rdfs:seeAlso'] %}
+    {% if property['skos:example'] -%}
+        {% assign examples = [] | concat: property['skos:example'] %}
 
         {% for example in examples %}
             {% if example['schema:description'] %}{{ example['schema:description'] }}{% endif %}
@@ -162,5 +162,15 @@ Advisement: Planned for version {{ change['nde:version'] }}: {{ future_text }}. 
                 {% render 'nde-example', path: examplePath %}
             </div>
         {% endfor %}
+    {% endif %}
+
+    {% if property['rdfs:seeAlso'] -%}
+        {% assign links = [] | concat: property['rdfs:seeAlso'] %}
+        {% comment %}A link to a section of this spec renders as a local reference, with the section’s title.{% endcomment %}
+        See also:
+        {% for link in links -%}
+            {% assign specSection = link['@id'] | remove_first: 'https://docs.nde.nl/schema-profile/' %}
+            {%- if specSection != link['@id'] and specSection contains '#' %}[[{{ specSection }}]]{% else %}<a href="{{ link['@id'] }}">{{ link['@id'] }}</a>{% endif %}{% unless forloop.last %}, {% endunless %}
+        {%- endfor %}.
     {% endif %}
 {% endfor %}
