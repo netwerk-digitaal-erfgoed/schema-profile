@@ -149,8 +149,8 @@ Advisement: Planned for version {{ change['nde:version'] }}: {{ future_text }}. 
         {% endif -%}
     {% endif %}
 
-    {% if property['rdfs:seeAlso'] -%}
-        {% assign examples = [] | concat: property['rdfs:seeAlso'] %}
+    {% if property['skos:example'] -%}
+        {% assign examples = [] | concat: property['skos:example'] %}
 
         {% for example in examples %}
             {% if example['schema:description'] %}{{ example['schema:description'] }}{% endif %}
