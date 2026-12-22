@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.15.1](https://github.com/netwerk-digitaal-erfgoed/schema-profile/compare/1.15.0...1.15.1) (2026-12-22)
+
+
+### Bug Fixes
+
+* point to und in the language tag messages and give unknown languages their own section ([#326](https://github.com/netwerk-digitaal-erfgoed/schema-profile/issues/326)) ([5ac0bbe](https://github.com/netwerk-digitaal-erfgoed/schema-profile/commit/5ac0bbefa4cbe5ca77fcd95ede059dbf8f322e4e))
+
 ## [1.15.0](https://github.com/netwerk-digitaal-erfgoed/schema-profile/compare/1.14.1...1.15.0) (2026-12-16)
 
 
