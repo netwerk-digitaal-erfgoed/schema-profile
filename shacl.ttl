@@ -707,7 +707,8 @@ _:CreatorShape
 _:NameLanguageShape
     sh:path schema:name ;
     sh:datatype rdf:langString ;
-    sh:message "Geef de naam een taalcode, zoals nl of en, of und als de taal onbekend is."@nl, "Give the name a language tag, such as nl or en, or und if the language is unknown."@en .
+    sh:message "Geef de naam een taalcode, zoals nl of en, of und als de taal onbekend is."@nl, "Give the name a language tag, such as nl or en, or und if the language is unknown."@en ;
+    rdfs:seeAlso <https://docs.nde.nl/schema-profile/#unknown-language> .
 
 _:NameUniqueLangShape
     sh:path schema:name ;
