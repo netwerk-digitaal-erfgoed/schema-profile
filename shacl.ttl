@@ -2109,7 +2109,8 @@ _:DateShape
         When typing literals explicitly (Turtle, N-Triples, or any other RDF serialization), match the datatype to the precision: `xsd:date` for full dates only, `xsd:gYearMonth` for `YYYY-MM`, and `xsd:gYear` for `YYYY`.
         A partial date *MUST NOT* be typed as `xsd:date` (e.g. `"1699"^^xsd:date`), since that is malformed XSD; use `xsd:gYear`, `xsd:gYearMonth`, or `schema:Date` instead.
 
-        A value that is more than a single date *MUST* be an [EDTF](https://www.loc.gov/standards/datetime/) value typed `edtf:EDTF` (`http://id.loc.gov/datatypes/edtf/EDTF`),
+        A value that is more than a single date *MUST* be an EDTF value typed `edtf:EDTF`,
+        where `edtf:` stands for the namespace `http://id.loc.gov/datatypes/edtf/`,
         limited to EDTF Levels 0 and 1. Such a value is one of:
 
         - an interval, such as `"1606-07-15/1607"` for a birth between 15 July 1606 and the end of 1607; either end *MAY* be open (`"../1607"`, `"1606/.."`) or unknown (`"/1607"`, `"1606/"`), but not both;

@@ -8,7 +8,7 @@
 {%- endcomment -%}
 {%- assign label = constraint['rdfs:label'] | default: "" -%}
 {%- if label != "" -%}
-    {{ label | replace: "ISO 8601", "[[!ISO8601]]" }}
+    {{ label | replace: "ISO 8601", "[[!ISO8601]]" | replace: "EDTF date", "[[!EDTF]] date" }}
 {%- elsif constraint.or -%}
     {%- assign shown = '' | split: '' -%}
     {%- for alternative in constraint.or[0] -%}
