@@ -1,5 +1,18 @@
 # Changelog
 
+## [1.15.1](https://github.com/netwerk-digitaal-erfgoed/schema-profile/compare/1.15.0...1.15.1) (2026-12-29)
+
+
+### Bug Fixes
+
+* point to und in the language tag messages and give unknown languages their own section ([#326](https://github.com/netwerk-digitaal-erfgoed/schema-profile/issues/326)) ([5ac0bbe](https://github.com/netwerk-digitaal-erfgoed/schema-profile/commit/5ac0bbefa4cbe5ca77fcd95ede059dbf8f322e4e))
+* warn about missing media only when a manifest is the sole associatedMedia ([#329](https://github.com/netwerk-digitaal-erfgoed/schema-profile/issues/329)) ([0b1bc0b](https://github.com/netwerk-digitaal-erfgoed/schema-profile/commit/0b1bc0b1c586195903be0cc6bdc28ecdd45ed118))
+
+
+### Documentation
+
+* cite EDTF as a normative reference and state its namespace ([#330](https://github.com/netwerk-digitaal-erfgoed/schema-profile/issues/330)) ([34ba6e5](https://github.com/netwerk-digitaal-erfgoed/schema-profile/commit/34ba6e536ceba992e64ce04015e8350be491729d))
+
 ## [1.15.0](https://github.com/netwerk-digitaal-erfgoed/schema-profile/compare/1.14.1...1.15.0) (2026-12-16)
 
 
