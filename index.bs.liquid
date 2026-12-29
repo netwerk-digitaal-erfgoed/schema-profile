@@ -277,7 +277,7 @@ However, to avoid mixed namespaces and enable future-proof interoperability acro
 - *MUST* use the `https://schema.org/` (HTTPS) namespace for newly published datasets;
 - *SHOULD* migrate existing datasets to `https://schema.org/` (HTTPS) as well.
 
-Validation warns about data in the `http://schema.org/` namespace.
+<span id="https-namespace"></span><span id="type-https-namespace"></span>Validation warns about data in the `http://schema.org/` namespace.
 From [[#v2|version 2.0]], all data *MUST* use `https://schema.org/`, and validation will reject `http://schema.org/`.
 
 Both `https://schema.org/` and `http://schema.org/` *MUST* be accepted by consumers.
@@ -290,7 +290,7 @@ See [[#json-ld-context]] for how to override this when processing JSON-LD.
 Language {#language}
 ----------
 
-For all name and description values, their language *MUST* be specified.
+<span id="name-language"></span><span id="language-tag"></span>For all name and description values, their language *MUST* be specified.
 The language *MUST* be expressed as a well-formed language tag according to [[!BCP47]], such as ‘nl’ (language only) or ‘nl-NL’ (including region).
 Validation warns about a tag that is not well-formed, such as ‘dutch’ or ‘nederlands’, and will reject it from [[#v2|version 2.0]].
 
@@ -308,7 +308,7 @@ Even if only one language is available, the language *MUST* be specified.
     {% render 'nde-example', path: 'examples/language-single.jsonld', lineHighlight: '5-8' %}
 </div>
 
-Each language *MUST* occur only once, so only a single value per language is allowed.
+<span id="name-unique-language"></span>Each language *MUST* occur only once, so only a single value per language is allowed.
 For `description`, `abstract`, `text` and `copyrightNotice`, validation warns about a repeated language,
 and will reject it from [[#v2|version 2.0]].
 Why: [The publisher resolves ambiguity](https://docs.nde.nl/requirements/modelling-principles#publisher-resolves-ambiguity).
@@ -408,7 +408,7 @@ Reference terms {#reference-terms}
 {{ definedTermShape.description | replace: "language-tagged", "[[#language|language-tagged]]" }}
 Why: [State it; don’t make consumers infer it](https://docs.nde.nl/requirements/modelling-principles#state-it).
 
-[=Term=] URIs *MUST* be dereferenceable, which means that consumers can retrieve the term’s definition either:
+<span id="sameAs-term"></span><span id="sameAs-values"></span><span id="sameAs-value"></span><span id="DefinedTerm-sameAs-values"></span><span id="DefinedTerm-sameAs-value"></span>[=Term=] URIs *MUST* be dereferenceable, which means that consumers can retrieve the term’s definition either:
 
 - through the [Network of Terms](https://termennetwerk.netwerkdigitaalerfgoed.nl/en/lookup);
 - by directly resolving its URI.
@@ -482,7 +482,7 @@ Each record *MUST* be typed as one of the following classes:
 - [[#Organization|Organization]]
 - [[#Place|Place]].
 
-A Person, Organization or Place *MAY* be a blank node when it is the value of another property, such as a [[#CreativeWork-creator|creator]].
+<span id="record-uri"></span>A Person, Organization or Place *MAY* be a blank node when it is the value of another property, such as a [[#CreativeWork-creator|creator]].
 Validation warns about a standalone Person, Organization or Place that is a blank node.
 From [[#v2|version 2.0]], such a record *MUST* be identified by a URI, as a CreativeWork already is, and validation will reject the blank node.
 Why: [Identify with persistent HTTP IRIs](https://docs.nde.nl/requirements/modelling-principles#persistent-iris).
