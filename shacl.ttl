@@ -4,10 +4,11 @@
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix schema: <https://schema.org/> .
 @prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shapes: <https://docs.nde.nl/schema-profile/#> .
 @prefix skos: <http://www.w3.org/2004/02/skos/core#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
-_:CreativeWorkShape
+shapes:CreativeWork
     a sh:NodeShape ;
     sh:targetClass schema:CreativeWork ;
     sh:nodeKind sh:IRI ;
@@ -28,45 +29,78 @@ _:CreativeWorkShape
         For more fine-grained typing, [[#CreativeWork-additionalType]] *SHOULD* be used.
     """ ;
     sh:property
-        _:NameLanguageShape ,
-        _:NameUniqueLangShape ,
-        [
-            sh:path schema:name ;
-            sh:minCount 1 ;
-            sh:message "Geef een naam."@nl, "Give a name."@en ;
-            sh:description """
+        shapes:name-language ,
+        shapes:name-unique-language ,
+        shapes:CreativeWork-name-required ,
+        shapes:CreativeWork-sdDatePublished-value ,
+        shapes:CreativeWork-sdDatePublished-count ,
+        shapes:CreativeWork-isPartOf-value ,
+        shapes:CreativeWork-associatedMedia-value ,
+        shapes:CreativeWork-creator-value ,
+        shapes:CreativeWork-identifier-value ,
+        shapes:CreativeWork-additionalType-value ,
+        shapes:CreativeWork-description-language ,
+        shapes:CreativeWork-abstract-language ,
+        shapes:CreativeWork-text-language ,
+        shapes:CreativeWork-size-value ,
+        shapes:CreativeWork-size-unique-language ,
+        shapes:CreativeWork-size-plain-string ,
+        shapes:CreativeWork-contentLocation-value ,
+        shapes:CreativeWork-temporalCoverage-value ,
+        shapes:CreativeWork-temporalCoverage-date-datatype ,
+        shapes:CreativeWork-temporalCoverage-single-date ,
+        shapes:CreativeWork-locationCreated-value ,
+        shapes:CreativeWork-dateCreated-value ,
+        shapes:CreativeWork-dateCreated-count ,
+        shapes:CreativeWork-dateCreated-single-date ,
+        shapes:CreativeWork-about-value ,
+        shapes:CreativeWork-material-value ,
+        shapes:CreativeWork-genre-value ,
+        shapes:CreativeWork-dateCreated-calendar-date ,
+        shapes:CreativeWork-temporalCoverage-calendar-date ,
+        shapes:CreativeWork-description-unique-language ,
+        shapes:CreativeWork-abstract-unique-language ,
+        shapes:CreativeWork-text-unique-language ,
+        shapes:CreativeWork-contentLocation-type ,
+        shapes:CreativeWork-locationCreated-type .
+
+shapes:CreativeWork-name-required
+    sh:path schema:name ;
+    sh:minCount 1 ;
+    sh:message "Geef een naam."@nl, "Give a name."@en ;
+    sh:description """
                 The CreativeWork’s name or title, assigned either by its creator, collection managers or by others.
             """ ;
-            skos:example [
-                rdfs:label "A language-tagged name" ;
-                rdfs:comment "file://examples/CreativeWork-name.jsonld" ;
-            ]
-        ] ,
+    skos:example [
+        rdfs:label "A language-tagged name" ;
+        rdfs:comment "file://examples/CreativeWork-name.jsonld" ;
+    ] .
+
+shapes:CreativeWork-sdDatePublished-value
+    a sh:PropertyShape ;
+    sh:path schema:sdDatePublished ;
+    sh:message "Geef de datum waarop het record voor het laatst is gewijzigd (sdDatePublished) in ISO 8601-formaat: YYYY-MM-DD of YYYY-MM-DDThh:mm:ssZ."@nl, "Give the date on which the record was last changed (sdDatePublished) in ISO 8601 format: YYYY-MM-DD or YYYY-MM-DDThh:mm:ssZ."@en ;
+    sh:or (
         [
-            a sh:PropertyShape ;
-            sh:path schema:sdDatePublished ;
-            sh:message "Geef de datum waarop het record voor het laatst is gewijzigd (sdDatePublished) in ISO 8601-formaat: YYYY-MM-DD of YYYY-MM-DDThh:mm:ssZ."@nl, "Give the date on which the record was last changed (sdDatePublished) in ISO 8601 format: YYYY-MM-DD or YYYY-MM-DDThh:mm:ssZ."@en ;
-            sh:or (
-                [
-                    sh:datatype xsd:date ;
-                    sh:pattern "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" ;
-                ]
-                # A JSON-LD context types every value of the property schema:Date, a date and time included.
-                # Unlike for xsd:date, the validator does not check a schema:Date, so the pattern bounds month, day and time.
-                [
-                    sh:datatype schema:Date ;
-                    sh:pattern "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])(T([01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9](Z|[+-][0-9]{2}:[0-9]{2})?)?$" ;
-                ]
-                [
-                    sh:datatype xsd:dateTime ;
-                    sh:pattern "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(Z|[+-][0-9]{2}:[0-9]{2})?$" ;
-                ]
-                [
-                    sh:datatype schema:DateTime ;
-                    sh:pattern "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])T([01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9](Z|[+-][0-9]{2}:[0-9]{2})?$" ;
-                ]
-            ) ;
-            sh:description """
+            sh:datatype xsd:date ;
+            sh:pattern "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" ;
+        ]
+        # A JSON-LD context types every value of the property schema:Date, a date and time included.
+        # Unlike for xsd:date, the validator does not check a schema:Date, so the pattern bounds month, day and time.
+        [
+            sh:datatype schema:Date ;
+            sh:pattern "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])(T([01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9](Z|[+-][0-9]{2}:[0-9]{2})?)?$" ;
+        ]
+        [
+            sh:datatype xsd:dateTime ;
+            sh:pattern "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(Z|[+-][0-9]{2}:[0-9]{2})?$" ;
+        ]
+        [
+            sh:datatype schema:DateTime ;
+            sh:pattern "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])T([01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9](Z|[+-][0-9]{2}:[0-9]{2})?$" ;
+        ]
+    ) ;
+    sh:description """
                 The date when the [=metadata record=] was last changed.
 
                 The value *MUST* be in ISO 8601 format: `YYYY-MM-DD` or `YYYY-MM-DDThh:mm:ssZ`.
@@ -74,22 +108,22 @@ _:CreativeWorkShape
                 In JSON-LD, a plain string is enough, because it is automatically typed as `schema:Date`, which accepts both forms.
                 When typing literals explicitly, use `xsd:date` or `schema:Date` for a date, and `xsd:dateTime` or `schema:DateTime` for a date and time.
             """ ;
-            skos:example [
-                rdfs:label "A record last changed on 1 March 2024 at 9:30 UTC:" ;
-                rdfs:comment "file://examples/CreativeWork-sdDatePublished.jsonld" ;
-            ] ;
-        ] ,
-        [
-            sh:path schema:sdDatePublished ;
-            sh:minCount 1 ;
-            sh:maxCount 1 ;
-            sh:message "Geef precies één datum waarop het record voor het laatst is gewijzigd (sdDatePublished)."@nl, "Give exactly one date on which the record was last changed (sdDatePublished)."@en ;
-        ] ,
-        [
-            sh:path schema:isPartOf ;
-            sh:nodeKind sh:IRI ;
-            sh:message "Gebruik de URI van de dataset als waarde van isPartOf."@nl, "Use the dataset’s URI as the value of isPartOf."@en ;
-            sh:description """
+    skos:example [
+        rdfs:label "A record last changed on 1 March 2024 at 9:30 UTC:" ;
+        rdfs:comment "file://examples/CreativeWork-sdDatePublished.jsonld" ;
+    ] .
+
+shapes:CreativeWork-sdDatePublished-count
+    sh:path schema:sdDatePublished ;
+    sh:minCount 1 ;
+    sh:maxCount 1 ;
+    sh:message "Geef precies één datum waarop het record voor het laatst is gewijzigd (sdDatePublished)."@nl, "Give exactly one date on which the record was last changed (sdDatePublished)."@en .
+
+shapes:CreativeWork-isPartOf-value
+    sh:path schema:isPartOf ;
+    sh:nodeKind sh:IRI ;
+    sh:message "Gebruik de URI van de dataset als waarde van isPartOf."@nl, "Use the dataset’s URI as the value of isPartOf."@en ;
+    sh:description """
                 The dataset(s) that the CreativeWork is part of.
                 *REQUIRED* if the CreativeWork is part of one or more datasets.
 
@@ -105,20 +139,20 @@ _:CreativeWorkShape
                 In that case, the value’s type will be something other than `Dataset`.
                 This usage is out of scope for this document.
                 """ ;
-            skos:example [
-                rdfs:label "Indicating the dataset that the CreativeWork is part of:" ;
-                rdfs:comment "file://examples/CreativeWork-isPartOf.jsonld" ;
-            ]
-        ] ,
-        [
-            a sh:PropertyShape ;
-            sh:path schema:associatedMedia ;
-            sh:message "Gebruik een MediaObject met license, contentUrl en thumbnailUrl, of een IIIF Presentation-manifest met license en encodingFormat."@nl, "Use a MediaObject with license, contentUrl and thumbnailUrl, or an IIIF Presentation manifest with license and encodingFormat."@en ;
-            sh:or (
-                [ sh:node _:MediaObjectShape ]
-                [ sh:node _:IIIFPresentationManifestShape ; rdfs:label "IIIF Presentation manifest" ]
-            ) ;
-            sh:description """
+    skos:example [
+        rdfs:label "Indicating the dataset that the CreativeWork is part of:" ;
+        rdfs:comment "file://examples/CreativeWork-isPartOf.jsonld" ;
+    ] .
+
+shapes:CreativeWork-associatedMedia-value
+    a sh:PropertyShape ;
+    sh:path schema:associatedMedia ;
+    sh:message "Gebruik een MediaObject met license, contentUrl en thumbnailUrl, of een IIIF Presentation-manifest met license en encodingFormat."@nl, "Use a MediaObject with license, contentUrl and thumbnailUrl, or an IIIF Presentation manifest with license and encodingFormat."@en ;
+    sh:or (
+        [ sh:node _:MediaObjectShape ]
+        [ sh:node _:IIIFPresentationManifestShape ; rdfs:label "IIIF Presentation manifest" ]
+    ) ;
+    sh:description """
                 One or more media objects that represent the CreativeWork.
                 *REQUIRED* if at least one media object is available.
 
@@ -139,23 +173,23 @@ _:CreativeWorkShape
 
                 See MediaObject for this property’s allowed values.
             """;
-            skos:example [
-                rdfs:label "An image representation of the Starry Night:" ;
-                rdfs:comment "file://examples/CreativeWork-associatedMedia.jsonld" ;
-            ] , [
-                rdfs:label "IIIF Presentation manifest as `associatedMedia`:" ;
-                rdfs:comment "file://examples/CreativeWork-IIIF-Presentation.jsonld" ;
-            ]
-        ] ,
-        [
-            sh:path schema:creator ;
-            sh:message "Gebruik een Person of Organization als maker, of een maker zonder type met een naam met taalcode."@nl, "Use a Person or Organization as creator, or an untyped creator with a language-tagged name."@en ;
-            sh:or (
-                [ sh:class schema:Person ]
-                [ sh:class schema:Organization ]
-                [ sh:node _:CreatorShape ]
-            ) ;
-            sh:description """
+    skos:example [
+        rdfs:label "An image representation of the Starry Night:" ;
+        rdfs:comment "file://examples/CreativeWork-associatedMedia.jsonld" ;
+    ] , [
+        rdfs:label "IIIF Presentation manifest as `associatedMedia`:" ;
+        rdfs:comment "file://examples/CreativeWork-IIIF-Presentation.jsonld" ;
+    ] .
+
+shapes:CreativeWork-creator-value
+    sh:path schema:creator ;
+    sh:message "Gebruik een Person of Organization als maker, of een maker zonder type met een naam met taalcode."@nl, "Use a Person or Organization as creator, or an untyped creator with a language-tagged name."@en ;
+    sh:or (
+        [ sh:class schema:Person ]
+        [ sh:class schema:Organization ]
+        [ sh:node _:CreatorShape ]
+    ) ;
+    sh:description """
                 The person(s) or organization(s) that had a role in the production of the CreativeWork.
                 *REQUIRED* if the creator is known.
 
@@ -174,30 +208,30 @@ _:CreativeWorkShape
 
                 The creator *MUST* be a Person or Organization, in one of the following forms (most to least preferred):
             """ ;
-            skos:example [
-                schema:description "If a public term (an authority record) is available for the creator, it *MUST* be [[#reference-terms|referenced]] via `sameAs`." ;
-                rdfs:label "A creator referenced by an authority record:" ;
-                rdfs:comment "file://examples/CreativeWork-creator.jsonld" ;
-            ] , [
-                schema:description "When no public term is available, give a plain Person or Organization with a `name`." ;
-                rdfs:label "A creator without a public term:" ;
-                rdfs:comment "file://examples/CreativeWork-creator-person.jsonld" ;
-            ] , [
-                schema:description "When it is unknown whether the creator is a person or organization, the type *MAY* be omitted; a `name` is still required." ;
-                rdfs:label "A creator of unknown type:" ;
-                rdfs:comment "file://examples/CreativeWork-creator-untyped.jsonld" ;
-            ]
-        ] ,
-        [
-            a sh:PropertyShape ;
-            sh:path schema:identifier ;
-            sh:message "Gebruik een tekst of een PropertyValue als identifier."@nl, "Use a string or a PropertyValue as identifier."@en ;
-            sh:or (
-              [ sh:datatype xsd:string ]
-              [ sh:class schema:PropertyValue ]
-          ) ;
-            sh:minCount 0 ;
-            sh:description """
+    skos:example [
+        schema:description "If a public term (an authority record) is available for the creator, it *MUST* be [[#reference-terms|referenced]] via `sameAs`." ;
+        rdfs:label "A creator referenced by an authority record:" ;
+        rdfs:comment "file://examples/CreativeWork-creator.jsonld" ;
+    ] , [
+        schema:description "When no public term is available, give a plain Person or Organization with a `name`." ;
+        rdfs:label "A creator without a public term:" ;
+        rdfs:comment "file://examples/CreativeWork-creator-person.jsonld" ;
+    ] , [
+        schema:description "When it is unknown whether the creator is a person or organization, the type *MAY* be omitted; a `name` is still required." ;
+        rdfs:label "A creator of unknown type:" ;
+        rdfs:comment "file://examples/CreativeWork-creator-untyped.jsonld" ;
+    ] .
+
+shapes:CreativeWork-identifier-value
+      a sh:PropertyShape ;
+      sh:path schema:identifier ;
+      sh:message "Gebruik een tekst of een PropertyValue als identifier."@nl, "Use a string or a PropertyValue as identifier."@en ;
+      sh:or (
+        [ sh:datatype xsd:string ]
+        [ sh:class schema:PropertyValue ]
+    ) ;
+      sh:minCount 0 ;
+      sh:description """
                 A unique identifier for the CreativeWork,
                 usually an assigned alphanumeric string.
 
@@ -205,21 +239,21 @@ _:CreativeWorkShape
                 Note that this is different from the CreativeWork’s URI.
                 A CreativeWork *MAY* have more than one identifier; each value *MUST* be either a string or a [schema:PropertyValue](https://schema.org/PropertyValue).
             """;
-            skos:example [
-                rdfs:label "A string as identifier:" ;
-                rdfs:comment "file://examples/CreativeWork-identifier-string.jsonld" ;
-            ] , [
-                rdfs:label "A structured PropertyValue as identifier:" ;
-                rdfs:comment "file://examples/CreativeWork-identifier-structured.jsonld" ;
-            ]
-        ] ,
-        [
-            a sh:PropertyShape ;
-            sh:path schema:additionalType ;
-            sh:message "Gebruik een DefinedTerm met een naam met taalcode als aanvullend type (additionalType)."@nl, "Use a DefinedTerm with a language-tagged name as additional type (additionalType)."@en ;
-            sh:node _:DefinedTermShape ;
-            sh:minCount 0 ;
-            sh:description """
+      skos:example [
+          rdfs:label "A string as identifier:" ;
+          rdfs:comment "file://examples/CreativeWork-identifier-string.jsonld" ;
+      ] , [
+          rdfs:label "A structured PropertyValue as identifier:" ;
+          rdfs:comment "file://examples/CreativeWork-identifier-structured.jsonld" ;
+      ] .
+
+shapes:CreativeWork-additionalType-value
+    a sh:PropertyShape ;
+    sh:path schema:additionalType ;
+    sh:message "Gebruik een DefinedTerm met een naam met taalcode als aanvullend type (additionalType)."@nl, "Use a DefinedTerm with a language-tagged name as additional type (additionalType)."@en ;
+    sh:node _:DefinedTermShape ;
+    sh:minCount 0 ;
+    sh:description """
                 Additional types for the CreativeWork
                 from vocabularies other than Schema.org, such as Getty AAT.
 
@@ -230,48 +264,48 @@ _:CreativeWorkShape
                 The value *MUST* reference a term, modeled as a `DefinedTerm` (see [[#reference-terms]]).
                 Because `schema:additionalType` expects a `URL`, the `DefinedTerm` node *MUST* also be co-typed as `URL` (`"@type": ["DefinedTerm", "URL"]`).
             """ ;
-            skos:example [
-                rdfs:label "The Starry Night is both a Schema.org Painting and an AAT painting:" ;
-                rdfs:comment "file://examples/CreativeWork-additionalType.jsonld" ;
-            ]
-        ] ,
-        [
-            a sh:PropertyShape ;
-            sh:path schema:description ;
-            sh:datatype rdf:langString ;
-            sh:message "Geef de beschrijving een taalcode, zoals nl of en, of und als de taal onbekend is."@nl, "Give the description a language tag, such as nl or en, or und if the language is unknown."@en ;
-            sh:minCount 0 ;
-            sh:description """
+    skos:example [
+        rdfs:label "The Starry Night is both a Schema.org Painting and an AAT painting:" ;
+        rdfs:comment "file://examples/CreativeWork-additionalType.jsonld" ;
+    ] .
+
+shapes:CreativeWork-description-language
+    a sh:PropertyShape ;
+    sh:path schema:description ;
+    sh:datatype rdf:langString ;
+    sh:message "Geef de beschrijving een taalcode, zoals nl of en, of und als de taal onbekend is."@nl, "Give the description a language tag, such as nl or en, or und if the language is unknown."@en ;
+    sh:minCount 0 ;
+    sh:description """
                 A full description of the CreativeWork.
             """ ;
-            skos:example [
-                rdfs:label "A description of the Starry Night:" ;
-                rdfs:comment "file://examples/CreativeWork-description.jsonld" ;
-            ]
-        ] ,
-        [
-            a sh:PropertyShape ;
-            sh:path schema:abstract ;
-            sh:datatype rdf:langString ;
-            sh:message "Geef de samenvatting een taalcode, zoals nl of en, of und als de taal onbekend is."@nl, "Give the abstract a language tag, such as nl or en, or und if the language is unknown."@en ;
-            sh:minCount 0 ;
-            sh:description """
+    skos:example [
+        rdfs:label "A description of the Starry Night:" ;
+        rdfs:comment "file://examples/CreativeWork-description.jsonld" ;
+    ] .
+
+shapes:CreativeWork-abstract-language
+    a sh:PropertyShape ;
+    sh:path schema:abstract ;
+    sh:datatype rdf:langString ;
+    sh:message "Geef de samenvatting een taalcode, zoals nl of en, of und als de taal onbekend is."@nl, "Give the abstract a language tag, such as nl or en, or und if the language is unknown."@en ;
+    sh:minCount 0 ;
+    sh:description """
                 A one-sentence summary of the CreativeWork.
 
                 The abstract *SHOULD* be free of jargon and abbreviations so it can be understood by others.
             """ ;
-            skos:example [
-                rdfs:label "A single-sentence abstract:" ;
-                rdfs:comment "file://examples/CreativeWork-abstract.jsonld" ;
-            ]
-        ] ,
-        [
-            a sh:PropertyShape ;
-            sh:path schema:text ;
-            sh:datatype rdf:langString ;
-            sh:message "Geef de tekst een taalcode, zoals nl of en, of und als de taal onbekend is."@nl, "Give the text a language tag, such as nl or en, or und if the language is unknown."@en ;
-            sh:minCount 0 ;
-            sh:description """
+    skos:example [
+        rdfs:label "A single-sentence abstract:" ;
+        rdfs:comment "file://examples/CreativeWork-abstract.jsonld" ;
+    ] .
+
+shapes:CreativeWork-text-language
+    a sh:PropertyShape ;
+    sh:path schema:text ;
+    sh:datatype rdf:langString ;
+    sh:message "Geef de tekst een taalcode, zoals nl of en, of und als de taal onbekend is."@nl, "Give the text a language tag, such as nl or en, or und if the language is unknown."@en ;
+    sh:minCount 0 ;
+    sh:description """
                 The complete textual content of the CreativeWork,
                 primarily used for search indexing and discovery.
 
@@ -282,22 +316,22 @@ _:CreativeWorkShape
                 Note that this property contains plain text only, without preserving structural elements
                 like paragraphs, headings or the relationship between text and embedded media.
             """ ;
-            skos:example [
-                rdfs:label "A story:" ;
-                rdfs:comment "file://examples/CreativeWork-text.jsonld" ;
-            ] ;
-        ] ,
-        [
-            a sh:PropertyShape ;
-            sh:path schema:size ;
-            sh:message "Gebruik een tekst of een QuantitativeValue met value, valueReference en unitCode of unitText als afmeting."@nl, "Use a text or a QuantitativeValue with value, valueReference and unitCode or unitText as size."@en ;
-            sh:or (
-                [ sh:datatype rdf:langString ]
-                [ sh:datatype xsd:string ]
-                [ sh:node _:QuantitativeValueShape ]
-            ) ;
-            sh:minCount 0 ;
-            sh:description """
+    skos:example [
+        rdfs:label "A story:" ;
+        rdfs:comment "file://examples/CreativeWork-text.jsonld" ;
+    ] .
+
+shapes:CreativeWork-size-value
+    a sh:PropertyShape ;
+    sh:path schema:size ;
+    sh:message "Gebruik een tekst of een QuantitativeValue met value, valueReference en unitCode of unitText als afmeting."@nl, "Use a text or a QuantitativeValue with value, valueReference and unitCode or unitText as size."@en ;
+    sh:or (
+        [ sh:datatype rdf:langString ]
+        [ sh:datatype xsd:string ]
+        [ sh:node _:QuantitativeValueShape ]
+    ) ;
+    sh:minCount 0 ;
+    sh:description """
                 The physical size of the CreativeWork.
 
                 The CreativeWork *SHOULD* have a display statement:
@@ -314,66 +348,66 @@ _:CreativeWorkShape
                 and consumers looking for measurements *MUST* ignore the literal values.
                 Why: [Text for people, structured values for software](https://docs.nde.nl/requirements/modelling-principles#text-and-structure).
             """;
-            skos:example [
-                rdfs:label "The dimensions of Van Gogh’s Starry Night as a display statement:" ;
-                rdfs:comment "file://examples/CreativeWork-size.jsonld" ;
-            ] , [
-                rdfs:label "The same dimensions, additionally as machine-readable measurements:" ;
-                rdfs:comment "file://examples/CreativeWork-size-structured.jsonld" ;
-            ] , [
-                rdfs:label "A measurement whose dimension and unit have no known term:" ;
-                rdfs:comment "file://examples/CreativeWork-size-labels.jsonld" ;
-            ] ;
-        ] ,
-        [
-            sh:path schema:size ;
-            sh:uniqueLang true ;
-            sh:message "Gebruik maximaal één afmeting per taal."@nl, "Use at most one size per language."@en ;
-        ] ,
-        # A Warning for now: a plain string conformed until now, so it must not turn data into a violation.
-        [
-            sh:path schema:size ;
-            sh:not [ sh:datatype xsd:string ] ;
-            sh:severity sh:Warning ;
-            nde:futureChange [
-                nde:version "2.0" ;
-                sh:severity sh:Violation ;
-                rdfs:label "`xsd:string` niet meer toegestaan"@nl, "`xsd:string` no longer allowed"@en ;
-            ] ;
-            sh:message "Geef de afmeting als tekst met taallabel of als QuantitativeValue, niet als tekst zonder taal."@nl, "Give the size as a language-tagged string or a QuantitativeValue, not as a string without a language."@en ;
-        ] ,
-        [
-            a sh:PropertyShape ;
-            sh:path schema:contentLocation ;
-            sh:message "Gebruik een Place met een naam met taalcode als afgebeelde locatie (contentLocation)."@nl, "Use a Place with a language-tagged name as content location (contentLocation)."@en ;
-            sh:node _:PlaceShape ;
-            sh:minCount 0 ;
-            sh:description """
+    skos:example [
+        rdfs:label "The dimensions of Van Gogh’s Starry Night as a display statement:" ;
+        rdfs:comment "file://examples/CreativeWork-size.jsonld" ;
+    ] , [
+        rdfs:label "The same dimensions, additionally as machine-readable measurements:" ;
+        rdfs:comment "file://examples/CreativeWork-size-structured.jsonld" ;
+    ] , [
+        rdfs:label "A measurement whose dimension and unit have no known term:" ;
+        rdfs:comment "file://examples/CreativeWork-size-labels.jsonld" ;
+    ] .
+
+shapes:CreativeWork-size-unique-language
+    sh:path schema:size ;
+    sh:uniqueLang true ;
+    sh:message "Gebruik maximaal één afmeting per taal."@nl, "Use at most one size per language."@en .
+
+# A Warning for now: a plain string conformed until now, so it must not turn data into a violation.
+shapes:CreativeWork-size-plain-string
+    sh:path schema:size ;
+    sh:not [ sh:datatype xsd:string ] ;
+    sh:severity sh:Warning ;
+    nde:futureChange [
+        nde:version "2.0" ;
+        sh:severity sh:Violation ;
+        rdfs:label "`xsd:string` niet meer toegestaan"@nl, "`xsd:string` no longer allowed"@en ;
+    ] ;
+    sh:message "Geef de afmeting als tekst met taallabel of als QuantitativeValue, niet als tekst zonder taal."@nl, "Give the size as a language-tagged string or a QuantitativeValue, not as a string without a language."@en .
+
+shapes:CreativeWork-contentLocation-value
+    a sh:PropertyShape ;
+    sh:path schema:contentLocation ;
+    sh:message "Gebruik een Place met een naam met taalcode als afgebeelde locatie (contentLocation)."@nl, "Use a Place with a language-tagged name as content location (contentLocation)."@en ;
+    sh:node shapes:Place ;
+    sh:minCount 0 ;
+    sh:description """
                 The location(s) depicted or described in the CreativeWork.
 
                 For example, the location in a photograph or painting.
 
                 The value *MUST* be a Place. See Place for this property’s allowed values.
             """ ;
-            skos:example [
-                rdfs:label "Van Gogh’s painting The Starry Night:" ;
-                rdfs:comment "file://examples/CreativeWork-contentLocation.jsonld" ;
-            ] ;
-        ] ,
-        [
-            a sh:PropertyShape ;
-            sh:path schema:temporalCoverage ;
-            sh:message "Gebruik een ISO 8601-datum of -interval (zoals 2011 of 2011/2012), een EDTF-waarde met datatype edtf:EDTF (zoals 1953?) of een DefinedTerm met een naam met taalcode als periode (temporalCoverage)."@nl, "Use an ISO 8601 date or interval (such as 2011 or 2011/2012), an EDTF value typed edtf:EDTF (such as 1953?) or a DefinedTerm with a language-tagged name as temporal coverage (temporalCoverage)."@en ;
-            sh:or (
-                [ sh:node _:DefinedTermShape ]
-                [ sh:nodeKind sh:IRI ; sh:pattern "^https?://" ]
-                [ sh:pattern "^(-?([1-9]\\d{3,}|0\\d{3})(-\\d{2}(-\\d{2}(T\\d{2}:\\d{2}(:\\d{2})?)?)?)?|\\.\\.)(/(-?([1-9]\\d{3,}|0\\d{3})(-\\d{2}(-\\d{2}(T\\d{2}:\\d{2}(:\\d{2})?)?)?)?|\\d{2}(-\\d{2})?|\\.\\.))?$" ;
-                  sh:not [ sh:datatype edtf:EDTF ] ;
-                  rdfs:label "ISO 8601 date or interval" ]
-                [ sh:node _:EdtfShape ]
-            ) ;
-            sh:minCount 0 ;
-            sh:description """
+    skos:example [
+        rdfs:label "Van Gogh’s painting The Starry Night:" ;
+        rdfs:comment "file://examples/CreativeWork-contentLocation.jsonld" ;
+    ] .
+
+shapes:CreativeWork-temporalCoverage-value
+    a sh:PropertyShape ;
+    sh:path schema:temporalCoverage ;
+    sh:message "Gebruik een ISO 8601-datum of -interval (zoals 2011 of 2011/2012), een EDTF-waarde met datatype edtf:EDTF (zoals 1953?) of een DefinedTerm met een naam met taalcode als periode (temporalCoverage)."@nl, "Use an ISO 8601 date or interval (such as 2011 or 2011/2012), an EDTF value typed edtf:EDTF (such as 1953?) or a DefinedTerm with a language-tagged name as temporal coverage (temporalCoverage)."@en ;
+    sh:or (
+        [ sh:node _:DefinedTermShape ]
+        [ sh:nodeKind sh:IRI ; sh:pattern "^https?://" ]
+        [ sh:pattern "^(-?([1-9]\\d{3,}|0\\d{3})(-\\d{2}(-\\d{2}(T\\d{2}:\\d{2}(:\\d{2})?)?)?)?|\\.\\.)(/(-?([1-9]\\d{3,}|0\\d{3})(-\\d{2}(-\\d{2}(T\\d{2}:\\d{2}(:\\d{2})?)?)?)?|\\d{2}(-\\d{2})?|\\.\\.))?$" ;
+          sh:not [ sh:datatype edtf:EDTF ] ;
+          rdfs:label "ISO 8601 date or interval" ]
+        [ sh:node _:EdtfShape ]
+    ) ;
+    sh:minCount 0 ;
+    sh:description """
                 The period that the content applies to,
                 i.e. the time period(s) that the CreativeWork describes or depicts.
 
@@ -399,62 +433,62 @@ _:CreativeWorkShape
                 A bare HTTP(S) URI is allowed only for backward compatibility
                 and *SHOULD NOT* be used in new data.
             """ ;
-            skos:example [
-                rdfs:label "An ISO 8601 interval:" ;
-                rdfs:comment "file://examples/CreativeWork-temporalCoverage.jsonld" ;
-            ] , [
-                rdfs:label "A period referenced as a DefinedTerm:" ;
-                rdfs:comment "file://examples/CreativeWork-temporalCoverage-term.jsonld" ;
-            ] ;
-        ] ,
-        # The ISO 8601 option above is a bare pattern, so it also accepts "2011"@nl and "2011"^^xsd:int.
-        # A Warning for now, because those conform today. EDTF values pass here through _:DateShape.
-        [
-            a sh:PropertyShape ;
-            sh:path schema:temporalCoverage ;
-            sh:or (
-                [ sh:nodeKind sh:BlankNodeOrIRI ]
-                [ sh:datatype xsd:string ]
-                [ sh:node _:DateShape ]
-            ) ;
-            sh:severity sh:Warning ;
-            nde:futureChange [
-                nde:version "2.0" ;
-                sh:severity sh:Violation ;
-                rdfs:label "datums zonder taalcode of ander datatype dan een datum"@nl, "dates without a language tag or a non-date datatype"@en ;
-            ] ;
-            sh:message "Geef een datum als periode (temporalCoverage) als tekst zonder taalcode, of met een datumdatatype zoals xsd:gYear of edtf:EDTF."@nl, "Give a date as temporal coverage (temporalCoverage) as a string without a language tag, or with a date datatype such as xsd:gYear or edtf:EDTF."@en ;
-        ] ,
-        [
-            sh:path schema:temporalCoverage ;
-            sh:not _:EdtfSingleDateShape ;
-            sh:severity sh:Warning ;
-            sh:message "Geef een enkele datum als ISO 8601-datum zonder datatype edtf:EDTF."@nl, "Give a single date as an ISO 8601 date, not typed edtf:EDTF."@en ;
-        ] ,
-        [
-            a sh:PropertyShape ;
-            sh:path schema:locationCreated ;
-            sh:message "Gebruik een Place met een naam met taalcode als plaats van vervaardiging (locationCreated)."@nl, "Use a Place with a language-tagged name as location of creation (locationCreated)."@en ;
-            sh:node _:PlaceShape ;
-            sh:minCount 0 ;
-            sh:description """
+    skos:example [
+        rdfs:label "An ISO 8601 interval:" ;
+        rdfs:comment "file://examples/CreativeWork-temporalCoverage.jsonld" ;
+    ] , [
+        rdfs:label "A period referenced as a DefinedTerm:" ;
+        rdfs:comment "file://examples/CreativeWork-temporalCoverage-term.jsonld" ;
+    ] .
+
+# The ISO 8601 option above is a bare pattern, so it also accepts "2011"@nl and "2011"^^xsd:int.
+# A Warning for now, because those conform today. EDTF values pass here through _:DateShape.
+shapes:CreativeWork-temporalCoverage-date-datatype
+    a sh:PropertyShape ;
+    sh:path schema:temporalCoverage ;
+    sh:or (
+        [ sh:nodeKind sh:BlankNodeOrIRI ]
+        [ sh:datatype xsd:string ]
+        [ sh:node _:DateShape ]
+    ) ;
+    sh:severity sh:Warning ;
+    nde:futureChange [
+        nde:version "2.0" ;
+        sh:severity sh:Violation ;
+        rdfs:label "datums zonder taalcode of ander datatype dan een datum"@nl, "dates without a language tag or a non-date datatype"@en ;
+    ] ;
+    sh:message "Geef een datum als periode (temporalCoverage) als tekst zonder taalcode, of met een datumdatatype zoals xsd:gYear of edtf:EDTF."@nl, "Give a date as temporal coverage (temporalCoverage) as a string without a language tag, or with a date datatype such as xsd:gYear or edtf:EDTF."@en .
+
+shapes:CreativeWork-temporalCoverage-single-date
+    sh:path schema:temporalCoverage ;
+    sh:not _:EdtfSingleDateShape ;
+    sh:severity sh:Warning ;
+    sh:message "Geef een enkele datum als ISO 8601-datum zonder datatype edtf:EDTF."@nl, "Give a single date as an ISO 8601 date, not typed edtf:EDTF."@en .
+
+shapes:CreativeWork-locationCreated-value
+    a sh:PropertyShape ;
+    sh:path schema:locationCreated ;
+    sh:message "Gebruik een Place met een naam met taalcode als plaats van vervaardiging (locationCreated)."@nl, "Use a Place with a language-tagged name as location of creation (locationCreated)."@en ;
+    sh:node shapes:Place ;
+    sh:minCount 0 ;
+    sh:description """
                 The location(s) where the CreativeWork was created
                 (which may be different from its contentLocation).
 
                 The value *MUST* be a Place. See Place for this property’s allowed values.
             """ ;
-            skos:example [
-                rdfs:label "Van Gogh’s painting The Starry Night:" ;
-                rdfs:comment "file://examples/CreativeWork-locationCreated.jsonld" ;
-            ]
-        ] ,
-        [
-            a sh:PropertyShape ;
-            sh:path schema:dateCreated ;
-            sh:message "Geef de vervaardigingsdatum (dateCreated) in ISO 8601-formaat (YYYY, YYYY-MM of YYYY-MM-DD) of als EDTF-waarde met datatype edtf:EDTF."@nl, "Give the creation date (dateCreated) in ISO 8601 format (YYYY, YYYY-MM or YYYY-MM-DD) or as an EDTF value typed edtf:EDTF."@en ;
-            sh:node _:DateShape ;
-            sh:minCount 0 ;
-            sh:description """
+    skos:example [
+        rdfs:label "Van Gogh’s painting The Starry Night:" ;
+        rdfs:comment "file://examples/CreativeWork-locationCreated.jsonld" ;
+    ] .
+
+shapes:CreativeWork-dateCreated-value
+    a sh:PropertyShape ;
+    sh:path schema:dateCreated ;
+    sh:message "Geef de vervaardigingsdatum (dateCreated) in ISO 8601-formaat (YYYY, YYYY-MM of YYYY-MM-DD) of als EDTF-waarde met datatype edtf:EDTF."@nl, "Give the creation date (dateCreated) in ISO 8601 format (YYYY, YYYY-MM or YYYY-MM-DD) or as an EDTF value typed edtf:EDTF."@en ;
+    sh:node _:DateShape ;
+    sh:minCount 0 ;
+    sh:description """
                 The date the CreativeWork was created.
 
                 The date *MUST* be given at the highest precision known (`YYYY`, `YYYY-MM` or `YYYY-MM-DD`).
@@ -466,42 +500,42 @@ _:CreativeWorkShape
                 The subject period of the content belongs to `schema:temporalCoverage` instead.
                 Why: [Say what you know](https://docs.nde.nl/requirements/modelling-principles#say-what-you-know).
             """ ;
-            skos:example [
-                rdfs:label "Van Gogh painted The Starry Night in June 1889:" ;
-                rdfs:comment "file://examples/CreativeWork-dateCreated.jsonld" ;
-            ] ,
-            [
-                rdfs:label "A 17th-century play with year-only precision typed as xsd:gYear:" ;
-                rdfs:comment "file://examples/CreativeWork-dateCreated-gYear.jsonld" ;
-            ] ,
-            [
-                rdfs:label "A portrait painted around 1620, typed as EDTF:" ;
-                rdfs:comment "file://examples/CreativeWork-dateCreated-edtf.jsonld" ;
-            ]
-        ] ,
-        [
-            sh:path schema:dateCreated ;
-            sh:maxCount 1 ;
-            sh:message "Geef maximaal één vervaardigingsdatum (dateCreated)."@nl, "Give at most one creation date (dateCreated)."@en ;
-        ] ,
-        [
-            sh:path schema:dateCreated ;
-            sh:not _:EdtfSingleDateShape ;
-            sh:severity sh:Warning ;
-            sh:message "Geef een enkele datum als ISO 8601-datum zonder datatype edtf:EDTF."@nl, "Give a single date as an ISO 8601 date, not typed edtf:EDTF."@en ;
-        ] ,
-        [
-            a sh:PropertyShape ;
-            sh:path schema:about ;
-            sh:message "Gebruik een DefinedTerm met een naam met taalcode, een CreativeWork, een Person of een Organization als onderwerp (about)."@nl, "Use a DefinedTerm with a language-tagged name, a CreativeWork, a Person or an Organization as subject (about)."@en ;
-            sh:or (
-                [ sh:node _:DefinedTermShape ]
-                [ sh:class schema:CreativeWork ]
-                [ sh:class schema:Person ]
-                [ sh:class schema:Organization ]
-            ) ;
-            sh:minCount 0 ;
-            sh:description """
+    skos:example [
+        rdfs:label "Van Gogh painted The Starry Night in June 1889:" ;
+        rdfs:comment "file://examples/CreativeWork-dateCreated.jsonld" ;
+    ] ,
+    [
+        rdfs:label "A 17th-century play with year-only precision typed as xsd:gYear:" ;
+        rdfs:comment "file://examples/CreativeWork-dateCreated-gYear.jsonld" ;
+    ] ,
+    [
+        rdfs:label "A portrait painted around 1620, typed as EDTF:" ;
+        rdfs:comment "file://examples/CreativeWork-dateCreated-edtf.jsonld" ;
+    ] .
+
+shapes:CreativeWork-dateCreated-count
+    sh:path schema:dateCreated ;
+    sh:maxCount 1 ;
+    sh:message "Geef maximaal één vervaardigingsdatum (dateCreated)."@nl, "Give at most one creation date (dateCreated)."@en .
+
+shapes:CreativeWork-dateCreated-single-date
+    sh:path schema:dateCreated ;
+    sh:not _:EdtfSingleDateShape ;
+    sh:severity sh:Warning ;
+    sh:message "Geef een enkele datum als ISO 8601-datum zonder datatype edtf:EDTF."@nl, "Give a single date as an ISO 8601 date, not typed edtf:EDTF."@en .
+
+shapes:CreativeWork-about-value
+    a sh:PropertyShape ;
+    sh:path schema:about ;
+    sh:message "Gebruik een DefinedTerm met een naam met taalcode, een CreativeWork, een Person of een Organization als onderwerp (about)."@nl, "Use a DefinedTerm with a language-tagged name, a CreativeWork, a Person or an Organization as subject (about)."@en ;
+    sh:or (
+        [ sh:node _:DefinedTermShape ]
+        [ sh:class schema:CreativeWork ]
+        [ sh:class schema:Person ]
+        [ sh:class schema:Organization ]
+    ) ;
+    sh:minCount 0 ;
+    sh:description """
                 The subject-matter of the CreativeWork.
 
                 For example, which subjects are depicted in a painting or photograph?
@@ -515,127 +549,125 @@ _:CreativeWorkShape
 
                 If the subject is a location, it *MUST* be listed under contentLocation instead.
             """ ;
-            skos:example [
-                rdfs:label "The Starry Night depicts ‘starry sky’ and ‘Moon’." ;
-                rdfs:comment "file://examples/CreativeWork-about.jsonld" ;
-            ]
-        ] ,
-        [
-            a sh:PropertyShape ;
-            sh:path schema:material ;
-            sh:message "Gebruik een DefinedTerm met een naam met taalcode als materiaal."@nl, "Use a DefinedTerm with a language-tagged name as material."@en ;
-            sh:node _:DefinedTermShape ;
-            sh:minCount 0 ;
-            sh:description """
+    skos:example [
+        rdfs:label "The Starry Night depicts ‘starry sky’ and ‘Moon’." ;
+        rdfs:comment "file://examples/CreativeWork-about.jsonld" ;
+    ] .
+
+shapes:CreativeWork-material-value
+    a sh:PropertyShape ;
+    sh:path schema:material ;
+    sh:message "Gebruik een DefinedTerm met een naam met taalcode als materiaal."@nl, "Use a DefinedTerm with a language-tagged name as material."@en ;
+    sh:node _:DefinedTermShape ;
+    sh:minCount 0 ;
+    sh:description """
                 The material(s) that the CreativeWork is made from, e.g. leather, wool, cotton, paper.
 
                 The value *MUST* reference terms.
                 Because `schema:material` takes `URL`, not `DefinedTerm`, `URL` must be added to `@type`.
             """ ;
-            skos:example [
-                rdfs:label "The Starry Night is made from ‘oil paint’ and ‘canvas’:" ;
-                rdfs:comment "file://examples/CreativeWork-material.jsonld" ;
-            ]
-        ] ,
-        [
-            a sh:PropertyShape ;
-            sh:path schema:genre ;
-            sh:message "Gebruik een DefinedTerm met een naam met taalcode als genre."@nl, "Use a DefinedTerm with a language-tagged name as genre."@en ;
-            sh:node _:DefinedTermShape ;
-            sh:minCount 0 ;
-            sh:description """
+    skos:example [
+        rdfs:label "The Starry Night is made from ‘oil paint’ and ‘canvas’:" ;
+        rdfs:comment "file://examples/CreativeWork-material.jsonld" ;
+    ] .
+
+shapes:CreativeWork-genre-value
+    a sh:PropertyShape ;
+    sh:path schema:genre ;
+    sh:message "Gebruik een DefinedTerm met een naam met taalcode als genre."@nl, "Use a DefinedTerm with a language-tagged name as genre."@en ;
+    sh:node _:DefinedTermShape ;
+    sh:minCount 0 ;
+    sh:description """
                 The genre(s) of the CreativeWork,
                 for example art movements or periods.
 
                 The value *MUST* reference a term.
             """ ;
-            skos:example [
-                rdfs:label "The Starry Night belongs to the Post-Impressionist art movement:" ;
-                rdfs:comment "file://examples/CreativeWork-genre.jsonld" ;
-            ]
-        ] ,
-        [
-            sh:path schema:dateCreated ;
-            sh:not _:InvalidCalendarDateShape ;
-            sh:severity sh:Warning ;
-            nde:futureChange [
-                nde:version "2.0" ;
-                sh:severity sh:Violation ;
-                rdfs:label "maand 01–12 en dag 01–31"@nl, "month 01–12 and day 01–31"@en ;
-            ] ;
-            sh:message "Gebruik een maand van 01 tot en met 12 en een dag van 01 tot en met 31."@nl, "Use a month from 01 to 12 and a day from 01 to 31."@en ;
-        ] ,
-        [
-            sh:path schema:temporalCoverage ;
-            sh:not _:InvalidCalendarDateShape ;
-            sh:severity sh:Warning ;
-            nde:futureChange [
-                nde:version "2.0" ;
-                sh:severity sh:Violation ;
-                rdfs:label "maand 01–12 en dag 01–31"@nl, "month 01–12 and day 01–31"@en ;
-            ] ;
-            sh:message "Gebruik een maand van 01 tot en met 12 en een dag van 01 tot en met 31."@nl, "Use a month from 01 to 12 and a day from 01 to 31."@en ;
-        ] ,
-        # One value per language (see Language), as name already requires. A Warning for now, because
-        # a repeated language conforms today.
-        [
-            sh:path schema:description ;
-            sh:uniqueLang true ;
-            sh:severity sh:Warning ;
-            nde:futureChange [
-                nde:version "2.0" ;
-                sh:severity sh:Violation ;
-                rdfs:label "maximaal één waarde per taal"@nl, "at most one value per language"@en ;
-            ] ;
-            sh:message "Gebruik per taal maximaal één beschrijving."@nl, "Use at most one description per language."@en ;
-        ] ,
-        [
-            sh:path schema:abstract ;
-            sh:uniqueLang true ;
-            sh:severity sh:Warning ;
-            nde:futureChange [
-                nde:version "2.0" ;
-                sh:severity sh:Violation ;
-                rdfs:label "maximaal één waarde per taal"@nl, "at most one value per language"@en ;
-            ] ;
-            sh:message "Gebruik per taal maximaal één samenvatting."@nl, "Use at most one abstract per language."@en ;
-        ] ,
-        [
-            sh:path schema:text ;
-            sh:uniqueLang true ;
-            sh:severity sh:Warning ;
-            nde:futureChange [
-                nde:version "2.0" ;
-                sh:severity sh:Violation ;
-                rdfs:label "maximaal één waarde per taal"@nl, "at most one value per language"@en ;
-            ] ;
-            sh:message "Gebruik per taal maximaal één tekst."@nl, "Use at most one text per language."@en ;
-        ] ,
-        # The place properties require a Place through _:PlaceShape, which checks the name but not the type.
-        # The type check is a Warning for now, apart from _:PlaceShape for the reason given at _:SameAsUriShape.
-        [
-            sh:path schema:contentLocation ;
-            sh:node _:PlaceTypeShape ;
-            sh:severity sh:Warning ;
-            nde:futureChange [
-                nde:version "2.0" ;
-                sh:severity sh:Violation ;
-                rdfs:label "waarde met type `Place`"@nl, "value typed `Place`"@en ;
-            ] ;
-            sh:message "Geef de plaats het type Place."@nl, "Type the place as Place."@en ;
-        ] ,
-        [
-            sh:path schema:locationCreated ;
-            sh:node _:PlaceTypeShape ;
-            sh:severity sh:Warning ;
-            nde:futureChange [
-                nde:version "2.0" ;
-                sh:severity sh:Violation ;
-                rdfs:label "waarde met type `Place`"@nl, "value typed `Place`"@en ;
-            ] ;
-            sh:message "Geef de plaats het type Place."@nl, "Type the place as Place."@en ;
-        ]
-    .
+    skos:example [
+        rdfs:label "The Starry Night belongs to the Post-Impressionist art movement:" ;
+        rdfs:comment "file://examples/CreativeWork-genre.jsonld" ;
+    ] .
+
+shapes:CreativeWork-dateCreated-calendar-date
+    sh:path schema:dateCreated ;
+    sh:not _:InvalidCalendarDateShape ;
+    sh:severity sh:Warning ;
+    nde:futureChange [
+        nde:version "2.0" ;
+        sh:severity sh:Violation ;
+        rdfs:label "maand 01–12 en dag 01–31"@nl, "month 01–12 and day 01–31"@en ;
+    ] ;
+    sh:message "Gebruik een maand van 01 tot en met 12 en een dag van 01 tot en met 31."@nl, "Use a month from 01 to 12 and a day from 01 to 31."@en .
+
+shapes:CreativeWork-temporalCoverage-calendar-date
+    sh:path schema:temporalCoverage ;
+    sh:not _:InvalidCalendarDateShape ;
+    sh:severity sh:Warning ;
+    nde:futureChange [
+        nde:version "2.0" ;
+        sh:severity sh:Violation ;
+        rdfs:label "maand 01–12 en dag 01–31"@nl, "month 01–12 and day 01–31"@en ;
+    ] ;
+    sh:message "Gebruik een maand van 01 tot en met 12 en een dag van 01 tot en met 31."@nl, "Use a month from 01 to 12 and a day from 01 to 31."@en .
+
+# One value per language (see Language), as name already requires. A Warning for now, because
+# a repeated language conforms today.
+shapes:CreativeWork-description-unique-language
+    sh:path schema:description ;
+    sh:uniqueLang true ;
+    sh:severity sh:Warning ;
+    nde:futureChange [
+        nde:version "2.0" ;
+        sh:severity sh:Violation ;
+        rdfs:label "maximaal één waarde per taal"@nl, "at most one value per language"@en ;
+    ] ;
+    sh:message "Gebruik per taal maximaal één beschrijving."@nl, "Use at most one description per language."@en .
+
+shapes:CreativeWork-abstract-unique-language
+    sh:path schema:abstract ;
+    sh:uniqueLang true ;
+    sh:severity sh:Warning ;
+    nde:futureChange [
+        nde:version "2.0" ;
+        sh:severity sh:Violation ;
+        rdfs:label "maximaal één waarde per taal"@nl, "at most one value per language"@en ;
+    ] ;
+    sh:message "Gebruik per taal maximaal één samenvatting."@nl, "Use at most one abstract per language."@en .
+
+shapes:CreativeWork-text-unique-language
+    sh:path schema:text ;
+    sh:uniqueLang true ;
+    sh:severity sh:Warning ;
+    nde:futureChange [
+        nde:version "2.0" ;
+        sh:severity sh:Violation ;
+        rdfs:label "maximaal één waarde per taal"@nl, "at most one value per language"@en ;
+    ] ;
+    sh:message "Gebruik per taal maximaal één tekst."@nl, "Use at most one text per language."@en .
+
+# The place properties require a Place through shapes:Place, which checks the name but not the type.
+# The type check is a Warning for now, apart from shapes:Place for the reason given at shapes:sameAs-values.
+shapes:CreativeWork-contentLocation-type
+    sh:path schema:contentLocation ;
+    sh:node _:PlaceTypeShape ;
+    sh:severity sh:Warning ;
+    nde:futureChange [
+        nde:version "2.0" ;
+        sh:severity sh:Violation ;
+        rdfs:label "waarde met type `Place`"@nl, "value typed `Place`"@en ;
+    ] ;
+    sh:message "Geef de plaats het type Place."@nl, "Type the place as Place."@en .
+
+shapes:CreativeWork-locationCreated-type
+    sh:path schema:locationCreated ;
+    sh:node _:PlaceTypeShape ;
+    sh:severity sh:Warning ;
+    nde:futureChange [
+        nde:version "2.0" ;
+        sh:severity sh:Violation ;
+        rdfs:label "waarde met type `Place`"@nl, "value typed `Place`"@en ;
+    ] ;
+    sh:message "Geef de plaats het type Place."@nl, "Type the place as Place."@en .
 
 # A Place value, or a literal, which already gets the general message of the property that holds it.
 _:PlaceTypeShape
@@ -655,7 +687,7 @@ _:PlaceTypeShape
 # It targets every typed node rather than the subclasses themselves: consumers that sample per sh:targetClass,
 # such as the NDE Dataset Knowledge Graph, would otherwise sample each subclass separately and fetch only
 # what this shape needs, while every CreativeWork shape applies to the same records.
-_:CreativeWorkSubclassShape
+shapes:CreativeWork-type
     a sh:NodeShape ;
     sh:targetSubjectsOf rdf:type ;
     sh:or (
@@ -693,7 +725,7 @@ _:CreatorShape
         sh:path rdf:type ;
         sh:minCount 1
     ] ;
-    sh:property _:NameLanguageShape , _:NameUniqueLangShape , [
+    sh:property shapes:name-language , shapes:name-unique-language , [
         sh:path schema:name ;
         sh:minCount 1 ;
         sh:message "Geef een naam."@nl, "Give a name."@en ;
@@ -704,13 +736,13 @@ _:CreatorShape
 
 # The checks on a name that every class shares, each with its own message. The shapes that use them add
 # the required name with its description.
-_:NameLanguageShape
+shapes:name-language
     sh:path schema:name ;
     sh:datatype rdf:langString ;
     sh:message "Geef de naam een taalcode, zoals nl of en, of und als de taal onbekend is."@nl, "Give the name a language tag, such as nl or en, or und if the language is unknown."@en ;
     rdfs:seeAlso <https://docs.nde.nl/schema-profile/#unknown-language> .
 
-_:NameUniqueLangShape
+shapes:name-unique-language
     sh:path schema:name ;
     sh:uniqueLang true ;
     sh:message "Gebruik per taal maximaal één naam."@nl, "Use at most one name per language."@en .
@@ -745,7 +777,7 @@ _:DefinedTermShape
         which are local to each publishing dataset and therefore not shared across datasets.
         Two nodes reference the same term if they share at least one `sameAs` URI.
     """ ;
-    sh:property _:NameLanguageShape , _:NameUniqueLangShape , [
+    sh:property shapes:name-language , shapes:name-unique-language , [
         sh:path schema:name ;
         sh:minCount 1 ;
         sh:message "Geef een naam."@nl, "Give a name."@en ;
@@ -770,60 +802,70 @@ _:DefinedTermShape
 # only values that the property already rejects. Where the property takes a term in sh:or, as about and
 # temporalCoverage do, a value can fail the check and still conform through another branch, so the check lets
 # every value pass that another branch accepts.
-_:CreativeWorkTermValueShape
+shapes:CreativeWork-term-values
     a sh:NodeShape ;
     sh:targetClass schema:CreativeWork ;
     sh:property
-        [
-            sh:path schema:additionalType ;
-            sh:node [ sh:property _:SameAsIriShape ] ;
-            sh:message "Gebruik een URI als sameAs van de DefinedTerm."@nl, "Use a URI as the DefinedTerm’s sameAs."@en ;
-        ] ,
-        [
-            sh:path schema:additionalType ;
-            sh:node [ sh:property _:NameUniqueLangShape ] ;
-            sh:message "Gebruik per taal maximaal één naam in de DefinedTerm."@nl, "Use at most one name per language in the DefinedTerm."@en ;
-        ] ,
-        [
-            sh:path schema:genre ;
-            sh:node [ sh:property _:SameAsIriShape ] ;
-            sh:message "Gebruik een URI als sameAs van de DefinedTerm."@nl, "Use a URI as the DefinedTerm’s sameAs."@en ;
-        ] ,
-        [
-            sh:path schema:genre ;
-            sh:node [ sh:property _:NameUniqueLangShape ] ;
-            sh:message "Gebruik per taal maximaal één naam in de DefinedTerm."@nl, "Use at most one name per language in the DefinedTerm."@en ;
-        ] ,
-        [
-            sh:path schema:material ;
-            sh:node [ sh:property _:SameAsIriShape ] ;
-            sh:message "Gebruik een URI als sameAs van de DefinedTerm."@nl, "Use a URI as the DefinedTerm’s sameAs."@en ;
-        ] ,
-        [
-            sh:path schema:material ;
-            sh:node [ sh:property _:NameUniqueLangShape ] ;
-            sh:message "Gebruik per taal maximaal één naam in de DefinedTerm."@nl, "Use at most one name per language in the DefinedTerm."@en ;
-        ] ,
-        [
-            sh:path schema:about ;
-            sh:node [ sh:or ( _:AboutOtherValueShape [ sh:property _:SameAsIriShape ] ) ] ;
-            sh:message "Gebruik een URI als sameAs van de DefinedTerm."@nl, "Use a URI as the DefinedTerm’s sameAs."@en ;
-        ] ,
-        [
-            sh:path schema:about ;
-            sh:node [ sh:or ( _:AboutOtherValueShape [ sh:property _:NameUniqueLangShape ] ) ] ;
-            sh:message "Gebruik per taal maximaal één naam in de DefinedTerm."@nl, "Use at most one name per language in the DefinedTerm."@en ;
-        ] ,
-        [
-            sh:path schema:temporalCoverage ;
-            sh:node [ sh:or ( _:HttpUriShape [ sh:property _:SameAsIriShape ] ) ] ;
-            sh:message "Gebruik een URI als sameAs van de DefinedTerm."@nl, "Use a URI as the DefinedTerm’s sameAs."@en ;
-        ] ,
-        [
-            sh:path schema:temporalCoverage ;
-            sh:node [ sh:or ( _:HttpUriShape [ sh:property _:NameUniqueLangShape ] ) ] ;
-            sh:message "Gebruik per taal maximaal één naam in de DefinedTerm."@nl, "Use at most one name per language in the DefinedTerm."@en ;
-        ] .
+        shapes:CreativeWork-additionalType-sameAs-value ,
+        shapes:CreativeWork-additionalType-name-unique-language ,
+        shapes:CreativeWork-genre-sameAs-value ,
+        shapes:CreativeWork-genre-name-unique-language ,
+        shapes:CreativeWork-material-sameAs-value ,
+        shapes:CreativeWork-material-name-unique-language ,
+        shapes:CreativeWork-about-sameAs-value ,
+        shapes:CreativeWork-about-name-unique-language ,
+        shapes:CreativeWork-temporalCoverage-sameAs-value ,
+        shapes:CreativeWork-temporalCoverage-name-unique-language .
+
+shapes:CreativeWork-additionalType-sameAs-value
+    sh:path schema:additionalType ;
+    sh:node [ sh:property _:SameAsIriShape ] ;
+    sh:message "Gebruik een URI als sameAs van de DefinedTerm."@nl, "Use a URI as the DefinedTerm’s sameAs."@en .
+
+shapes:CreativeWork-additionalType-name-unique-language
+    sh:path schema:additionalType ;
+    sh:node [ sh:property shapes:name-unique-language ] ;
+    sh:message "Gebruik per taal maximaal één naam in de DefinedTerm."@nl, "Use at most one name per language in the DefinedTerm."@en .
+
+shapes:CreativeWork-genre-sameAs-value
+    sh:path schema:genre ;
+    sh:node [ sh:property _:SameAsIriShape ] ;
+    sh:message "Gebruik een URI als sameAs van de DefinedTerm."@nl, "Use a URI as the DefinedTerm’s sameAs."@en .
+
+shapes:CreativeWork-genre-name-unique-language
+    sh:path schema:genre ;
+    sh:node [ sh:property shapes:name-unique-language ] ;
+    sh:message "Gebruik per taal maximaal één naam in de DefinedTerm."@nl, "Use at most one name per language in the DefinedTerm."@en .
+
+shapes:CreativeWork-material-sameAs-value
+    sh:path schema:material ;
+    sh:node [ sh:property _:SameAsIriShape ] ;
+    sh:message "Gebruik een URI als sameAs van de DefinedTerm."@nl, "Use a URI as the DefinedTerm’s sameAs."@en .
+
+shapes:CreativeWork-material-name-unique-language
+    sh:path schema:material ;
+    sh:node [ sh:property shapes:name-unique-language ] ;
+    sh:message "Gebruik per taal maximaal één naam in de DefinedTerm."@nl, "Use at most one name per language in the DefinedTerm."@en .
+
+shapes:CreativeWork-about-sameAs-value
+    sh:path schema:about ;
+    sh:node [ sh:or ( _:AboutOtherValueShape [ sh:property _:SameAsIriShape ] ) ] ;
+    sh:message "Gebruik een URI als sameAs van de DefinedTerm."@nl, "Use a URI as the DefinedTerm’s sameAs."@en .
+
+shapes:CreativeWork-about-name-unique-language
+    sh:path schema:about ;
+    sh:node [ sh:or ( _:AboutOtherValueShape [ sh:property shapes:name-unique-language ] ) ] ;
+    sh:message "Gebruik per taal maximaal één naam in de DefinedTerm."@nl, "Use at most one name per language in the DefinedTerm."@en .
+
+shapes:CreativeWork-temporalCoverage-sameAs-value
+    sh:path schema:temporalCoverage ;
+    sh:node [ sh:or ( _:HttpUriShape [ sh:property _:SameAsIriShape ] ) ] ;
+    sh:message "Gebruik een URI als sameAs van de DefinedTerm."@nl, "Use a URI as the DefinedTerm’s sameAs."@en .
+
+shapes:CreativeWork-temporalCoverage-name-unique-language
+    sh:path schema:temporalCoverage ;
+    sh:node [ sh:or ( _:HttpUriShape [ sh:property shapes:name-unique-language ] ) ] ;
+    sh:message "Gebruik per taal maximaal één naam in de DefinedTerm."@nl, "Use at most one name per language in the DefinedTerm."@en .
 
 # The values that about accepts besides a term.
 _:AboutOtherValueShape
@@ -840,16 +882,17 @@ _:HttpUriShape
     sh:nodeKind sh:IRI ;
     sh:pattern "^https?://" .
 
-# As in _:CreativeWorkTermValueShape, the check on an untyped creator that the creator message does not describe.
+# As in shapes:CreativeWork-term-values, the check on an untyped creator that the creator message does not describe.
 # A typed creator passes it: a Person or Organization reports its own name checks.
-_:CreativeWorkCreatorValueShape
+shapes:CreativeWork-creator-values
     a sh:NodeShape ;
     sh:targetClass schema:CreativeWork ;
-    sh:property [
-        sh:path schema:creator ;
-        sh:node [ sh:or ( [ sh:property [ sh:path rdf:type ; sh:minCount 1 ] ] [ sh:property _:NameUniqueLangShape ] ) ] ;
-        sh:message "Gebruik per taal maximaal één naam voor de maker."@nl, "Use at most one name per language for the creator."@en ;
-    ] .
+    sh:property shapes:CreativeWork-creator-name-unique-language .
+
+shapes:CreativeWork-creator-name-unique-language
+    sh:path schema:creator ;
+    sh:node [ sh:or ( [ sh:property [ sh:path rdf:type ; sh:minCount 1 ] ] [ sh:property shapes:name-unique-language ] ) ] ;
+    sh:message "Gebruik per taal maximaal één naam voor de maker."@nl, "Use at most one name per language for the creator."@en .
 
 _:SameAsIriShape
     sh:path schema:sameAs ;
@@ -985,101 +1028,116 @@ _:UnitTextCountShape
     sh:maxCount 1 ;
     sh:message "Gebruik maximaal één unitText."@nl, "Use at most one unitText."@en .
 
-# Each check on a CreativeWork’s measurements, reported with its own message. In _:CreativeWorkShape they are
+# Each check on a CreativeWork’s measurements, reported with its own message. In shapes:CreativeWork they are
 # checked through sh:or, whose results are never reported, so there a missing value surfaces only as the
-# general size message. As in _:CreativeWorkAssociatedMediaValueShape, each property shape’s sh:node holds a
+# general size message. As in shapes:CreativeWork-associatedMedia-values, each property shape’s sh:node holds a
 # single check. A size that is not a QuantitativeValue passes them, so they report only values that
-# _:CreativeWorkShape already rejects. Only these messages are reported, so keep each one the same as the
+# shapes:CreativeWork already rejects. Only these messages are reported, so keep each one the same as the
 # message of the shape it checks.
-_:CreativeWorkSizeValueShape
+shapes:CreativeWork-size-values
     a sh:NodeShape ;
     sh:targetClass schema:CreativeWork ;
     sh:property
-        [
-            sh:path schema:size ;
-            sh:node [ sh:or ( _:NotQuantitativeValueShape _:QuantitativeValueUnitShape ) ] ;
-            sh:message "Geef de eenheid in unitCode of unitText."@nl, "Give the unit in unitCode or unitText."@en ;
-        ] ,
-        [
-            sh:path schema:size ;
-            sh:node [ sh:or ( _:NotQuantitativeValueShape [ sh:property _:ValueCountShape ] ) ] ;
-            sh:message "Geef precies één value in de QuantitativeValue."@nl, "Give exactly one value in the QuantitativeValue."@en ;
-        ] ,
-        [
-            sh:path schema:size ;
-            sh:node [ sh:or ( _:NotQuantitativeValueShape [ sh:property _:ValueNumberShape ] ) ] ;
-            sh:message "Geef de waarde als getal zonder eenheid, zoals 74."@nl, "Give the value as a number without the unit, such as 74."@en ;
-        ] ,
-        [
-            sh:path schema:size ;
-            sh:node [ sh:or ( _:NotQuantitativeValueShape [ sh:property _:ValueReferenceCountShape ] ) ] ;
-            sh:message "Geef een valueReference met de gemeten afmeting, zoals hoogte."@nl, "Give a valueReference with the measured dimension, such as height."@en ;
-        ] ,
-        [
-            sh:path schema:size ;
-            sh:node [ sh:or ( _:NotQuantitativeValueShape [ sh:property _:ValueReferenceUniqueLangShape ] ) ] ;
-            sh:message "Gebruik maximaal één valueReference per taal."@nl, "Use at most one valueReference per language."@en ;
-        ] ,
-        [
-            sh:path schema:size ;
-            sh:node [ sh:or ( _:NotQuantitativeValueShape _:ValueReferenceSingleTermShape ) ] ;
-            sh:message "Geef één DefinedTerm of alleen teksten met taalcode als valueReference."@nl, "Give one DefinedTerm or only language-tagged texts as valueReference."@en ;
-        ] ,
-        [
-            sh:path schema:size ;
-            sh:node [ sh:or ( _:NotQuantitativeValueShape [ sh:property _:ValueReferenceFormShape ] ) ] ;
-            sh:message "Gebruik een DefinedTerm met een naam met taalcode of een tekst met taalcode als valueReference."@nl, "Use a DefinedTerm with a language-tagged name or a language-tagged text as valueReference."@en ;
-        ] ,
-        [
-            sh:path schema:size ;
-            sh:node [ sh:or ( _:NotQuantitativeValueShape [ sh:property _:UnitCodeShape ] ) ] ;
-            sh:message "Gebruik een DefinedTerm met een naam met taalcode als unitCode."@nl, "Use a DefinedTerm with a language-tagged name as unitCode."@en ;
-        ] ,
-        # As in _:CreativeWorkTermValueShape, the checks on a measured dimension’s term that the valueReference message
-        # does not describe. A language-tagged text, which valueReference also accepts, has no sameAs or name, so it passes.
-        [
-            sh:path schema:size ;
-            sh:node [ sh:or ( _:NotQuantitativeValueShape [ sh:property [ sh:path schema:valueReference ; sh:node [ sh:property _:SameAsIriShape ] ] ] ) ] ;
-            sh:message "Gebruik een URI als sameAs van de DefinedTerm."@nl, "Use a URI as the DefinedTerm’s sameAs."@en ;
-        ] ,
-        [
-            sh:path schema:size ;
-            sh:node [ sh:or ( _:NotQuantitativeValueShape [ sh:property [ sh:path schema:valueReference ; sh:node [ sh:property _:NameUniqueLangShape ] ] ] ) ] ;
-            sh:message "Gebruik per taal maximaal één naam in de DefinedTerm."@nl, "Use at most one name per language in the DefinedTerm."@en ;
-        ] ,
-        # As in _:CreativeWorkTermValueShape, the checks on the unit’s term that the unitCode message does not describe.
-        [
-            sh:path schema:size ;
-            sh:node [ sh:or ( _:NotQuantitativeValueShape [ sh:property [ sh:path schema:unitCode ; sh:node [ sh:property _:SameAsIriShape ] ] ] ) ] ;
-            sh:message "Gebruik een URI als sameAs van de DefinedTerm."@nl, "Use a URI as the DefinedTerm’s sameAs."@en ;
-        ] ,
-        [
-            sh:path schema:size ;
-            sh:node [ sh:or ( _:NotQuantitativeValueShape [ sh:property [ sh:path schema:unitCode ; sh:node [ sh:property _:NameUniqueLangShape ] ] ] ) ] ;
-            sh:message "Gebruik per taal maximaal één naam in de DefinedTerm."@nl, "Use at most one name per language in the DefinedTerm."@en ;
-        ] ,
-        [
-            sh:path schema:size ;
-            sh:node [ sh:or ( _:NotQuantitativeValueShape [ sh:property _:UnitCodeCountShape ] ) ] ;
-            sh:message "Gebruik maximaal één unitCode."@nl, "Use at most one unitCode."@en ;
-        ] ,
-        [
-            sh:path schema:size ;
-            sh:node [ sh:or ( _:NotQuantitativeValueShape [ sh:property _:UnitTextShape ] ) ] ;
-            sh:message "Geef unitText als tekst zonder taalcode, zoals mm."@nl, "Give unitText as text without a language tag, such as mm."@en ;
-        ] ,
-        [
-            sh:path schema:size ;
-            sh:node [ sh:or ( _:NotQuantitativeValueShape [ sh:property _:UnitTextCountShape ] ) ] ;
-            sh:message "Gebruik maximaal één unitText."@nl, "Use at most one unitText."@en ;
-        ] .
+        shapes:QuantitativeValue-unit-required ,
+        shapes:QuantitativeValue-value-count ,
+        shapes:QuantitativeValue-value-value ,
+        shapes:QuantitativeValue-valueReference-required ,
+        shapes:QuantitativeValue-valueReference-unique-language ,
+        shapes:QuantitativeValue-valueReference-single-term ,
+        shapes:QuantitativeValue-valueReference-value ,
+        shapes:QuantitativeValue-unitCode-value ,
+        shapes:QuantitativeValue-valueReference-sameAs-value ,
+        shapes:QuantitativeValue-valueReference-name-unique-language ,
+        shapes:QuantitativeValue-unitCode-sameAs-value ,
+        shapes:QuantitativeValue-unitCode-name-unique-language ,
+        shapes:QuantitativeValue-unitCode-count ,
+        shapes:QuantitativeValue-unitText-value ,
+        shapes:QuantitativeValue-unitText-count .
+
+shapes:QuantitativeValue-unit-required
+    sh:path schema:size ;
+    sh:node [ sh:or ( _:NotQuantitativeValueShape _:QuantitativeValueUnitShape ) ] ;
+    sh:message "Geef de eenheid in unitCode of unitText."@nl, "Give the unit in unitCode or unitText."@en .
+
+shapes:QuantitativeValue-value-count
+    sh:path schema:size ;
+    sh:node [ sh:or ( _:NotQuantitativeValueShape [ sh:property _:ValueCountShape ] ) ] ;
+    sh:message "Geef precies één value in de QuantitativeValue."@nl, "Give exactly one value in the QuantitativeValue."@en .
+
+shapes:QuantitativeValue-value-value
+    sh:path schema:size ;
+    sh:node [ sh:or ( _:NotQuantitativeValueShape [ sh:property _:ValueNumberShape ] ) ] ;
+    sh:message "Geef de waarde als getal zonder eenheid, zoals 74."@nl, "Give the value as a number without the unit, such as 74."@en .
+
+shapes:QuantitativeValue-valueReference-required
+    sh:path schema:size ;
+    sh:node [ sh:or ( _:NotQuantitativeValueShape [ sh:property _:ValueReferenceCountShape ] ) ] ;
+    sh:message "Geef een valueReference met de gemeten afmeting, zoals hoogte."@nl, "Give a valueReference with the measured dimension, such as height."@en .
+
+shapes:QuantitativeValue-valueReference-unique-language
+    sh:path schema:size ;
+    sh:node [ sh:or ( _:NotQuantitativeValueShape [ sh:property _:ValueReferenceUniqueLangShape ] ) ] ;
+    sh:message "Gebruik maximaal één valueReference per taal."@nl, "Use at most one valueReference per language."@en .
+
+shapes:QuantitativeValue-valueReference-single-term
+    sh:path schema:size ;
+    sh:node [ sh:or ( _:NotQuantitativeValueShape _:ValueReferenceSingleTermShape ) ] ;
+    sh:message "Geef één DefinedTerm of alleen teksten met taalcode als valueReference."@nl, "Give one DefinedTerm or only language-tagged texts as valueReference."@en .
+
+shapes:QuantitativeValue-valueReference-value
+    sh:path schema:size ;
+    sh:node [ sh:or ( _:NotQuantitativeValueShape [ sh:property _:ValueReferenceFormShape ] ) ] ;
+    sh:message "Gebruik een DefinedTerm met een naam met taalcode of een tekst met taalcode als valueReference."@nl, "Use a DefinedTerm with a language-tagged name or a language-tagged text as valueReference."@en .
+
+shapes:QuantitativeValue-unitCode-value
+    sh:path schema:size ;
+    sh:node [ sh:or ( _:NotQuantitativeValueShape [ sh:property _:UnitCodeShape ] ) ] ;
+    sh:message "Gebruik een DefinedTerm met een naam met taalcode als unitCode."@nl, "Use a DefinedTerm with a language-tagged name as unitCode."@en .
+
+# As in shapes:CreativeWork-term-values, the checks on a measured dimension’s term that the valueReference message
+# does not describe. A language-tagged text, which valueReference also accepts, has no sameAs or name, so it passes.
+shapes:QuantitativeValue-valueReference-sameAs-value
+    sh:path schema:size ;
+    sh:node [ sh:or ( _:NotQuantitativeValueShape [ sh:property [ sh:path schema:valueReference ; sh:node [ sh:property _:SameAsIriShape ] ] ] ) ] ;
+    sh:message "Gebruik een URI als sameAs van de DefinedTerm."@nl, "Use a URI as the DefinedTerm’s sameAs."@en .
+
+shapes:QuantitativeValue-valueReference-name-unique-language
+    sh:path schema:size ;
+    sh:node [ sh:or ( _:NotQuantitativeValueShape [ sh:property [ sh:path schema:valueReference ; sh:node [ sh:property shapes:name-unique-language ] ] ] ) ] ;
+    sh:message "Gebruik per taal maximaal één naam in de DefinedTerm."@nl, "Use at most one name per language in the DefinedTerm."@en .
+
+# As in shapes:CreativeWork-term-values, the checks on the unit’s term that the unitCode message does not describe.
+shapes:QuantitativeValue-unitCode-sameAs-value
+    sh:path schema:size ;
+    sh:node [ sh:or ( _:NotQuantitativeValueShape [ sh:property [ sh:path schema:unitCode ; sh:node [ sh:property _:SameAsIriShape ] ] ] ) ] ;
+    sh:message "Gebruik een URI als sameAs van de DefinedTerm."@nl, "Use a URI as the DefinedTerm’s sameAs."@en .
+
+shapes:QuantitativeValue-unitCode-name-unique-language
+    sh:path schema:size ;
+    sh:node [ sh:or ( _:NotQuantitativeValueShape [ sh:property [ sh:path schema:unitCode ; sh:node [ sh:property shapes:name-unique-language ] ] ] ) ] ;
+    sh:message "Gebruik per taal maximaal één naam in de DefinedTerm."@nl, "Use at most one name per language in the DefinedTerm."@en .
+
+shapes:QuantitativeValue-unitCode-count
+    sh:path schema:size ;
+    sh:node [ sh:or ( _:NotQuantitativeValueShape [ sh:property _:UnitCodeCountShape ] ) ] ;
+    sh:message "Gebruik maximaal één unitCode."@nl, "Use at most one unitCode."@en .
+
+shapes:QuantitativeValue-unitText-value
+    sh:path schema:size ;
+    sh:node [ sh:or ( _:NotQuantitativeValueShape [ sh:property _:UnitTextShape ] ) ] ;
+    sh:message "Geef unitText als tekst zonder taalcode, zoals mm."@nl, "Give unitText as text without a language tag, such as mm."@en .
+
+shapes:QuantitativeValue-unitText-count
+    sh:path schema:size ;
+    sh:node [ sh:or ( _:NotQuantitativeValueShape [ sh:property _:UnitTextCountShape ] ) ] ;
+    sh:message "Gebruik maximaal één unitText."@nl, "Use at most one unitText."@en .
 
 _:NotQuantitativeValueShape
     a sh:NodeShape ;
     sh:not [ sh:class schema:QuantitativeValue ] .
 
-# Documents sameAs on Person, Organization and Place; the constraints live in _:SameAsUriShape.
-_:SameAsShape
+# Documents sameAs on Person, Organization and Place; the constraints live in shapes:sameAs-values.
+shapes:sameAs-term
     a sh:PropertyShape ;
     sh:path schema:sameAs ;
     sh:minCount 0 ;
@@ -1095,36 +1153,38 @@ _:SameAsShape
 # must be an http(s) URI; _:WebUriShape checks both in one, so a literal gets one warning rather than two.
 # A relative string that a JSON-LD context turns into a URI resolves against the document’s http(s) base,
 # so it passes; this shape does not catch it.
-_:SameAsUriShape
+shapes:sameAs-values
     a sh:NodeShape ;
     sh:targetClass schema:Person, schema:Organization, schema:Place, schema:Occupation ;
-    sh:property [
-        sh:path schema:sameAs ;
-        sh:node _:WebUriShape ;
-        sh:severity sh:Warning ;
-        nde:futureChange [
-            nde:version "2.0" ;
-            sh:severity sh:Violation ;
-        ] ;
-        sh:message "Gebruik een http- of https-URI als waarde van sameAs."@nl, "Use an http or https URI as the value of sameAs."@en ;
-    ] .
+    sh:property shapes:sameAs-value .
+
+shapes:sameAs-value
+    sh:path schema:sameAs ;
+    sh:node _:WebUriShape ;
+    sh:severity sh:Warning ;
+    nde:futureChange [
+        nde:version "2.0" ;
+        sh:severity sh:Violation ;
+    ] ;
+    sh:message "Gebruik een http- of https-URI als waarde van sameAs."@nl, "Use an http or https URI as the value of sameAs."@en .
 
 # On DefinedTerm, the shape requires a URI already (a Violation), so only the http(s) check is a Warning,
-# for the same reasons as _:SameAsUriShape.
-_:SameAsHttpShape
+# for the same reasons as shapes:sameAs-values.
+shapes:DefinedTerm-sameAs-values
     a sh:NodeShape ;
     sh:targetClass schema:DefinedTerm ;
-    sh:property [
-        sh:path schema:sameAs ;
-        sh:pattern "^https?://" ;
-        sh:flags "i" ;
-        sh:severity sh:Warning ;
-        nde:futureChange [
-            nde:version "2.0" ;
-            sh:severity sh:Violation ;
-        ] ;
-        sh:message "Gebruik een http- of https-URI als waarde van sameAs."@nl, "Use an http or https URI as the value of sameAs."@en ;
-    ] .
+    sh:property shapes:DefinedTerm-sameAs-value .
+
+shapes:DefinedTerm-sameAs-value
+    sh:path schema:sameAs ;
+    sh:pattern "^https?://" ;
+    sh:flags "i" ;
+    sh:severity sh:Warning ;
+    nde:futureChange [
+        nde:version "2.0" ;
+        sh:severity sh:Violation ;
+    ] ;
+    sh:message "Gebruik een http- of https-URI als waarde van sameAs."@nl, "Use an http or https URI as the value of sameAs."@en .
 
 # A language tag must be well-formed BCP 47 (see Language): a primary language subtag of 2 or 3 letters, or the
 # x- and i- prefixes, then subtags of 1 to 8 letters or digits. BCP 47’s syntax also allows a primary subtag of
@@ -1136,7 +1196,7 @@ _:SameAsHttpShape
 # all of that node’s literals. A Warning for now, because such tags conform today.
 # Keep in sync with WellFormedLanguageTagShape in the requirements for datasets
 # (dataset-register requirements/shacl.ttl).
-_:WellFormedLanguageTagShape
+shapes:language-tag
     a sh:NodeShape ;
     sh:targetSubjectsOf schema:name, schema:description, schema:abstract, schema:text, schema:size,
         schema:copyrightNotice, schema:valueReference ;
@@ -1159,26 +1219,27 @@ _:WellFormedLanguageTagShape
 # Data in the http://schema.org/ namespace matches no other shape, so it conforms without any check (see
 # Vocabulary). Targets every typed node and reports it once, however many http://schema.org/ types it has.
 # A Warning for now, because such data conforms today.
-_:HttpsNamespaceShape
+shapes:https-namespace
     a sh:NodeShape ;
     sh:targetSubjectsOf rdf:type ;
-    sh:property [
-        sh:path rdf:type ;
-        sh:qualifiedValueShape [ sh:pattern "^http://schema\\.org/" ] ;
-        sh:qualifiedMaxCount 0 ;
-        sh:severity sh:Warning ;
-        nde:futureChange [
-            nde:version "2.0" ;
-            sh:severity sh:Violation ;
-        ] ;
-        sh:message "Gebruik de namespace https://schema.org/ in plaats van http://schema.org/."@nl, "Use the https://schema.org/ namespace instead of http://schema.org/."@en ;
-    ] .
+    sh:property shapes:type-https-namespace .
 
-# A record must have a URI (see Data model). _:CreativeWorkShape requires one for every CreativeWork; a Person,
+shapes:type-https-namespace
+    sh:path rdf:type ;
+    sh:qualifiedValueShape [ sh:pattern "^http://schema\\.org/" ] ;
+    sh:qualifiedMaxCount 0 ;
+    sh:severity sh:Warning ;
+    nde:futureChange [
+        nde:version "2.0" ;
+        sh:severity sh:Violation ;
+    ] ;
+    sh:message "Gebruik de namespace https://schema.org/ in plaats van http://schema.org/."@nl, "Use the https://schema.org/ namespace instead of http://schema.org/."@en .
+
+# A record must have a URI (see Data model). shapes:CreativeWork requires one for every CreativeWork; a Person,
 # Organization or Place may be a blank node only as the value of another property, such as a creator.
 # SHACL Core cannot ask whether any triple points at a node, hence SPARQL.
 # A Warning for now, because standalone blank nodes conform today.
-_:StandaloneRecordUriShape
+shapes:record-uri
     a sh:NodeShape ;
     sh:targetClass schema:Person, schema:Organization, schema:Place ;
     sh:severity sh:Warning ;
@@ -1207,7 +1268,7 @@ _:InvalidCalendarDateShape
     ) ;
     sh:pattern "(^|/)-?[0-9]{4,}-((00|1[3-9]|[2-9][0-9])|[0-9]{2}-(00|3[2-9]|[4-9][0-9]))" .
 
-_:PersonShape
+shapes:Person
     a sh:NodeShape ;
     sh:name "Person" ;
     sh:targetClass schema:Person ;
@@ -1220,166 +1281,180 @@ _:PersonShape
         but to easily identify and distinguish between similar persons.
     """ ;
     sh:property
-        _:NameLanguageShape ,
-        _:NameUniqueLangShape ,
-        [
-            sh:path schema:name ;
-            sh:minCount 1 ;
-            sh:message "Geef een naam."@nl, "Give a name."@en ;
-            sh:description """
+        shapes:name-language ,
+        shapes:name-unique-language ,
+        shapes:Person-name-required ,
+        shapes:sameAs-term ,
+        shapes:Person-birthDate-value ,
+        shapes:Person-birthDate-count ,
+        shapes:Person-birthDate-single-date ,
+        shapes:Person-birthPlace-value ,
+        shapes:Person-deathDate-value ,
+        shapes:Person-deathDate-count ,
+        shapes:Person-deathDate-single-date ,
+        shapes:Person-deathPlace-value ,
+        shapes:Person-hasOccupation-value ,
+        shapes:Person-birthDate-calendar-date ,
+        shapes:Person-deathDate-calendar-date ,
+        shapes:Person-birthPlace-type ,
+        shapes:Person-deathPlace-type .
+
+shapes:Person-name-required
+    sh:path schema:name ;
+    sh:minCount 1 ;
+    sh:message "Geef een naam."@nl, "Give a name."@en ;
+    sh:description """
                 The Person’s full name in its preferred display form.
 
                 The name *MUST NOT* contain information that belongs to other properties, such as birthDate or deathDate.
             """ ;
-            skos:example [
-                rdfs:label "Person with a language-tagged name:" ;
-                rdfs:comment "file://examples/Person-name.jsonld" ;
-            ]
-        ] ,
-        _:SameAsShape ,
-        [
-            sh:path schema:birthDate ;
-            sh:message "Geef de geboortedatum (birthDate) in ISO 8601-formaat (YYYY, YYYY-MM of YYYY-MM-DD) of als EDTF-waarde met datatype edtf:EDTF."@nl, "Give the date of birth (birthDate) in ISO 8601 format (YYYY, YYYY-MM or YYYY-MM-DD) or as an EDTF value typed edtf:EDTF."@en ;
-            sh:node _:DateShape ;
-            sh:minCount 0 ;
-            sh:description """
+    skos:example [
+        rdfs:label "Person with a language-tagged name:" ;
+        rdfs:comment "file://examples/Person-name.jsonld" ;
+    ] .
+
+shapes:Person-birthDate-value
+    sh:path schema:birthDate ;
+    sh:message "Geef de geboortedatum (birthDate) in ISO 8601-formaat (YYYY, YYYY-MM of YYYY-MM-DD) of als EDTF-waarde met datatype edtf:EDTF."@nl, "Give the date of birth (birthDate) in ISO 8601 format (YYYY, YYYY-MM or YYYY-MM-DD) or as an EDTF value typed edtf:EDTF."@en ;
+    sh:node _:DateShape ;
+    sh:minCount 0 ;
+    sh:description """
                 The person’s date of birth.
             """ ;
-            skos:example [
-                rdfs:label "Rembrandt, born between 15 July 1606 and the end of 1607:" ;
-                rdfs:comment "file://examples/Person-birthDate-edtf.jsonld" ;
-            ]
-        ] ,
-        [
-            sh:path schema:birthDate ;
-            sh:maxCount 1 ;
-            sh:message "Geef maximaal één geboortedatum (birthDate)."@nl, "Give at most one date of birth (birthDate)."@en ;
-        ] ,
-        [
-            sh:path schema:birthDate ;
-            sh:not _:EdtfSingleDateShape ;
-            sh:severity sh:Warning ;
-            sh:message "Geef een enkele datum als ISO 8601-datum zonder datatype edtf:EDTF."@nl, "Give a single date as an ISO 8601 date, not typed edtf:EDTF."@en ;
-        ] ,
-        [
-            sh:path schema:birthPlace ;
-            sh:message "Geef maximaal één Place met een naam met taalcode als geboorteplaats (birthPlace)."@nl, "Give at most one Place with a language-tagged name as place of birth (birthPlace)."@en ;
-            sh:node _:PlaceShape ;
-            sh:minCount 0 ;
-            sh:maxCount 1 ;
-            sh:description """
+    skos:example [
+        rdfs:label "Rembrandt, born between 15 July 1606 and the end of 1607:" ;
+        rdfs:comment "file://examples/Person-birthDate-edtf.jsonld" ;
+    ] .
+
+shapes:Person-birthDate-count
+    sh:path schema:birthDate ;
+    sh:maxCount 1 ;
+    sh:message "Geef maximaal één geboortedatum (birthDate)."@nl, "Give at most one date of birth (birthDate)."@en .
+
+shapes:Person-birthDate-single-date
+    sh:path schema:birthDate ;
+    sh:not _:EdtfSingleDateShape ;
+    sh:severity sh:Warning ;
+    sh:message "Geef een enkele datum als ISO 8601-datum zonder datatype edtf:EDTF."@nl, "Give a single date as an ISO 8601 date, not typed edtf:EDTF."@en .
+
+shapes:Person-birthPlace-value
+    sh:path schema:birthPlace ;
+    sh:message "Geef maximaal één Place met een naam met taalcode als geboorteplaats (birthPlace)."@nl, "Give at most one Place with a language-tagged name as place of birth (birthPlace)."@en ;
+    sh:node shapes:Place ;
+    sh:minCount 0 ;
+    sh:maxCount 1 ;
+    sh:description """
                 The person’s place of birth.
 
                 The value *MUST* be a Place. See Place for this property’s allowed values.
             """ ;
-            skos:example [
-                rdfs:label "Person with birthPlace:" ;
-                rdfs:comment "file://examples/Person-birthPlace.jsonld" ;
-            ]
-        ] ,
-        [
-            sh:path schema:deathDate ;
-            sh:message "Geef de overlijdensdatum (deathDate) in ISO 8601-formaat (YYYY, YYYY-MM of YYYY-MM-DD) of als EDTF-waarde met datatype edtf:EDTF."@nl, "Give the date of death (deathDate) in ISO 8601 format (YYYY, YYYY-MM or YYYY-MM-DD) or as an EDTF value typed edtf:EDTF."@en ;
-            sh:node _:DateShape ;
-            sh:minCount 0 ;
-            sh:description """
+    skos:example [
+        rdfs:label "Person with birthPlace:" ;
+        rdfs:comment "file://examples/Person-birthPlace.jsonld" ;
+    ] .
+
+shapes:Person-deathDate-value
+    sh:path schema:deathDate ;
+    sh:message "Geef de overlijdensdatum (deathDate) in ISO 8601-formaat (YYYY, YYYY-MM of YYYY-MM-DD) of als EDTF-waarde met datatype edtf:EDTF."@nl, "Give the date of death (deathDate) in ISO 8601 format (YYYY, YYYY-MM or YYYY-MM-DD) or as an EDTF value typed edtf:EDTF."@en ;
+    sh:node _:DateShape ;
+    sh:minCount 0 ;
+    sh:description """
                 The person’s date of death.
-            """ ;
-        ] ,
-        [
-            sh:path schema:deathDate ;
-            sh:maxCount 1 ;
-            sh:message "Geef maximaal één overlijdensdatum (deathDate)."@nl, "Give at most one date of death (deathDate)."@en ;
-        ] ,
-        [
-            sh:path schema:deathDate ;
-            sh:not _:EdtfSingleDateShape ;
-            sh:severity sh:Warning ;
-            sh:message "Geef een enkele datum als ISO 8601-datum zonder datatype edtf:EDTF."@nl, "Give a single date as an ISO 8601 date, not typed edtf:EDTF."@en ;
-        ] ,
-        [
-            sh:path schema:deathPlace ;
-            sh:message "Geef maximaal één Place met een naam met taalcode als plaats van overlijden (deathPlace)."@nl, "Give at most one Place with a language-tagged name as place of death (deathPlace)."@en ;
-            sh:node _:PlaceShape ;
-            sh:minCount 0 ;
-            sh:maxCount 1 ;
-            sh:description """
+            """ .
+
+shapes:Person-deathDate-count
+    sh:path schema:deathDate ;
+    sh:maxCount 1 ;
+    sh:message "Geef maximaal één overlijdensdatum (deathDate)."@nl, "Give at most one date of death (deathDate)."@en .
+
+shapes:Person-deathDate-single-date
+    sh:path schema:deathDate ;
+    sh:not _:EdtfSingleDateShape ;
+    sh:severity sh:Warning ;
+    sh:message "Geef een enkele datum als ISO 8601-datum zonder datatype edtf:EDTF."@nl, "Give a single date as an ISO 8601 date, not typed edtf:EDTF."@en .
+
+shapes:Person-deathPlace-value
+    sh:path schema:deathPlace ;
+    sh:message "Geef maximaal één Place met een naam met taalcode als plaats van overlijden (deathPlace)."@nl, "Give at most one Place with a language-tagged name as place of death (deathPlace)."@en ;
+    sh:node shapes:Place ;
+    sh:minCount 0 ;
+    sh:maxCount 1 ;
+    sh:description """
                 The person’s place of death.
 
                 The value *MUST* be a Place. See Place for this property’s allowed values.
             """ ;
-            skos:example [
-                rdfs:label "Person with deathPlace:" ;
-                rdfs:comment "file://examples/Person-deathPlace.jsonld" ;
-            ]
-        ] ,
-        [
-            sh:path schema:hasOccupation ;
-            sh:message "Gebruik een Occupation met een naam met taalcode als beroep (hasOccupation)."@nl, "Use an Occupation with a language-tagged name as occupation (hasOccupation)."@en ;
-            sh:node _:OccupationShape ;
-            sh:minCount 0 ;
-            sh:description """
+    skos:example [
+        rdfs:label "Person with deathPlace:" ;
+        rdfs:comment "file://examples/Person-deathPlace.jsonld" ;
+    ] .
+
+shapes:Person-hasOccupation-value
+    sh:path schema:hasOccupation ;
+    sh:message "Gebruik een Occupation met een naam met taalcode als beroep (hasOccupation)."@nl, "Use an Occupation with a language-tagged name as occupation (hasOccupation)."@en ;
+    sh:node _:OccupationShape ;
+    sh:minCount 0 ;
+    sh:description """
                 The person’s occupation(s).
 
                 The value *MUST* be an `Occupation`.
                 If a term is available for the occupation, it *MUST* be [[#reference-terms|referenced]] via `sameAs`.
             """ ;
-            skos:example [
-                rdfs:label "A carpenter (as a term):" ;
-                rdfs:comment "file://examples/Person-hasOccupation-term.jsonld" ;
-            ] ;
-            skos:example [
-                rdfs:label "A sekreetruimer (for which no term is known):" ;
-                rdfs:comment "file://examples/Person-hasOccupation.jsonld" ;
-            ]
-        ] ,
-        [
-            sh:path schema:birthDate ;
-            sh:not _:InvalidCalendarDateShape ;
-            sh:severity sh:Warning ;
-            nde:futureChange [
-                nde:version "2.0" ;
-                sh:severity sh:Violation ;
-                rdfs:label "maand 01–12 en dag 01–31"@nl, "month 01–12 and day 01–31"@en ;
-            ] ;
-            sh:message "Gebruik een maand van 01 tot en met 12 en een dag van 01 tot en met 31."@nl, "Use a month from 01 to 12 and a day from 01 to 31."@en ;
-        ] ,
-        [
-            sh:path schema:deathDate ;
-            sh:not _:InvalidCalendarDateShape ;
-            sh:severity sh:Warning ;
-            nde:futureChange [
-                nde:version "2.0" ;
-                sh:severity sh:Violation ;
-                rdfs:label "maand 01–12 en dag 01–31"@nl, "month 01–12 and day 01–31"@en ;
-            ] ;
-            sh:message "Gebruik een maand van 01 tot en met 12 en een dag van 01 tot en met 31."@nl, "Use a month from 01 to 12 and a day from 01 to 31."@en ;
-        ] ,
-        # As on CreativeWork’s place properties.
-        [
-            sh:path schema:birthPlace ;
-            sh:node _:PlaceTypeShape ;
-            sh:severity sh:Warning ;
-            nde:futureChange [
-                nde:version "2.0" ;
-                sh:severity sh:Violation ;
-                rdfs:label "waarde met type `Place`"@nl, "value typed `Place`"@en ;
-            ] ;
-            sh:message "Geef de plaats het type Place."@nl, "Type the place as Place."@en ;
-        ] ,
-        [
-            sh:path schema:deathPlace ;
-            sh:node _:PlaceTypeShape ;
-            sh:severity sh:Warning ;
-            nde:futureChange [
-                nde:version "2.0" ;
-                sh:severity sh:Violation ;
-                rdfs:label "waarde met type `Place`"@nl, "value typed `Place`"@en ;
-            ] ;
-            sh:message "Geef de plaats het type Place."@nl, "Type the place as Place."@en ;
-        ] .
+    skos:example [
+        rdfs:label "A carpenter (as a term):" ;
+        rdfs:comment "file://examples/Person-hasOccupation-term.jsonld" ;
+    ] ;
+    skos:example [
+        rdfs:label "A sekreetruimer (for which no term is known):" ;
+        rdfs:comment "file://examples/Person-hasOccupation.jsonld" ;
+    ] .
 
-_:OrganizationShape
+shapes:Person-birthDate-calendar-date
+    sh:path schema:birthDate ;
+    sh:not _:InvalidCalendarDateShape ;
+    sh:severity sh:Warning ;
+    nde:futureChange [
+        nde:version "2.0" ;
+        sh:severity sh:Violation ;
+        rdfs:label "maand 01–12 en dag 01–31"@nl, "month 01–12 and day 01–31"@en ;
+    ] ;
+    sh:message "Gebruik een maand van 01 tot en met 12 en een dag van 01 tot en met 31."@nl, "Use a month from 01 to 12 and a day from 01 to 31."@en .
+
+shapes:Person-deathDate-calendar-date
+    sh:path schema:deathDate ;
+    sh:not _:InvalidCalendarDateShape ;
+    sh:severity sh:Warning ;
+    nde:futureChange [
+        nde:version "2.0" ;
+        sh:severity sh:Violation ;
+        rdfs:label "maand 01–12 en dag 01–31"@nl, "month 01–12 and day 01–31"@en ;
+    ] ;
+    sh:message "Gebruik een maand van 01 tot en met 12 en een dag van 01 tot en met 31."@nl, "Use a month from 01 to 12 and a day from 01 to 31."@en .
+
+# As on CreativeWork’s place properties.
+shapes:Person-birthPlace-type
+    sh:path schema:birthPlace ;
+    sh:node _:PlaceTypeShape ;
+    sh:severity sh:Warning ;
+    nde:futureChange [
+        nde:version "2.0" ;
+        sh:severity sh:Violation ;
+        rdfs:label "waarde met type `Place`"@nl, "value typed `Place`"@en ;
+    ] ;
+    sh:message "Geef de plaats het type Place."@nl, "Type the place as Place."@en .
+
+shapes:Person-deathPlace-type
+    sh:path schema:deathPlace ;
+    sh:node _:PlaceTypeShape ;
+    sh:severity sh:Warning ;
+    nde:futureChange [
+        nde:version "2.0" ;
+        sh:severity sh:Violation ;
+        rdfs:label "waarde met type `Place`"@nl, "value typed `Place`"@en ;
+    ] ;
+    sh:message "Geef de plaats het type Place."@nl, "Type the place as Place."@en .
+
+shapes:Organization
     a sh:NodeShape ;
     sh:targetClass schema:Organization ;
     sh:name "Organization" ;
@@ -1389,36 +1464,41 @@ _:OrganizationShape
         so that consumers can deduplicate it within and across datasets.
         Where no URI is known, it *MAY* be defined inline by its properties, like a Person.
     """ ;
-    sh:property _:NameLanguageShape , _:NameUniqueLangShape , [
-        sh:path schema:name ;
-        sh:minCount 1 ;
-        sh:message "Geef een naam."@nl, "Give a name."@en ;
-        sh:description """
+    sh:property
+        shapes:name-language ,
+        shapes:name-unique-language ,
+        shapes:Organization-name-required ,
+        shapes:sameAs-term ,
+        shapes:Organization-location-value .
+
+shapes:Organization-name-required
+    sh:path schema:name ;
+    sh:minCount 1 ;
+    sh:message "Geef een naam."@nl, "Give a name."@en ;
+    sh:description """
             The Organization’s full name in its preferred display form.
         """ ;
-        skos:example [
-            rdfs:label "Organization name:" ;
-            rdfs:comment "file://examples/Organization-name.jsonld" ;
-        ]
-    ] ,
-    _:SameAsShape ,
-    [
-        sh:path schema:location ;
-        sh:message "Geef maximaal één Place met een naam met taalcode als locatie."@nl, "Give at most one Place with a language-tagged name as location."@en ;
-        sh:minCount 0 ;
-        sh:maxCount 1 ;
-        sh:class schema:Place ;
-        sh:node _:PlaceShape ;
-        sh:description """
+    skos:example [
+        rdfs:label "Organization name:" ;
+        rdfs:comment "file://examples/Organization-name.jsonld" ;
+    ] .
+
+shapes:Organization-location-value
+    sh:path schema:location ;
+    sh:message "Geef maximaal één Place met een naam met taalcode als locatie."@nl, "Give at most one Place with a language-tagged name as location."@en ;
+    sh:minCount 0 ;
+    sh:maxCount 1 ;
+    sh:class schema:Place ;
+    sh:node shapes:Place ;
+    sh:description """
             The Organization’s location,
             useful for distinguishing the organization from others with similar names.
 
             See Place for this property’s allowed values.
         """ ;
-        skos:example [
-            rdfs:label "Organization with a location:" ;
-            rdfs:comment "file://examples/Organization-location.jsonld" ;
-        ]
+    skos:example [
+        rdfs:label "Organization with a location:" ;
+        rdfs:comment "file://examples/Organization-location.jsonld" ;
     ] .
 
 _:MediaObjectShape
@@ -1459,7 +1539,7 @@ _:MediaObjectShape
             ]
         ] .
 
-# Checks for a missing contentUrl or thumbnailUrl, applied by _:CreativeWorkAssociatedMediaValueShape.
+# Checks for a missing contentUrl or thumbnailUrl, applied by shapes:CreativeWork-associatedMedia-values.
 # An IIIF Presentation manifest, recognised by its encodingFormat, has neither URL, so it passes, as does
 # a literal, which already gets the general associatedMedia message.
 _:MediaContentUrlPresenceShape
@@ -1600,174 +1680,190 @@ _:MediaThumbnailUrlUriShape
     sh:message "Gebruik een web URI die begint met http:// of https://."@nl, "Use a web URI starting with http:// or https://."@en .
 
 # Each check on a CreativeWork’s associatedMedia entries, reported with its own message. In
-# _:CreativeWorkShape the entries are checked through sh:or and sh:qualifiedValueShape, whose results are
+# shapes:CreativeWork the entries are checked through sh:or and sh:qualifiedValueShape, whose results are
 # never reported, so there a failing entry surfaces only as the general associatedMedia message. Here each
 # property shape’s sh:node holds a single check: a result names the CreativeWork, the path and the failing
 # entry (sh:value), and its message says what is wrong. Media that only something other than a
 # CreativeWork links to are not checked. sh:node fails on a nested result of any severity, so each
 # property shape sets its own. The IIIF quotes check stays out of _:IIIFPresentationManifestShape, where
 # a warning would make the entry fail sh:node there and so turn associatedMedia into a violation.
-_:CreativeWorkAssociatedMediaValueShape
+shapes:CreativeWork-associatedMedia-values
     a sh:NodeShape ;
     sh:targetClass schema:CreativeWork ;
     sh:property
-        [
-            sh:path schema:associatedMedia ;
-            sh:node [ sh:property _:MediaLicenseRequiredShape ] ;
-            sh:message "Geef het MediaObject een licentie of rechtenverklaring."@nl, "Give the MediaObject a license or rights statement."@en ;
-        ] ,
-        [
-            sh:path schema:associatedMedia ;
-            sh:node [ sh:property _:MediaLicenseUriShape ] ;
-            sh:message "Gebruik als license van het MediaObject een web URI die begint met http:// of https://."@nl, "Use a web URI starting with http:// or https:// as the MediaObject’s license."@en ;
-        ] ,
-        [
-            sh:path schema:associatedMedia ;
-            sh:node [ sh:property _:MediaContentUrlUriShape ] ;
-            sh:message "Gebruik als contentUrl van het MediaObject een web URI die begint met http:// of https://."@nl, "Use a web URI starting with http:// or https:// as the MediaObject’s contentUrl."@en ;
-        ] ,
-        [
-            sh:path schema:associatedMedia ;
-            sh:node [ sh:property _:MediaThumbnailUrlUriShape ] ;
-            sh:message "Gebruik als thumbnailUrl van het MediaObject een web URI die begint met http:// of https://."@nl, "Use a web URI starting with http:// or https:// as the MediaObject’s thumbnailUrl."@en ;
-        ] ,
-        [
-            sh:path schema:associatedMedia ;
-            sh:node _:MediaContentUrlPresenceShape ;
-            sh:severity sh:Warning ;
-            sh:message "Geef het MediaObject een contentUrl als het onder een open licentie is gepubliceerd."@nl, "Give the MediaObject a contentUrl if it is published under an open license."@en ;
-        ] ,
-        [
-            sh:path schema:associatedMedia ;
-            sh:node _:MediaThumbnailUrlPresenceShape ;
-            sh:severity sh:Warning ;
-            sh:message "Geef het MediaObject een thumbnailUrl als het onder een open licentie is gepubliceerd."@nl, "Give the MediaObject a thumbnailUrl if it is published under an open license."@en ;
-        ] ,
-        [
-            sh:path schema:associatedMedia ;
-            sh:node [
-                sh:property [
-                    sh:path schema:encodingFormat ;
-                    sh:not [ sh:pattern "^application/ld\\+json;profile='http://iiif\\.io/api/presentation/" ] ;
-                ]
-            ] ;
-            sh:severity sh:Warning ;
-            nde:futureChange [
-                nde:version "2.0" ;
-                sh:severity sh:Violation ;
-                rdfs:label "geen enkele aanhalingstekens in het IIIF-profiel"@nl, "no single quotes in the IIIF profile"@en ;
-            ] ;
-            sh:message "Gebruik dubbele aanhalingstekens om de profiel-URI van een IIIF Presentation-manifest; enkele aanhalingstekens zijn verouderd."@nl, "Use double quotes around the profile URI of an IIIF Presentation manifest; single quotes are deprecated."@en ;
-        ] ,
-        # The MediaObject type, which an IIIF Presentation manifest does not carry. A Warning for now,
-        # because an untyped entry conforms today.
-        [
-            sh:path schema:associatedMedia ;
-            sh:node [
-                sh:or (
-                    [ sh:nodeKind sh:Literal ]
-                    _:IIIFPresentationManifestFormatShape
-                    [ sh:class schema:MediaObject ]
-                )
-            ] ;
-            sh:severity sh:Warning ;
-            nde:futureChange [
-                nde:version "2.0" ;
-                sh:severity sh:Violation ;
-                rdfs:label "MediaObject met type `MediaObject`"@nl, "MediaObject typed `MediaObject`"@en ;
-            ] ;
-            sh:message "Geef het MediaObject het type MediaObject, ook als het een ImageObject, VideoObject, AudioObject of 3DModel is."@nl, "Type the MediaObject as MediaObject, also when it is an ImageObject, VideoObject, AudioObject or 3DModel."@en ;
-        ] ,
-        # One value per language (see Language). A Warning for now, because a repeated language conforms today.
-        [
-            sh:path schema:associatedMedia ;
-            sh:node [
-                sh:property [
-                    sh:path schema:copyrightNotice ;
-                    sh:uniqueLang true ;
-                ]
-            ] ;
-            sh:severity sh:Warning ;
-            nde:futureChange [
-                nde:version "2.0" ;
-                sh:severity sh:Violation ;
-                rdfs:label "maximaal één copyrightNotice per taal"@nl, "at most one copyrightNotice per language"@en ;
-            ] ;
-            sh:message "Gebruik per taal maximaal één copyrightNotice in het MediaObject."@nl, "Use at most one copyrightNotice per language in the MediaObject."@en ;
-        ] .
+        shapes:MediaObject-license-required ,
+        shapes:MediaObject-license-value ,
+        shapes:MediaObject-contentUrl-value ,
+        shapes:MediaObject-thumbnailUrl-value ,
+        shapes:MediaObject-contentUrl-required ,
+        shapes:MediaObject-thumbnailUrl-required ,
+        shapes:MediaObject-encodingFormat-value ,
+        shapes:MediaObject-type ,
+        shapes:MediaObject-copyrightNotice-unique-language .
+
+shapes:MediaObject-license-required
+    sh:path schema:associatedMedia ;
+    sh:node [ sh:property _:MediaLicenseRequiredShape ] ;
+    sh:message "Geef het MediaObject een licentie of rechtenverklaring."@nl, "Give the MediaObject a license or rights statement."@en .
+
+shapes:MediaObject-license-value
+    sh:path schema:associatedMedia ;
+    sh:node [ sh:property _:MediaLicenseUriShape ] ;
+    sh:message "Gebruik als license van het MediaObject een web URI die begint met http:// of https://."@nl, "Use a web URI starting with http:// or https:// as the MediaObject’s license."@en .
+
+shapes:MediaObject-contentUrl-value
+    sh:path schema:associatedMedia ;
+    sh:node [ sh:property _:MediaContentUrlUriShape ] ;
+    sh:message "Gebruik als contentUrl van het MediaObject een web URI die begint met http:// of https://."@nl, "Use a web URI starting with http:// or https:// as the MediaObject’s contentUrl."@en .
+
+shapes:MediaObject-thumbnailUrl-value
+    sh:path schema:associatedMedia ;
+    sh:node [ sh:property _:MediaThumbnailUrlUriShape ] ;
+    sh:message "Gebruik als thumbnailUrl van het MediaObject een web URI die begint met http:// of https://."@nl, "Use a web URI starting with http:// or https:// as the MediaObject’s thumbnailUrl."@en .
+
+shapes:MediaObject-contentUrl-required
+    sh:path schema:associatedMedia ;
+    sh:node _:MediaContentUrlPresenceShape ;
+    sh:severity sh:Warning ;
+    sh:message "Geef het MediaObject een contentUrl als het onder een open licentie is gepubliceerd."@nl, "Give the MediaObject a contentUrl if it is published under an open license."@en .
+
+shapes:MediaObject-thumbnailUrl-required
+    sh:path schema:associatedMedia ;
+    sh:node _:MediaThumbnailUrlPresenceShape ;
+    sh:severity sh:Warning ;
+    sh:message "Geef het MediaObject een thumbnailUrl als het onder een open licentie is gepubliceerd."@nl, "Give the MediaObject a thumbnailUrl if it is published under an open license."@en .
+
+shapes:MediaObject-encodingFormat-value
+    sh:path schema:associatedMedia ;
+    sh:node [
+        sh:property [
+            sh:path schema:encodingFormat ;
+            sh:not [ sh:pattern "^application/ld\\+json;profile='http://iiif\\.io/api/presentation/" ] ;
+        ]
+    ] ;
+    sh:severity sh:Warning ;
+    nde:futureChange [
+        nde:version "2.0" ;
+        sh:severity sh:Violation ;
+        rdfs:label "geen enkele aanhalingstekens in het IIIF-profiel"@nl, "no single quotes in the IIIF profile"@en ;
+    ] ;
+    sh:message "Gebruik dubbele aanhalingstekens om de profiel-URI van een IIIF Presentation-manifest; enkele aanhalingstekens zijn verouderd."@nl, "Use double quotes around the profile URI of an IIIF Presentation manifest; single quotes are deprecated."@en .
+
+# The MediaObject type, which an IIIF Presentation manifest does not carry. A Warning for now,
+# because an untyped entry conforms today.
+shapes:MediaObject-type
+    sh:path schema:associatedMedia ;
+    sh:node [
+        sh:or (
+            [ sh:nodeKind sh:Literal ]
+            _:IIIFPresentationManifestFormatShape
+            [ sh:class schema:MediaObject ]
+        )
+    ] ;
+    sh:severity sh:Warning ;
+    nde:futureChange [
+        nde:version "2.0" ;
+        sh:severity sh:Violation ;
+        rdfs:label "MediaObject met type `MediaObject`"@nl, "MediaObject typed `MediaObject`"@en ;
+    ] ;
+    sh:message "Geef het MediaObject het type MediaObject, ook als het een ImageObject, VideoObject, AudioObject of 3DModel is."@nl, "Type the MediaObject as MediaObject, also when it is an ImageObject, VideoObject, AudioObject or 3DModel."@en .
+
+# One value per language (see Language). A Warning for now, because a repeated language conforms today.
+shapes:MediaObject-copyrightNotice-unique-language
+    sh:path schema:associatedMedia ;
+    sh:node [
+        sh:property [
+            sh:path schema:copyrightNotice ;
+            sh:uniqueLang true ;
+        ]
+    ] ;
+    sh:severity sh:Warning ;
+    nde:futureChange [
+        nde:version "2.0" ;
+        sh:severity sh:Violation ;
+        rdfs:label "maximaal één copyrightNotice per taal"@nl, "at most one copyrightNotice per language"@en ;
+    ] ;
+    sh:message "Gebruik per taal maximaal één copyrightNotice in het MediaObject."@nl, "Use at most one copyrightNotice per language in the MediaObject."@en .
 
 # Rejects known malformed Creative Commons and rightsstatements.org URIs rather than allowing a fixed
 # list, so that any other license stays possible. Keep in sync with the license check in the
 # requirements for datasets (dataset-register requirements/shacl.ttl) and with canonicalLicense() in
 # dataset-register packages/core/src/literal.ts, which rewrites the same forms. Apart from the manifest
 # and MediaObject shapes for the same reason as _:IIIFPresentationManifestProfileQuotesShape.
-_:MediaLicenseCanonicalShape
+shapes:MediaObject-license-values
     a sh:NodeShape ;
     sh:targetObjectsOf schema:associatedMedia ;
-    sh:property [
-        sh:path schema:license ;
-        sh:not [ sh:pattern "^https?://creativecommons\\.org/.*/deed" ] ;
-        sh:severity sh:Warning ;
-        nde:futureChange [
-            nde:version "2.0" ;
-            sh:severity sh:Violation ;
-        ] ;
-        sh:message "Gebruik de URI van de Creative Commons-licentie zonder deed, bijvoorbeeld http://creativecommons.org/licenses/by/4.0/ in plaats van …/deed.nl."@nl, "Use the Creative Commons license URI without the deed, for example http://creativecommons.org/licenses/by/4.0/ instead of …/deed.nl."@en ;
-    ] ,
-    [
-        sh:path schema:license ;
-        sh:not [ sh:pattern "^https?://creativecommons\\.org/licenses/(zero|mark)/" ] ;
-        sh:severity sh:Warning ;
-        nde:futureChange [
-            nde:version "2.0" ;
-            sh:severity sh:Violation ;
-        ] ;
-        sh:message "Gebruik http://creativecommons.org/publicdomain/ voor CC0 en het Public Domain Mark, niet …/licenses/."@nl, "Use http://creativecommons.org/publicdomain/ for CC0 and the Public Domain Mark, not …/licenses/."@en ;
-    ] ,
-    [
-        sh:path schema:license ;
-        sh:not [ sh:pattern "^https?://rightsstatements\\.org/page/" ] ;
-        sh:severity sh:Warning ;
-        nde:futureChange [
-            nde:version "2.0" ;
-            sh:severity sh:Violation ;
-        ] ;
-        sh:message "Gebruik de URI van de rechtenverklaring, bijvoorbeeld http://rightsstatements.org/vocab/InC/1.0/ in plaats van …/page/InC/1.0/."@nl, "Use the rights statement URI, for example http://rightsstatements.org/vocab/InC/1.0/ instead of …/page/InC/1.0/."@en ;
-    ] ,
-    [
-        sh:path schema:license ;
-        sh:not [ sh:pattern "^https?://(creativecommons|rightsstatements)\\.org/.*/[0-9]+\\.[0-9]+(//+)?$" ] ;
-        sh:severity sh:Warning ;
-        nde:futureChange [
-            nde:version "2.0" ;
-            sh:severity sh:Violation ;
-        ] ;
-        sh:message "Sluit de URI af met één slash na het versienummer, bijvoorbeeld http://creativecommons.org/licenses/by/4.0/."@nl, "End the URI with one slash after the version, for example http://creativecommons.org/licenses/by/4.0/."@en ;
-    ] ,
-    [
-        sh:path schema:license ;
-        sh:not [ sh:pattern "^https://(creativecommons|rightsstatements)\\.org/" ] ;
-        sh:severity sh:Warning ;
-        nde:futureChange [
-            nde:version "2.0" ;
-            sh:severity sh:Violation ;
-        ] ;
-        sh:message "Gebruik http:// in de URI, niet https://, bijvoorbeeld http://creativecommons.org/licenses/by/4.0/."@nl, "Use http:// in the URI, not https://, for example http://creativecommons.org/licenses/by/4.0/."@en ;
-    ] .
+    sh:property
+        shapes:MediaObject-license-deed ,
+        shapes:MediaObject-license-public-domain ,
+        shapes:MediaObject-license-rights-statement-page ,
+        shapes:MediaObject-license-trailing-slash ,
+        shapes:MediaObject-license-http .
 
-_:CreativeWorkAssociatedMediaCardinalityShape
+shapes:MediaObject-license-deed
+    sh:path schema:license ;
+    sh:not [ sh:pattern "^https?://creativecommons\\.org/.*/deed" ] ;
+    sh:severity sh:Warning ;
+    nde:futureChange [
+        nde:version "2.0" ;
+        sh:severity sh:Violation ;
+    ] ;
+    sh:message "Gebruik de URI van de Creative Commons-licentie zonder deed, bijvoorbeeld http://creativecommons.org/licenses/by/4.0/ in plaats van …/deed.nl."@nl, "Use the Creative Commons license URI without the deed, for example http://creativecommons.org/licenses/by/4.0/ instead of …/deed.nl."@en .
+
+shapes:MediaObject-license-public-domain
+    sh:path schema:license ;
+    sh:not [ sh:pattern "^https?://creativecommons\\.org/licenses/(zero|mark)/" ] ;
+    sh:severity sh:Warning ;
+    nde:futureChange [
+        nde:version "2.0" ;
+        sh:severity sh:Violation ;
+    ] ;
+    sh:message "Gebruik http://creativecommons.org/publicdomain/ voor CC0 en het Public Domain Mark, niet …/licenses/."@nl, "Use http://creativecommons.org/publicdomain/ for CC0 and the Public Domain Mark, not …/licenses/."@en .
+
+shapes:MediaObject-license-rights-statement-page
+    sh:path schema:license ;
+    sh:not [ sh:pattern "^https?://rightsstatements\\.org/page/" ] ;
+    sh:severity sh:Warning ;
+    nde:futureChange [
+        nde:version "2.0" ;
+        sh:severity sh:Violation ;
+    ] ;
+    sh:message "Gebruik de URI van de rechtenverklaring, bijvoorbeeld http://rightsstatements.org/vocab/InC/1.0/ in plaats van …/page/InC/1.0/."@nl, "Use the rights statement URI, for example http://rightsstatements.org/vocab/InC/1.0/ instead of …/page/InC/1.0/."@en .
+
+shapes:MediaObject-license-trailing-slash
+    sh:path schema:license ;
+    sh:not [ sh:pattern "^https?://(creativecommons|rightsstatements)\\.org/.*/[0-9]+\\.[0-9]+(//+)?$" ] ;
+    sh:severity sh:Warning ;
+    nde:futureChange [
+        nde:version "2.0" ;
+        sh:severity sh:Violation ;
+    ] ;
+    sh:message "Sluit de URI af met één slash na het versienummer, bijvoorbeeld http://creativecommons.org/licenses/by/4.0/."@nl, "End the URI with one slash after the version, for example http://creativecommons.org/licenses/by/4.0/."@en .
+
+shapes:MediaObject-license-http
+    sh:path schema:license ;
+    sh:not [ sh:pattern "^https://(creativecommons|rightsstatements)\\.org/" ] ;
+    sh:severity sh:Warning ;
+    nde:futureChange [
+        nde:version "2.0" ;
+        sh:severity sh:Violation ;
+    ] ;
+    sh:message "Gebruik http:// in de URI, niet https://, bijvoorbeeld http://creativecommons.org/licenses/by/4.0/."@nl, "Use http:// in the URI, not https://, for example http://creativecommons.org/licenses/by/4.0/."@en .
+
+shapes:CreativeWork-associatedMedia-cardinality
     a sh:NodeShape ;
     sh:targetClass schema:CreativeWork ;
-    sh:property [
-        sh:path schema:associatedMedia ;
-        sh:qualifiedValueShape _:IIIFPresentationManifestShape ;
-        sh:qualifiedMaxCount 1 ;
-        sh:message "Gebruik maximaal één IIIF Presentation-manifest per CreativeWork."@nl, "Use at most one IIIF Presentation manifest per CreativeWork."@en ;
-    ] .
+    sh:property shapes:CreativeWork-associatedMedia-manifest-count .
+
+shapes:CreativeWork-associatedMedia-manifest-count
+    sh:path schema:associatedMedia ;
+    sh:qualifiedValueShape _:IIIFPresentationManifestShape ;
+    sh:qualifiedMaxCount 1 ;
+    sh:message "Gebruik maximaal één IIIF Presentation-manifest per CreativeWork."@nl, "Use at most one IIIF Presentation manifest per CreativeWork."@en .
 
 # A manifest is an additional entry, so it must not be a CreativeWork’s only associatedMedia. The minimum
 # count keeps a CreativeWork without associatedMedia out: the data cannot tell whether media is available.
-_:CreativeWorkManifestOnlyShape
+shapes:CreativeWork-associatedMedia-manifest-only
     a sh:NodeShape ;
     sh:targetClass schema:CreativeWork ;
     sh:not [
@@ -1778,7 +1874,7 @@ _:CreativeWorkManifestOnlyShape
     sh:severity sh:Warning ;
     sh:message "Geef ook een MediaObject met contentUrl en thumbnailUrl, voor afnemers die geen IIIF Presentation-manifesten kunnen lezen."@nl, "Also give a MediaObject with contentUrl and thumbnailUrl for consumers that cannot read IIIF Presentation manifests."@en .
 
-_:PlaceShape
+shapes:Place
     a sh:NodeShape ;
     sh:name "Place" ;
     sh:targetClass schema:Place ;
@@ -1789,71 +1885,79 @@ _:PlaceShape
         A place *MUST* be typed `Place`, also when it has a more specific Schema.org class such as `City`.
         Validation warns about a place without the `Place` type, and will reject it from [[#v2|version 2.0]].
     """ ;
-    sh:property _:NameLanguageShape , _:NameUniqueLangShape , [
-        sh:path schema:name ;
-        sh:minCount 1 ;
-        sh:message "Geef een naam."@nl, "Give a name."@en ;
-        sh:description """
+    sh:property
+        shapes:name-language ,
+        shapes:name-unique-language ,
+        shapes:Place-name-required ,
+        shapes:sameAs-term ,
+        shapes:Place-address-value ,
+        shapes:Place-address-fields ,
+        shapes:Place-geo-count ,
+        shapes:Place-geo-value .
+
+shapes:Place-name-required
+    sh:path schema:name ;
+    sh:minCount 1 ;
+    sh:message "Geef een naam."@nl, "Give a name."@en ;
+    sh:description """
             The name of the place.
-        """ ;
-    ] ,
-    _:SameAsShape ,
-    [
-        sh:path schema:address ;
-        sh:message "Gebruik een PostalAddress als adres."@nl, "Use a PostalAddress as address."@en ;
-        sh:class schema:PostalAddress ;
-        sh:minCount 0 ;
-        sh:description """
+        """ .
+
+shapes:Place-address-value
+    sh:path schema:address ;
+    sh:message "Gebruik een PostalAddress als adres."@nl, "Use a PostalAddress as address."@en ;
+    sh:class schema:PostalAddress ;
+    sh:minCount 0 ;
+    sh:description """
             The Place’s physical address.
             *REQUIRED* if known.
 
             See PostalAddress for this property’s allowed values.
         """ ;
-        skos:example [
-            rdfs:label "A place with an address:" ;
-            rdfs:comment "file://examples/Place-address.jsonld" ;
-        ]
-    ] ,
-    [
-        sh:path schema:address ;
-        sh:node _:PostalAddressShape ;
-        sh:message "Geef elk adresveld als tekst zonder taalcode, maximaal één per veld."@nl, "Give each address field as text without a language tag, at most one per field."@en ;
-    ] ,
-    [
-        sh:path schema:geo ;
-        sh:maxCount 1 ;
-        sh:message "Gebruik maximaal één geo."@nl, "Use at most one geo."@en ;
-    ] ,
-    [
-        sh:path schema:geo ;
-        sh:message "Gebruik een GeoCoordinates met latitude en longitude of een GeoShape als geo."@nl, "Use a GeoCoordinates with latitude and longitude or a GeoShape as geo."@en ;
-        sh:or (
-            [
-                sh:class schema:GeoCoordinates ;
-                sh:node [
-                    a sh:NodeShape ;
-                    sh:name "GeoCoordinates" ;
-                    sh:description """
+    skos:example [
+        rdfs:label "A place with an address:" ;
+        rdfs:comment "file://examples/Place-address.jsonld" ;
+    ] .
+
+shapes:Place-address-fields
+    sh:path schema:address ;
+    sh:node _:PostalAddressShape ;
+    sh:message "Geef elk adresveld als tekst zonder taalcode, maximaal één per veld."@nl, "Give each address field as text without a language tag, at most one per field."@en .
+
+shapes:Place-geo-count
+    sh:path schema:geo ;
+    sh:maxCount 1 ;
+    sh:message "Gebruik maximaal één geo."@nl, "Use at most one geo."@en .
+
+shapes:Place-geo-value
+    sh:path schema:geo ;
+    sh:message "Gebruik een GeoCoordinates met latitude en longitude of een GeoShape als geo."@nl, "Use a GeoCoordinates with latitude and longitude or a GeoShape as geo."@en ;
+    sh:or (
+        [
+            sh:class schema:GeoCoordinates ;
+            sh:node [
+                a sh:NodeShape ;
+                sh:name "GeoCoordinates" ;
+                sh:description """
                         Geographic coordinates for a Place.
                     """ ;
-                    sh:property
-                        _:LatitudeCountShape ,
-                        _:LatitudeNumberShape ,
-                        _:LongitudeCountShape ,
-                        _:LongitudeNumberShape ;
-                ] ;
-            ]
-            [ sh:class schema:GeoShape ]
-        ) ;
-        sh:minCount 0 ;
-        sh:description """
+                sh:property
+                    _:LatitudeCountShape ,
+                    _:LatitudeNumberShape ,
+                    _:LongitudeCountShape ,
+                    _:LongitudeNumberShape ;
+            ] ;
+        ]
+        [ sh:class schema:GeoShape ]
+    ) ;
+    sh:minCount 0 ;
+    sh:description """
             The Place’s [[!WGS84]] geo coordinates.
             *REQUIRED* if known.
         """ ;
-        skos:example [
-            rdfs:label "A place with coordinates:" ;
-            rdfs:comment "file://examples/Place-geo.jsonld" ;
-        ]
+    skos:example [
+        rdfs:label "A place with coordinates:" ;
+        rdfs:comment "file://examples/Place-geo.jsonld" ;
     ] .
 
 _:LatitudeCountShape
@@ -1896,87 +2000,101 @@ _:LongitudeNumberShape
     sh:or ( [ sh:datatype xsd:double ] [ sh:datatype xsd:decimal ] ) ;
     sh:message "Geef de longitude als getal, zoals 4.899431."@nl, "Give the longitude as a number, such as 4.899431."@en .
 
-# Each check on a Place’s coordinates and address, reported with its own message. In _:PlaceShape they are
+# Each check on a Place’s coordinates and address, reported with its own message. In shapes:Place they are
 # checked through sh:or and sh:node, whose results are never reported, so there a wrong latitude surfaces
-# only as the general geo message. As in _:CreativeWorkAssociatedMediaValueShape, each property shape’s
+# only as the general geo message. As in shapes:CreativeWork-associatedMedia-values, each property shape’s
 # sh:node holds a single check. A geo value that is not a GeoCoordinates, or that is also a GeoShape, passes
-# them, so they report only values that _:PlaceShape already rejects. Places that only a property of another
+# them, so they report only values that shapes:Place already rejects. Places that only a property of another
 # node points at, without the Place type, are not checked. Only these messages are reported, so keep each one
 # the same as the message of the shape it checks.
-_:PlaceValueShape
+shapes:Place-values
     a sh:NodeShape ;
     sh:targetClass schema:Place ;
     sh:property
-        [
-            sh:path schema:geo ;
-            sh:node [ sh:or ( _:NotGeoCoordinatesShape [ sh:property _:LatitudeCountShape ] ) ] ;
-            sh:message "Geef precies één latitude."@nl, "Give exactly one latitude."@en ;
-        ] ,
-        [
-            sh:path schema:geo ;
-            sh:node [ sh:or ( _:NotGeoCoordinatesShape [ sh:property _:LatitudeNumberShape ] ) ] ;
-            sh:message "Geef de latitude als getal, zoals 52.379189."@nl, "Give the latitude as a number, such as 52.379189."@en ;
-        ] ,
-        [
-            sh:path schema:geo ;
-            sh:node [ sh:or ( _:NotGeoCoordinatesShape [ sh:property _:LongitudeCountShape ] ) ] ;
-            sh:message "Geef precies één longitude."@nl, "Give exactly one longitude."@en ;
-        ] ,
-        [
-            sh:path schema:geo ;
-            sh:node [ sh:or ( _:NotGeoCoordinatesShape [ sh:property _:LongitudeNumberShape ] ) ] ;
-            sh:message "Geef de longitude als getal, zoals 4.899431."@nl, "Give the longitude as a number, such as 4.899431."@en ;
-        ] ,
-        [
-            sh:path schema:address ;
-            sh:node [ sh:property _:StreetAddressShape ] ;
-            sh:message "Geef streetAddress als tekst zonder taalcode."@nl, "Give streetAddress as text without a language tag."@en ;
-        ] ,
-        [
-            sh:path schema:address ;
-            sh:node [ sh:property _:StreetAddressCountShape ] ;
-            sh:message "Gebruik maximaal één streetAddress."@nl, "Use at most one streetAddress."@en ;
-        ] ,
-        [
-            sh:path schema:address ;
-            sh:node [ sh:property _:PostalCodeShape ] ;
-            sh:message "Geef postalCode als tekst zonder taalcode."@nl, "Give postalCode as text without a language tag."@en ;
-        ] ,
-        [
-            sh:path schema:address ;
-            sh:node [ sh:property _:PostalCodeCountShape ] ;
-            sh:message "Gebruik maximaal één postalCode."@nl, "Use at most one postalCode."@en ;
-        ] ,
-        [
-            sh:path schema:address ;
-            sh:node [ sh:property _:AddressLocalityShape ] ;
-            sh:message "Geef addressLocality als tekst zonder taalcode."@nl, "Give addressLocality as text without a language tag."@en ;
-        ] ,
-        [
-            sh:path schema:address ;
-            sh:node [ sh:property _:AddressLocalityCountShape ] ;
-            sh:message "Gebruik maximaal één addressLocality."@nl, "Use at most one addressLocality."@en ;
-        ] ,
-        [
-            sh:path schema:address ;
-            sh:node [ sh:property _:AddressRegionShape ] ;
-            sh:message "Geef addressRegion als tekst zonder taalcode."@nl, "Give addressRegion as text without a language tag."@en ;
-        ] ,
-        [
-            sh:path schema:address ;
-            sh:node [ sh:property _:AddressRegionCountShape ] ;
-            sh:message "Gebruik maximaal één addressRegion."@nl, "Use at most one addressRegion."@en ;
-        ] ,
-        [
-            sh:path schema:address ;
-            sh:node [ sh:property _:AddressCountryShape ] ;
-            sh:message "Geef addressCountry als tekst zonder taalcode."@nl, "Give addressCountry as text without a language tag."@en ;
-        ] ,
-        [
-            sh:path schema:address ;
-            sh:node [ sh:property _:AddressCountryCountShape ] ;
-            sh:message "Gebruik maximaal één addressCountry."@nl, "Use at most one addressCountry."@en ;
-        ] .
+        shapes:GeoCoordinates-latitude-count ,
+        shapes:GeoCoordinates-latitude-value ,
+        shapes:GeoCoordinates-longitude-count ,
+        shapes:GeoCoordinates-longitude-value ,
+        shapes:PostalAddress-streetAddress-value ,
+        shapes:PostalAddress-streetAddress-count ,
+        shapes:PostalAddress-postalCode-value ,
+        shapes:PostalAddress-postalCode-count ,
+        shapes:PostalAddress-addressLocality-value ,
+        shapes:PostalAddress-addressLocality-count ,
+        shapes:PostalAddress-addressRegion-value ,
+        shapes:PostalAddress-addressRegion-count ,
+        shapes:PostalAddress-addressCountry-value ,
+        shapes:PostalAddress-addressCountry-count .
+
+shapes:GeoCoordinates-latitude-count
+    sh:path schema:geo ;
+    sh:node [ sh:or ( _:NotGeoCoordinatesShape [ sh:property _:LatitudeCountShape ] ) ] ;
+    sh:message "Geef precies één latitude."@nl, "Give exactly one latitude."@en .
+
+shapes:GeoCoordinates-latitude-value
+    sh:path schema:geo ;
+    sh:node [ sh:or ( _:NotGeoCoordinatesShape [ sh:property _:LatitudeNumberShape ] ) ] ;
+    sh:message "Geef de latitude als getal, zoals 52.379189."@nl, "Give the latitude as a number, such as 52.379189."@en .
+
+shapes:GeoCoordinates-longitude-count
+    sh:path schema:geo ;
+    sh:node [ sh:or ( _:NotGeoCoordinatesShape [ sh:property _:LongitudeCountShape ] ) ] ;
+    sh:message "Geef precies één longitude."@nl, "Give exactly one longitude."@en .
+
+shapes:GeoCoordinates-longitude-value
+    sh:path schema:geo ;
+    sh:node [ sh:or ( _:NotGeoCoordinatesShape [ sh:property _:LongitudeNumberShape ] ) ] ;
+    sh:message "Geef de longitude als getal, zoals 4.899431."@nl, "Give the longitude as a number, such as 4.899431."@en .
+
+shapes:PostalAddress-streetAddress-value
+    sh:path schema:address ;
+    sh:node [ sh:property _:StreetAddressShape ] ;
+    sh:message "Geef streetAddress als tekst zonder taalcode."@nl, "Give streetAddress as text without a language tag."@en .
+
+shapes:PostalAddress-streetAddress-count
+    sh:path schema:address ;
+    sh:node [ sh:property _:StreetAddressCountShape ] ;
+    sh:message "Gebruik maximaal één streetAddress."@nl, "Use at most one streetAddress."@en .
+
+shapes:PostalAddress-postalCode-value
+    sh:path schema:address ;
+    sh:node [ sh:property _:PostalCodeShape ] ;
+    sh:message "Geef postalCode als tekst zonder taalcode."@nl, "Give postalCode as text without a language tag."@en .
+
+shapes:PostalAddress-postalCode-count
+    sh:path schema:address ;
+    sh:node [ sh:property _:PostalCodeCountShape ] ;
+    sh:message "Gebruik maximaal één postalCode."@nl, "Use at most one postalCode."@en .
+
+shapes:PostalAddress-addressLocality-value
+    sh:path schema:address ;
+    sh:node [ sh:property _:AddressLocalityShape ] ;
+    sh:message "Geef addressLocality als tekst zonder taalcode."@nl, "Give addressLocality as text without a language tag."@en .
+
+shapes:PostalAddress-addressLocality-count
+    sh:path schema:address ;
+    sh:node [ sh:property _:AddressLocalityCountShape ] ;
+    sh:message "Gebruik maximaal één addressLocality."@nl, "Use at most one addressLocality."@en .
+
+shapes:PostalAddress-addressRegion-value
+    sh:path schema:address ;
+    sh:node [ sh:property _:AddressRegionShape ] ;
+    sh:message "Geef addressRegion als tekst zonder taalcode."@nl, "Give addressRegion as text without a language tag."@en .
+
+shapes:PostalAddress-addressRegion-count
+    sh:path schema:address ;
+    sh:node [ sh:property _:AddressRegionCountShape ] ;
+    sh:message "Gebruik maximaal één addressRegion."@nl, "Use at most one addressRegion."@en .
+
+shapes:PostalAddress-addressCountry-value
+    sh:path schema:address ;
+    sh:node [ sh:property _:AddressCountryShape ] ;
+    sh:message "Geef addressCountry als tekst zonder taalcode."@nl, "Give addressCountry as text without a language tag."@en .
+
+shapes:PostalAddress-addressCountry-count
+    sh:path schema:address ;
+    sh:node [ sh:property _:AddressCountryCountShape ] ;
+    sh:message "Gebruik maximaal één addressCountry."@nl, "Use at most one addressCountry."@en .
 
 _:NotGeoCoordinatesShape
     a sh:NodeShape ;
@@ -1991,7 +2109,7 @@ _:OccupationShape
     sh:description """
         A Person’s occupation.
     """ ;
-    sh:property _:NameLanguageShape , _:NameUniqueLangShape , [
+    sh:property shapes:name-language , shapes:name-unique-language , [
         sh:path schema:name ;
         sh:minCount 1 ;
         sh:message "Geef een naam."@nl, "Give a name."@en ;
@@ -2000,15 +2118,16 @@ _:OccupationShape
         """ ;
     ] .
 
-# As in _:CreativeWorkTermValueShape, the check on an occupation that the hasOccupation message does not describe.
-_:PersonOccupationValueShape
+# As in shapes:CreativeWork-term-values, the check on an occupation that the hasOccupation message does not describe.
+shapes:Person-hasOccupation-values
     a sh:NodeShape ;
     sh:targetClass schema:Person ;
-    sh:property [
-        sh:path schema:hasOccupation ;
-        sh:node [ sh:property _:NameUniqueLangShape ] ;
-        sh:message "Gebruik per taal maximaal één naam in de Occupation."@nl, "Use at most one name per language in the Occupation."@en ;
-    ] .
+    sh:property shapes:Person-hasOccupation-name-unique-language .
+
+shapes:Person-hasOccupation-name-unique-language
+    sh:path schema:hasOccupation ;
+    sh:node [ sh:property shapes:name-unique-language ] ;
+    sh:message "Gebruik per taal maximaal één naam in de Occupation."@nl, "Use at most one name per language in the Occupation."@en .
 
 _:PostalAddressShape
     a sh:NodeShape ;

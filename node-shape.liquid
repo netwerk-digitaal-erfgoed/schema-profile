@@ -1,6 +1,31 @@
+{%- comment -%}
+    Shapes are named after the section that documents them: {Class}-{property}-{check}
+    is anchored in the section of that property, {Class}-{check} in the section of the
+    class. Shapes that several classes share have no class in their name, and are
+    anchored in index.bs.liquid.
+{%- endcomment -%}
+{%- assign shape_fragments = "" -%}
+{%- for shape in nodeShapes -%}
+    {%- assign shape_iris = [] | concat: shape -%}
+    {%- if shape.property -%}{%- assign shape_iris = shape_iris | concat: shape.property -%}{%- endif -%}
+    {%- for shape_iri in shape_iris -%}
+        {%- if shape_iri['@id'] contains "https://docs.nde.nl/schema-profile/#" -%}
+            {%- assign shape_fragment = shape_iri['@id'] | remove_first: "https://docs.nde.nl/schema-profile/#" -%}
+            {%- assign shape_fragments = shape_fragments | append: "|" | append: shape_fragment -%}
+        {%- endif -%}
+    {%- endfor -%}
+{%- endfor -%}
+{%- assign shape_fragments = shape_fragments | split: "|" | uniq -%}
+{%- assign property_names = "|" -%}
+{%- assign documented_properties = nodeShape.property | mergePropertiesByPath -%}
+{%- for property in documented_properties -%}
+    {%- assign property_name = property.path | replace: "schema:", "" -%}
+    {%- assign property_names = property_names | append: property_name | append: "|" -%}
+{%- endfor -%}
+{%- capture class_prefix %}{{ nodeShape.name }}-{% endcapture -%}
 ## {{ nodeShape.name }} ## {#{{ nodeShape.name }}}
 
-{{ nodeShape.description
+{% render 'shape-anchors', fragments: shape_fragments, prefix: class_prefix, exclude: property_names %}{{ nodeShape.description
     | replace: "reference a term", "[[#reference-terms|reference a term]]"
     | replace: "reference terms", "[[#reference-terms|reference terms]]"
 }}
@@ -76,6 +101,7 @@
 {% for property in merged_properties -%}
     {% assign name = property.path | replace: "schema:", "" %}
     ### {{ name }}{% if property.minCount > 0 and property.severity != "Warning" %} (required){% endif %} ### {#{{ nodeShape.name }}-{{ name  }}}
+    {% capture property_prefix %}{{ nodeShape.name }}-{{ name }}-{% endcapture %}{% render 'shape-anchors', fragments: shape_fragments, prefix: property_prefix, exclude: "" %}
 
     {%- comment -%}
         Autolink class and property names mentioned in prose. Bikeshed does not resolve autolinks inside

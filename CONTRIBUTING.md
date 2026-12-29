@@ -61,9 +61,10 @@ Because a published shape is a long-term commitment, we add one only once it is 
 Edits are made to the source files, not the generated output:
 
 - `shacl.ttl`: the SHACL shapes that are the single source of truth; the specification is built from them.
+  Each shape that can report a result has an IRI under `https://docs.nde.nl/schema-profile/#`, named after the section that documents it: `{Class}-{property}-{check}`, such as `CreativeWork-name-required`, or `{Class}-{check}` for a rule on the class. The templates anchor these in that section; a shape that several classes share has no class in its name and gets an anchor by hand in `index.bs.liquid`. `make anchors` checks that every shape IRI has exactly one anchor. Once released, a shape’s IRI does not change, because validation reports cite it.
 - `index.bs.liquid`, `node-shape.liquid`, `assets/class-diagram.mmd.liquid`: templates for the rendered document and diagram.
 - `examples/`: JSON-LD examples, validated against the shapes.
 - `examples/invalid/`: counterexamples, each with a `.csv` file of the warnings and violations it must give – no more, no fewer. To add one, write the example and copy its results from the failing `make validate` into the `.csv`, once you have checked that they are the ones you expect.
 
-Build the spec with `make spec` and validate the examples with `make validate` (see the [README](README.md)).
-Both run in continuous integration on every pull request.
+Build the spec with `make spec`, validate the examples with `make validate` and check the shape anchors with `make anchors` (see the [README](README.md)).
+All three run in continuous integration on every pull request.

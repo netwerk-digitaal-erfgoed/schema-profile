@@ -19,3 +19,9 @@ To validate the [examples](examples/) against the [SHACL shape](shacl.ttl):
 ```shell
 make validate
 ```
+
+To check that every shape IRI has exactly one anchor in the built spec:
+
+```shell
+make anchors
+```

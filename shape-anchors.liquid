@@ -1,0 +1,14 @@
+{%- comment -%}
+    Anchors the shapes whose IRI fragment starts with `prefix`, so that a shape IRI,
+    such as the sh:sourceShape of a validation result, leads to the section that
+    documents its rule. `fragments` lists the fragments of all shape IRIs; a fragment
+    whose next part, up to the next dash, is in `exclude` (as |part|) is left to the
+    section of that property.
+{%- endcomment -%}
+{%- for fragment in fragments -%}
+    {%- assign head = fragment | slice: 0, prefix.size -%}
+    {%- if head == prefix -%}
+        {%- assign part = fragment | remove_first: prefix | split: "-" | first | prepend: "|" | append: "|" -%}
+        {%- unless exclude contains part -%}<span id="{{ fragment }}"></span>{%- endunless -%}
+    {%- endif -%}
+{%- endfor -%}

@@ -14,7 +14,7 @@ include .nde/$(or $(NDE_REF),$(error No spec.yml version found in $(NDE_WORKFLOW
 	rm .nde/$*.tar.gz
 	mv .nde/$*.download .nde/$*
 
-.PHONY: diagrams validate
+.PHONY: anchors diagrams validate
 
 # Renders the class diagram, which spec.yml does in CI, and strips the draw.io SVG
 # fallback that Bikeshed mistakes for a dfn link.
@@ -27,3 +27,7 @@ diagrams: assets/class-diagram.mmd
 # Validates the examples against the SHACL shape.
 validate:
 	./validate-examples.sh
+
+# Checks that every shape IRI has exactly one anchor in the built spec.
+anchors: spec
+	./check-anchors.sh
