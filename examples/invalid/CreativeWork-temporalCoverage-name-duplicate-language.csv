@@ -1,3 +1,2 @@
 Violation,temporalCoverage,"Use an ISO 8601 date or interval (such as 2011 or 2011/2012), an EDTF value typed edtf:EDTF (such as 1953?) or a DefinedTerm with a language-tagged name as temporal coverage (temporalCoverage)."
 Violation,temporalCoverage,Use at most one name per language in the DefinedTerm.
-Warning,associatedMedia,Give at least one renderable MediaObject as associatedMedia if media is available.

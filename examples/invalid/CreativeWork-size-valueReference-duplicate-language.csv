@@ -1,3 +1,2 @@
 Violation,size,"Use a text or a QuantitativeValue with value, valueReference and unitCode or unitText as size."
 Violation,size,Use at most one valueReference per language.
-Warning,associatedMedia,Give at least one renderable MediaObject as associatedMedia if media is available.

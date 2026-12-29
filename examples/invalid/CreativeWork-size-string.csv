@@ -1,2 +1,1 @@
-Warning,associatedMedia,Give at least one renderable MediaObject as associatedMedia if media is available.
 Warning,size,"Give the size as a language-tagged string or a QuantitativeValue, not as a string without a language."

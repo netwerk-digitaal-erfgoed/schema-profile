@@ -1519,9 +1519,9 @@ _:MediaLicenseRequiredShape
     ] .
 
 # The minimum count is a warning because only openly licensed media need these URLs; the URI checks
-# (_:MediaContentUrlUriShape and the like) are not. Inside _:MediaObjectShape, reached through sh:or and
-# sh:qualifiedValueShape on associatedMedia, which fail on a result of any severity, even the missing URL
-# makes associatedMedia a violation.
+# (_:MediaContentUrlUriShape and the like) are not. Inside _:MediaObjectShape, reached through sh:or on
+# associatedMedia, which fails on a result of any severity, even the missing URL makes associatedMedia a
+# violation.
 _:MediaContentUrlRequiredShape
     sh:path schema:contentUrl ;
     sh:minCount 1 ;
@@ -1758,17 +1758,23 @@ _:CreativeWorkAssociatedMediaCardinalityShape
     sh:targetClass schema:CreativeWork ;
     sh:property [
         sh:path schema:associatedMedia ;
-        sh:qualifiedValueShape _:MediaObjectShape ;
-        sh:qualifiedMinCount 1 ;
-        sh:severity sh:Warning ;
-        sh:message "Geef minimaal één weergeefbaar MediaObject als associatedMedia wanneer er media beschikbaar is."@nl, "Give at least one renderable MediaObject as associatedMedia if media is available."@en ;
-    ] ,
-    [
-        sh:path schema:associatedMedia ;
         sh:qualifiedValueShape _:IIIFPresentationManifestShape ;
         sh:qualifiedMaxCount 1 ;
         sh:message "Gebruik maximaal één IIIF Presentation-manifest per CreativeWork."@nl, "Use at most one IIIF Presentation manifest per CreativeWork."@en ;
     ] .
+
+# A manifest is an additional entry, so it must not be a CreativeWork’s only associatedMedia. The minimum
+# count keeps a CreativeWork without associatedMedia out: the data cannot tell whether media is available.
+_:CreativeWorkManifestOnlyShape
+    a sh:NodeShape ;
+    sh:targetClass schema:CreativeWork ;
+    sh:not [
+        sh:path schema:associatedMedia ;
+        sh:minCount 1 ;
+        sh:node _:IIIFPresentationManifestFormatShape ;
+    ] ;
+    sh:severity sh:Warning ;
+    sh:message "Geef ook een MediaObject met contentUrl en thumbnailUrl, voor afnemers die geen IIIF Presentation-manifesten kunnen lezen."@nl, "Also give a MediaObject with contentUrl and thumbnailUrl for consumers that cannot read IIIF Presentation manifests."@en .
 
 _:PlaceShape
     a sh:NodeShape ;

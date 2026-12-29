@@ -1,2 +1,1 @@
-Warning,associatedMedia,Give at least one renderable MediaObject as associatedMedia if media is available.
 Warning,sameAs,Use an http or https URI as the value of sameAs.

@@ -1,3 +1,2 @@
 Violation,associatedMedia,"Use a MediaObject with license, contentUrl and thumbnailUrl, or an IIIF Presentation manifest with license and encodingFormat."
 Violation,associatedMedia,Give the MediaObject a license or rights statement.
-Warning,associatedMedia,Give at least one renderable MediaObject as associatedMedia if media is available.
