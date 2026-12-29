@@ -3,6 +3,12 @@
     "href": "https://dera.netwerkdigitaalerfgoed.nl",
     "title": "Digital Heritage Reference Architecture"
   },
+  "edtf": {
+    "href": "https://www.loc.gov/standards/datetime/",
+    "title": "Extended Date/Time Format (EDTF) Specification",
+    "authors": ["Library of Congress"],
+    "date": "4 February 2019"
+  },
   "ndhs": {
     "href": "https://zenodo.org/records/14760720",
     "title": "National Digital Heritage Strategy",
