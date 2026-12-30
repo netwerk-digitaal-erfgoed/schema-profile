@@ -682,6 +682,7 @@ _:CreativeWorkSubclassShape
     ] ;
     sh:message "Geef het record ook het type CreativeWork, naast de specifiekere klasse."@nl, "Type the record as CreativeWork too, alongside the more specific class."@en .
 
+# _:CreativeWorkCreatorValueShape checks for two names in one language, with its own message.
 _:CreatorShape
     a sh:NodeShape ;
     sh:description """
@@ -692,7 +693,7 @@ _:CreatorShape
         sh:path rdf:type ;
         sh:minCount 1
     ] ;
-    sh:property _:NameLanguageShape , _:NameUniqueLangShape , [
+    sh:property _:NameLanguageShape , [
         sh:path schema:name ;
         sh:minCount 1 ;
         sh:message "Geef een naam."@nl, "Give a name."@en ;
@@ -713,6 +714,8 @@ _:NameUniqueLangShape
     sh:uniqueLang true ;
     sh:message "Gebruik per taal maximaal één naam."@nl, "Use at most one name per language."@en .
 
+# _:CreativeWorkTermValueShape and _:CreativeWorkSizeValueShape check for a literal sameAs and two names in one
+# language, each with its own message.
 _:DefinedTermShape
     a sh:NodeShape ;
     sh:name "DefinedTerm" ;
@@ -743,7 +746,7 @@ _:DefinedTermShape
         which are local to each publishing dataset and therefore not shared across datasets.
         Two nodes reference the same term if they share at least one `sameAs` URI.
     """ ;
-    sh:property _:NameLanguageShape , _:NameUniqueLangShape , [
+    sh:property _:NameLanguageShape , [
         sh:path schema:name ;
         sh:minCount 1 ;
         sh:message "Geef een naam."@nl, "Give a name."@en ;
@@ -751,9 +754,11 @@ _:DefinedTermShape
             A *REQUIRED* property that indicates the term’s preferred label.
         """ ;
     ] ,
+    # Describes sameAs for the spec only; the companion shapes check it.
     [
         sh:path schema:sameAs ;
         sh:nodeKind sh:IRI ;
+        sh:deactivated true ;
         sh:minCount 0 ;
         sh:description """
             This property is *REQUIRED* if a public URI for the term is known.
@@ -762,12 +767,11 @@ _:DefinedTermShape
     ] .
 
 # Each check on a term that the general message of the property holding it does not describe, reported with
-# its own message. In _:DefinedTermShape they are checked through sh:node, whose results are never reported, so
-# there a literal sameAs surfaces only as ‘Use a DefinedTerm with a language-tagged name’, which the term may
-# well have. Each property shape’s sh:node holds a single check that _:DefinedTermShape also makes, so it reports
-# only values that the property already rejects. Where the property takes a term in sh:or, as about and
-# temporalCoverage do, a value can fail the check and still conform through another branch, so the check lets
-# every value pass that another branch accepts.
+# its own message. Results inside sh:node are never reported, so if _:DefinedTermShape made these checks, a literal
+# sameAs would surface only as ‘Use a DefinedTerm with a language-tagged name’, which the term may well have.
+# _:DefinedTermShape therefore leaves them out, and these property shapes make them instead: every property that
+# takes a term through _:DefinedTermShape needs one per check here. Where the property takes a term in sh:or, as
+# about and temporalCoverage do, the check lets every value pass that another branch accepts.
 _:CreativeWorkTermValueShape
     a sh:NodeShape ;
     sh:targetClass schema:CreativeWork ;
@@ -838,7 +842,7 @@ _:HttpUriShape
     sh:nodeKind sh:IRI ;
     sh:pattern "^https?://" .
 
-# As in _:CreativeWorkTermValueShape, the check on an untyped creator that the creator message does not describe.
+# As in _:CreativeWorkTermValueShape, the check on an untyped creator that _:CreatorShape leaves out.
 # A typed creator passes it: a Person or Organization reports its own name checks.
 _:CreativeWorkCreatorValueShape
     a sh:NodeShape ;
@@ -1983,13 +1987,14 @@ _:NotGeoCoordinatesShape
         [ sh:not [ sh:class schema:GeoCoordinates ] ]
     ) .
 
+# _:PersonOccupationValueShape checks for two names in one language, with its own message.
 _:OccupationShape
     a sh:NodeShape ;
     sh:class schema:Occupation ;
     sh:description """
         A Person’s occupation.
     """ ;
-    sh:property _:NameLanguageShape , _:NameUniqueLangShape , [
+    sh:property _:NameLanguageShape , [
         sh:path schema:name ;
         sh:minCount 1 ;
         sh:message "Geef een naam."@nl, "Give a name."@en ;
@@ -1998,7 +2003,7 @@ _:OccupationShape
         """ ;
     ] .
 
-# As in _:CreativeWorkTermValueShape, the check on an occupation that the hasOccupation message does not describe.
+# As in _:CreativeWorkTermValueShape, the check on an occupation that _:OccupationShape leaves out.
 _:PersonOccupationValueShape
     a sh:NodeShape ;
     sh:targetClass schema:Person ;

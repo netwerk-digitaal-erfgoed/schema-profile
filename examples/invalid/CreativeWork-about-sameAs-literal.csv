@@ -1,3 +1,2 @@
-Violation,about,"Use a DefinedTerm with a language-tagged name, a CreativeWork, a Person or an Organization as subject (about)."
 Violation,about,Use a URI as the DefinedTerm’s sameAs.
 Warning,sameAs,Use an http or https URI as the value of sameAs.

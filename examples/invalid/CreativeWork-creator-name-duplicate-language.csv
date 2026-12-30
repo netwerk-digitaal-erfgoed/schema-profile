@@ -1,2 +1,1 @@
-Violation,creator,"Use a Person or Organization as creator, or an untyped creator with a language-tagged name."
 Violation,creator,Use at most one name per language for the creator.
