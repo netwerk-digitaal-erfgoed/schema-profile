@@ -1,2 +1,1 @@
-Violation,genre,Use a DefinedTerm with a language-tagged name as genre.
 Violation,genre,Use at most one name per language in the DefinedTerm.
